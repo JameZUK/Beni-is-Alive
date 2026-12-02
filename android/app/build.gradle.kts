@@ -1,7 +1,18 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.chaquopy)
+}
+
+// Release signing (android/release.sh): a keystore.properties kept OUTSIDE the repository, by default
+// ~/.config/beni-android/keystore.properties (storeFile, storePassword, keyAlias, keyPassword), or the path in
+// -PbeniSigning=... Without one, release builds come out unsigned.
+val releaseSigning = Properties().apply {
+    val f = file((project.findProperty("beniSigning") as String?)
+        ?: "${System.getProperty("user.home")}/.config/beni-android/keystore.properties")
+    if (f.isFile) f.inputStream().use { load(it) }
 }
 
 android {
@@ -35,8 +46,20 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        if (releaseSigning.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = file(releaseSigning.getProperty("storeFile"))
+                storePassword = releaseSigning.getProperty("storePassword")
+                keyAlias = releaseSigning.getProperty("keyAlias")
+                keyPassword = releaseSigning.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
