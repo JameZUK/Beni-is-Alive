@@ -36,6 +36,24 @@ Encryption & credentials → Install a certificate → CA certificate); the WebV
 
 Versions: AGP 8.13.2, Kotlin 2.0.21, Gradle 8.14 (wrapper), compileSdk 36, minSdk 26.
 
+## Releases
+
+Release APKs are published on GitHub by `android/release.sh`:
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`; commit and push.
+2. `android/release.sh --dry-run` builds and checks without publishing (APK in `dist/`).
+3. `android/release.sh` builds from a clean copy of HEAD, signs, checks and publishes `v<versionName>` with
+   `gh release create`. `BENI_RELEASE_NOTES=notes.md` adds your own notes above the standard ones.
+
+The script refuses to publish unless the APK is signed with the release key, isn't debuggable and contains
+no wake-word models (Beni's own models aren't ours to distribute).
+
+**The release key** lives outside the repository in `~/.config/beni-android/` (`release.jks` and
+`keystore.properties` with its random password, both 0600). Gradle signs release builds with it when that file
+exists (or the one in `-PbeniSigning=...`); otherwise release builds are unsigned. **Back that folder up
+somewhere safe:** every future release must be signed with the same key, or users would have to uninstall to
+update.
+
 ## Away mode: the gateway on the phone
 
 Away from home there is no home gateway, but Beni still starts its own hotspot (it always does after a

@@ -20,9 +20,8 @@ one-off setup of the gateway host.
 | *Optional:* an [Anthropic API key](https://console.anthropic.com/) | Lets Claude be Beni's brain (chat, voice commands, autonomy). |
 | *Optional:* a speech server on your network | Lets Beni speak and understand speech. |
 
-> [!NOTE]
-> There is no pre-built Android app yet. You build it from [`android/`](../android/README.md#build), which needs
-> the Android SDK. If that's not for you, use the Linux route in step 5.
+> [!TIP]
+> The Android app is on the [Releases page](https://github.com/JameZUK/Beni-is-Alive/releases/latest) as a ready-made APK.
 
 ## 1. Get the code
 
@@ -90,7 +89,8 @@ with no Mondo account or cloud involved. Pick one route.
 
 ### Route A: the Android app
 
-1. Build and install the app ([android/README.md](../android/README.md#build)).
+1. Install the app: download the APK from [Releases](https://github.com/JameZUK/Beni-is-Alive/releases/latest) on your phone and open it
+   ([details](android-app.md#get-the-app)).
 2. Open it. If the gateway address isn't `https://beni-local.home.arpa:3001`, tap **Change gateway address**
    (or open **Settings → Gateway URL**) and enter `https://<BENI_HOSTNAME>:3001`. Sign in.
 3. In the app's **Settings**, under **Home Wi-Fi (for onboarding Beni)**, enter your network name and password,

@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/JameZUK/Beni-is-Alive/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JameZUK/Beni-is-Alive?color=ff7a45&label=release"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ff7a45"></a>
   <img alt="Gateway: Python" src="https://img.shields.io/badge/gateway-Python-3776ab">
   <img alt="Apps: web and Android" src="https://img.shields.io/badge/apps-web%20%2B%20Android-22b8a5">
@@ -114,7 +115,7 @@ keyboard control. → [Guide](docs/web-app.md)
   key, stored encrypted), and the phone's own voices and speech recognition;
 - a **demo mode** that needs no Beni.
 
-No store release yet: [build it](android/README.md#build). → [Guide](docs/android-app.md)
+**[Download the APK](https://github.com/JameZUK/Beni-is-Alive/releases/latest)** from Releases (or [build it](android/README.md#build)). → [Guide](docs/android-app.md)
 
 ## Add Claude and a voice
 

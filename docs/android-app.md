@@ -16,11 +16,17 @@ It needs Android 8 or newer, and Android 10+ for onboarding and away mode.
 
 ## Get the app
 
-There's no store release yet: build it from [`android/`](../android/README.md#build). You need the Android
-SDK, JDK 17, Python 3.13 and the Android NDK (for the bundled ffmpeg), and the web app built first. The result
-is an arm64 APK to install on your phone.
+**Download the APK from the [Releases page](https://github.com/JameZUK/Beni-is-Alive/releases/latest)** on your phone and open it. Android
+asks you to allow installs from your browser the first time. The APK is for arm64 phones (nearly all current
+ones).
 
-To build it with your gateway address baked in: `./gradlew installDebug -PbeniUrl=https://<BENI_HOSTNAME>:3001`.
+- **Check the download** (optional): each release lists the APK's SHA-256 and the signing certificate's
+  fingerprint. Every release is signed with the same key.
+- **Updating:** install the newer APK over the old one; your settings and pairing stay.
+- **Build it yourself** instead: see [android/README.md](../android/README.md#build). You need the Android SDK,
+  JDK 17, Python 3.13 and the Android NDK. To bake in your gateway address:
+  `./gradlew installDebug -PbeniUrl=https://<BENI_HOSTNAME>:3001`. A self-built app is signed with your own key,
+  so uninstall the release version before installing it (and the other way round).
 
 ## First run
 
