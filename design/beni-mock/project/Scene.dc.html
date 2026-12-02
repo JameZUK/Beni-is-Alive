@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live view illustration</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;family=Nunito:wght@400..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: absolute; inset: 0; overflow: hidden; background: linear-gradient(180deg, #6e5442 0%, #8b6b53 50%, #4b392b 50%, #2a1f18 100%); font-family: 'Nunito', system-ui, sans-serif; color: #2a1206">
+<div style="position: absolute; left: 0; right: 0; top: 50%; bottom: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 11%, rgba(0,0,0,0.14) 11% 11.3%)"></div>
+<div style="position: absolute; left: 7%; top: 11%; width: 17%; height: 30%; box-sizing: border-box; background: linear-gradient(180deg, #f6e7cb, #d8c19c); border: 5px solid #5a4333; box-shadow: 0 0 46px rgba(255,214,160,0.35)"></div>
+<div style="position: absolute; left: 15.3%; top: 11%; width: 0.6%; height: 30%; background: #5a4333"></div>
+<div style="position: absolute; left: 74%; top: 9%; width: 12%; height: 41%; background: #36281e; border-radius: 4px 4px 0 0"></div>
+<div style="position: absolute; left: 46%; top: 32%; width: 28%; height: 12%; background: #2f4c55; border-radius: 14px 14px 4px 4px"></div>
+<div style="position: absolute; left: 44%; top: 41%; width: 32%; height: 12%; background: #3a5d68; border-radius: 10px"></div>
+<div style="position: absolute; left: 16%; top: 62%; width: 54%; height: 24%; border-radius: 50%; background: rgba(196,122,82,0.32)"></div>
+<div style="position: absolute; left: 30.6%; top: 22%; width: 4.4%; aspect-ratio: 1; border-radius: 50%; background: #e2b48f"></div>
+<div style="position: absolute; left: 28.4%; top: 30%; width: 8.8%; height: 40%; border-radius: 40% 40% 14% 14%; background: #c56e47"></div>
+<sc-if value="{{grid}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; bottom: 0; left: 33.33%; width: 1px; background: rgba(255,255,255,0.45)"></div>
+<div style="position: absolute; top: 0; bottom: 0; left: 66.66%; width: 1px; background: rgba(255,255,255,0.45)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 33.33%; height: 1px; background: rgba(255,255,255,0.45)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 66.66%; height: 1px; background: rgba(255,255,255,0.45)"></div>
+</sc-if>
+<div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%)"></div>
+<button type="button" onClick="{{tap}}" aria-pressed="{{watching}}" aria-label="{{boxAria}}" style="{{boxStyle}}">
+<span style="{{tagStyle}}">{{tag}}</span>
+</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"watching":{"editor":"boolean","default":false},"grid":{"editor":"boolean","default":false},"onPerson":{"editor":null},"$preview":{"width":640,"height":360}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = this.props;
+    const S = this.state || {};
+    const hosted = typeof P.onPerson === 'function';
+    const propW = P.watching === true || P.watching === 'true';
+    const watching = hosted ? propW : (S.w !== undefined ? S.w : propW);
+    const grid = P.grid === true || P.grid === 'true';
+    return {
+      grid: grid,
+      watching: watching,
+      tap: hosted ? P.onPerson : () => this.setState({ w: !watching }),
+      boxAria: watching ? 'Stop watching this person' : 'Watch this person',
+      tag: watching ? 'Watching #1' : '+ Track',
+      boxStyle: 'position: absolute; left: 25.5%; top: 18%; width: 14%; height: 56%; padding: 0; border-radius: 10px; background: transparent; cursor: pointer; border: 2px solid ' + (watching ? '#ff7a45' : 'rgba(255,255,255,0.88)') + '; box-shadow: 0 0 0 1px rgba(0,0,0,0.25)',
+      tagStyle: 'position: absolute; left: -2px; top: -27px; padding: 3px 8px; border-radius: 8px; white-space: nowrap; font-size: 11.5px; font-weight: 800; color: #2a1206; background: ' + (watching ? '#ff7a45' : 'rgba(255,255,255,0.94)')
+    };
+  }
+}
+</script>
+</body>
+</html>

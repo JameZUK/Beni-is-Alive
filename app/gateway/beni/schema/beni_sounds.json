@@ -1,0 +1,1378 @@
+{
+ "_comment": "Sounds built into Beni's firmware V26.10.28.04 (paths only; the audio stays on the robot). Played with app/cmd/audio/play_file_req (re_work/media/fw/COMMANDS.md §3.2).",
+ "groups": {
+  "motion": [
+   {
+    "path": "/md/etc/motion_audio_resource/annoyed_huff.wav",
+    "label": "Annoyed huff",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/approving_nod_affirmative.wav",
+    "label": "Approving nod affirmative",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/auth_comm_trill.wav",
+    "label": "Auth comm trill",
+    "seconds": 0.28
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/auth_wait_2beep.wav",
+    "label": "Auth wait 2beep",
+    "seconds": 0.34
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_approach_happy_bounce_20261026_v2.wav",
+    "label": "Approach happy bounce",
+    "seconds": 0.7
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_approach_happy_cheer_20261026_v2.wav",
+    "label": "Approach happy cheer",
+    "seconds": 0.78
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1032_ying_pair_20261026.wav",
+    "label": "Gaze 1032 ying pair",
+    "seconds": 0.78
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1032_ying_single_20261026.wav",
+    "label": "Gaze 1032 ying single",
+    "seconds": 0.48
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1032_ying_triple_20261026.wav",
+    "label": "Gaze 1032 ying triple",
+    "seconds": 0.96
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1033_ying_pair_20261026.wav",
+    "label": "Gaze 1033 ying pair",
+    "seconds": 0.81
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1033_ying_single_20261026.wav",
+    "label": "Gaze 1033 ying single",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1033_ying_triple_20261026.wav",
+    "label": "Gaze 1033 ying triple",
+    "seconds": 0.99
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1034_ying_pair_20261026.wav",
+    "label": "Gaze 1034 ying pair",
+    "seconds": 0.72
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1034_ying_single_20261026.wav",
+    "label": "Gaze 1034 ying single",
+    "seconds": 0.44
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1034_ying_triple_20261026.wav",
+    "label": "Gaze 1034 ying triple",
+    "seconds": 0.88
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1035_ying_pair_20261026.wav",
+    "label": "Gaze 1035 ying pair",
+    "seconds": 0.79
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1035_ying_single_20261026.wav",
+    "label": "Gaze 1035 ying single",
+    "seconds": 0.49
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_1035_ying_triple_20261026.wav",
+    "label": "Gaze 1035 ying triple",
+    "seconds": 0.98
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_flat_hum_20261026_v3.wav",
+    "label": "Gaze flat hum",
+    "seconds": 0.42
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_gaze_flat_purr_20261026_v3.wav",
+    "label": "Gaze flat purr",
+    "seconds": 0.64
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_melody_A_ack_20261026.wav",
+    "label": "Greet melody A ack",
+    "seconds": 0.24
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_melody_A_phrase_20261026.wav",
+    "label": "Greet melody A phrase",
+    "seconds": 0.6
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_music_counter_20261026_v1.wav",
+    "label": "Greet music counter",
+    "seconds": 5.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_music_disco_20261026_v1.wav",
+    "label": "Greet music disco",
+    "seconds": 5.8
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_music_double_20261026_v1.wav",
+    "label": "Greet music double",
+    "seconds": 5.0
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_music_party_20261026_v1.wav",
+    "label": "Greet music party",
+    "seconds": 5.8
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_music_swing_20261026_v1.wav",
+    "label": "Greet music swing",
+    "seconds": 5.4
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_greet_music_wave_20261026_v1.wav",
+    "label": "Greet music wave",
+    "seconds": 5.4
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_press_double_charge_20261026.wav",
+    "label": "Press double charge",
+    "seconds": 1.11
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_press_spring_charge_20261026.wav",
+    "label": "Press spring charge",
+    "seconds": 0.93
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_press_tremble_charge_20261026.wav",
+    "label": "Press tremble charge",
+    "seconds": 1.14
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_wave_joy_bounce_20261026.wav",
+    "label": "Wave joy bounce",
+    "seconds": 0.82
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_wave_joy_cheer_a_20261026.wav",
+    "label": "Wave joy cheer a",
+    "seconds": 0.28
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_wave_joy_cheer_b_20261026.wav",
+    "label": "Wave joy cheer b",
+    "seconds": 0.22
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_wave_joy_cheer_c_20261026.wav",
+    "label": "Wave joy cheer c",
+    "seconds": 0.32
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/beni_wave_joy_sway_20261026.wav",
+    "label": "Wave joy sway",
+    "seconds": 0.87
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bird_chirp2_306.wav",
+    "label": "Bird chirp2",
+    "seconds": 0.27
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bird_happy_chirp_306.wav",
+    "label": "Bird happy chirp",
+    "seconds": 1.67
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bounce_greet_big1.wav",
+    "label": "Bounce greet big1",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bounce_greet_big3.wav",
+    "label": "Bounce greet big3",
+    "seconds": 0.13
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bounce_greet_combo4.wav",
+    "label": "Bounce greet combo4",
+    "seconds": 2.27
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bounce_greet_hop1.wav",
+    "label": "Bounce greet hop1",
+    "seconds": 0.1
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bounce_greet_hop2.wav",
+    "label": "Bounce greet hop2",
+    "seconds": 0.1
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bounce_greet_hop3.wav",
+    "label": "Bounce greet hop3",
+    "seconds": 0.12
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/bow_confirm_tone.wav",
+    "label": "Bow confirm tone",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/butterfly_step_329.wav",
+    "label": "Butterfly step",
+    "seconds": 1.05
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/cant_lift_whine.wav",
+    "label": "Cant lift whine",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/cat_meow_01.wav",
+    "label": "Cat meow",
+    "seconds": 0.45
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/cheerful_scan_trill.wav",
+    "label": "Cheerful scan trill",
+    "seconds": 0.42
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/clap_dodge_yelp.wav",
+    "label": "Clap dodge yelp",
+    "seconds": 0.14
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/comfort_squint_hum.wav",
+    "label": "Comfort squint hum",
+    "seconds": 0.6
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/complaint_grumble.wav",
+    "label": "Complaint grumble",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/confused_huh_query.wav",
+    "label": "Confused huh query",
+    "seconds": 0.45
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/confused_look_query.wav",
+    "label": "Confused look query",
+    "seconds": 0.8
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/confused_query_up.wav",
+    "label": "Confused query up",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/confused_tilt_hum.wav",
+    "label": "Confused tilt hum",
+    "seconds": 0.3
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/dance_giggle_fast_101k.wav",
+    "label": "Dance giggle fast",
+    "seconds": 0.32
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/dance_happy_101_1.wav",
+    "label": "Dance happy 101",
+    "seconds": 4.5
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/dance_squat_groove_101a.wav",
+    "label": "Dance squat groove",
+    "seconds": 4.62
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/double_blink_chirp_1.wav",
+    "label": "Double blink chirp",
+    "seconds": 0.08
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/double_blink_chirp_2.wav",
+    "label": "Double blink chirp",
+    "seconds": 0.08
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/e_stop.wav",
+    "label": "E stop",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/e_stop_release.wav",
+    "label": "E stop release",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/excited_jump_chirp.wav",
+    "label": "Excited jump chirp",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/flip_left_decisive_prep.wav",
+    "label": "Flip left decisive prep",
+    "seconds": 0.4
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/flip_left_decisive_whoosh.wav",
+    "label": "Flip left decisive whoosh",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/flip_left_happy_trill.wav",
+    "label": "Flip left happy trill",
+    "seconds": 0.46
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/flip_left_happy_whoosh.wav",
+    "label": "Flip left happy whoosh",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/flip_left_steady_prep.wav",
+    "label": "Flip left steady prep",
+    "seconds": 0.6
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/flip_left_steady_whoosh.wav",
+    "label": "Flip left steady whoosh",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/gaze_hold_cat_purr_111e.wav",
+    "label": "Gaze hold cat purr",
+    "seconds": 3.0
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/gaze_hold_cat_purr_hum_111b.wav",
+    "label": "Gaze hold cat purr hum",
+    "seconds": 3.95
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/gaze_hold_hum_cozy_111d.wav",
+    "label": "Gaze hold hum cozy",
+    "seconds": 0.34
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/gaze_hold_hum_sigh_111a.wav",
+    "label": "Gaze hold hum sigh",
+    "seconds": 0.52
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/hello_nod_warm_tone.wav",
+    "label": "Hello nod warm tone",
+    "seconds": 0.22
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/hello_sway_happy_chirp1.wav",
+    "label": "Hello sway happy chirp1",
+    "seconds": 0.16
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/hello_sway_happy_chirp2.wav",
+    "label": "Hello sway happy chirp2",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/high_flip_surge.wav",
+    "label": "High flip surge",
+    "seconds": 0.22
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/joyful_blink_chirp.wav",
+    "label": "Joyful blink chirp",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/joyful_sway_chirp.wav",
+    "label": "Joyful sway chirp",
+    "seconds": 0.4
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_anticipate_203_2.wav",
+    "label": "Jump anticipate 203",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_big_effort.wav",
+    "label": "Jump big effort",
+    "seconds": 0.29
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_charge_203_1.wav",
+    "label": "Jump charge 203",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_light_hop.wav",
+    "label": "Jump light hop",
+    "seconds": 0.24
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_whoop_bright_102b.wav",
+    "label": "Jump whoop bright",
+    "seconds": 0.22
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_whoop_deep_102a.wav",
+    "label": "Jump whoop deep",
+    "seconds": 0.3
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_whoop_light_102d.wav",
+    "label": "Jump whoop light",
+    "seconds": 0.19
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_whoop_long_102e.wav",
+    "label": "Jump whoop long",
+    "seconds": 0.28
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/jump_whoop_mid_102c.wav",
+    "label": "Jump whoop mid",
+    "seconds": 0.26
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/low_flip_whoosh.wav",
+    "label": "Low flip whoosh",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/nod_affirm_chirp.wav",
+    "label": "Nod affirm chirp",
+    "seconds": 0.3
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/nod_affirm_hmm.wav",
+    "label": "Nod affirm hmm",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/nod_cheerful_confirm.wav",
+    "label": "Nod cheerful confirm",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/nod_happy_mmhmm.wav",
+    "label": "Nod happy mmhmm",
+    "seconds": 0.27
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/ok_gentle_blink_chirp.wav",
+    "label": "Ok gentle blink chirp",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/ok_nod_chirp_crisp.wav",
+    "label": "Ok nod chirp crisp",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/ok_nod_soft_hum.wav",
+    "label": "Ok nod soft hum",
+    "seconds": 0.3
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/pairing_enter_ding.wav",
+    "label": "Pairing enter ding",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/pairing_fail_urgent_triple_beep.wav",
+    "label": "Pairing fail urgent triple beep",
+    "seconds": 0.44
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/pet_head_hum_cozy1.wav",
+    "label": "Pet head hum cozy1",
+    "seconds": 0.7
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/pet_head_hum_sway2.wav",
+    "label": "Pet head hum sway2",
+    "seconds": 0.4
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/pet_head_laugh_nasal.wav",
+    "label": "Pet head laugh nasal",
+    "seconds": 0.8
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/picked_up_alert_chirp.wav",
+    "label": "Picked up alert chirp",
+    "seconds": 0.14
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/picked_up_awakening_rise.wav",
+    "label": "Picked up awakening rise",
+    "seconds": 0.9
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/picked_up_puzzled_chirp.wav",
+    "label": "Picked up puzzled chirp",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/pickup_curious_peek_01.wav",
+    "label": "Pickup curious peek",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/playful_bounce_sweep.wav",
+    "label": "Playful bounce sweep",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/playful_nuzzle_chirp.wav",
+    "label": "Playful nuzzle chirp",
+    "seconds": 0.55
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/playful_sideeye_chirp.wav",
+    "label": "Playful sideeye chirp",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/press_head_confused_rise.wav",
+    "label": "Press head confused rise",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/press_head_shrink_whimper.wav",
+    "label": "Press head shrink whimper",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/press_struggle_chirp_1.wav",
+    "label": "Press struggle chirp",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/press_struggle_chirp_2.wav",
+    "label": "Press struggle chirp",
+    "seconds": 0.16
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/press_urgent_chirp_1.wav",
+    "label": "Press urgent chirp",
+    "seconds": 0.14
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/press_urgent_chirp_2.wav",
+    "label": "Press urgent chirp",
+    "seconds": 0.12
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/press_urgent_chirp_3.wav",
+    "label": "Press urgent chirp",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/recording_start_beep.wav",
+    "label": "Recording start beep",
+    "seconds": 0.19
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/relaxed_sigh_exhale.wav",
+    "label": "Relaxed sigh exhale",
+    "seconds": 1.5
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/rhythmic_glance_melody.wav",
+    "label": "Rhythmic glance melody",
+    "seconds": 0.55
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/satisfied_light_squint_hum.wav",
+    "label": "Satisfied light squint hum",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/scan_beep_left.wav",
+    "label": "Scan beep left",
+    "seconds": 0.06
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/scan_beep_right.wav",
+    "label": "Scan beep right",
+    "seconds": 0.06
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/scan_confirm_chirp.wav",
+    "label": "Scan confirm chirp",
+    "seconds": 0.12
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/shake_happy_325.wav",
+    "label": "Shake happy",
+    "seconds": 2.07
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/shake_off_splutter.wav",
+    "label": "Shake off splutter",
+    "seconds": 0.4
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/spiral_shake_sweep.wav",
+    "label": "Spiral shake sweep",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/squat_greeting_scale.wav",
+    "label": "Squat greeting scale",
+    "seconds": 0.4
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/standard_flip_chirp.wav",
+    "label": "Standard flip chirp",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/sway_greeting_first.wav",
+    "label": "Sway greeting first",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/sway_greeting_second.wav",
+    "label": "Sway greeting second",
+    "seconds": 0.16
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/sway_stabilize_sweep.wav",
+    "label": "Sway stabilize sweep",
+    "seconds": 0.7
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/sway_stabilize_tone.wav",
+    "label": "Sway stabilize tone",
+    "seconds": 0.18
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/thumbs_up_excited_approval.wav",
+    "label": "Thumbs up excited approval",
+    "seconds": 0.54
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/tilt_wink_confirm.wav",
+    "label": "Tilt wink confirm",
+    "seconds": 0.12
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/updown_chirp1.wav",
+    "label": "Updown chirp1",
+    "seconds": 0.13
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/updown_chirp2.wav",
+    "label": "Updown chirp2",
+    "seconds": 0.13
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/updown_chirp3.wav",
+    "label": "Updown chirp3",
+    "seconds": 0.14
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/updown_chirp_combo4.wav",
+    "label": "Updown chirp combo4",
+    "seconds": 2.42
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/updown_happy_burst.wav",
+    "label": "Updown happy burst",
+    "seconds": 0.27
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/upgrade_ok_bell_ding.wav",
+    "label": "Upgrade ok bell ding",
+    "seconds": 0.22
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/wake_turn_double_301b.wav",
+    "label": "Wake turn double",
+    "seconds": 0.28
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/wake_turn_query_301a.wav",
+    "label": "Wake turn query",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/wakeup_curious_chirp.wav",
+    "label": "Wakeup curious chirp",
+    "seconds": 0.22
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/wakeup_excited_trill.wav",
+    "label": "Wakeup excited trill",
+    "seconds": 0.16
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/wakeup_gentle_ack.wav",
+    "label": "Wakeup gentle ack",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/motion_audio_resource/wakeup_quick_confirm.wav",
+    "label": "Wakeup quick confirm",
+    "seconds": 0.18
+   }
+  ],
+  "system": [
+   {
+    "path": "/md/etc/B_weary.wav",
+    "label": "B weary",
+    "seconds": 1.42
+   },
+   {
+    "path": "/md/etc/auth_comm_trill.wav",
+    "label": "Auth comm trill",
+    "seconds": 0.28
+   },
+   {
+    "path": "/md/etc/auth_wait_2beep.wav",
+    "label": "Auth wait 2beep",
+    "seconds": 0.34
+   },
+   {
+    "path": "/md/etc/backward_follow.wav",
+    "label": "Backward follow",
+    "seconds": 1.9
+   },
+   {
+    "path": "/md/etc/catch_chicken.wav",
+    "label": "Catch chicken",
+    "seconds": 1.61
+   },
+   {
+    "path": "/md/etc/chase.wav",
+    "label": "Chase",
+    "seconds": 1.37
+   },
+   {
+    "path": "/md/etc/custom.wav",
+    "label": "Custom",
+    "seconds": 1.58
+   },
+   {
+    "path": "/md/etc/dodge.wav",
+    "label": "Dodge",
+    "seconds": 1.39
+   },
+   {
+    "path": "/md/etc/e_stop.wav",
+    "label": "E stop",
+    "seconds": 0.25
+   },
+   {
+    "path": "/md/etc/e_stop_release.wav",
+    "label": "E stop release",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/error_alert_saw_2.wav",
+    "label": "Error alert saw",
+    "seconds": 0.55
+   },
+   {
+    "path": "/md/etc/forward_follow.wav",
+    "label": "Forward follow",
+    "seconds": 1.9
+   },
+   {
+    "path": "/md/etc/kick_ball.wav",
+    "label": "Kick ball",
+    "seconds": 1.44
+   },
+   {
+    "path": "/md/etc/rec_start.wav",
+    "label": "Rec start",
+    "seconds": 0.17
+   },
+   {
+    "path": "/md/etc/rec_stop.wav",
+    "label": "Rec stop",
+    "seconds": 0.56
+   },
+   {
+    "path": "/md/etc/robot_abnormal_low_desc_beep2_catmew.wav",
+    "label": "Robot abnormal low desc beep2 catmew",
+    "seconds": 0.68
+   },
+   {
+    "path": "/md/etc/shutdown.wav",
+    "label": "Shutdown",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/start_3_2_1_go.wav",
+    "label": "Start 3 2 1 go",
+    "seconds": 5.3
+   },
+   {
+    "path": "/md/etc/startup.wav",
+    "label": "Startup",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/surround.wav",
+    "label": "Surround",
+    "seconds": 1.42
+   },
+   {
+    "path": "/md/etc/trumpet.wav",
+    "label": "Trumpet",
+    "seconds": 0.59
+   },
+   {
+    "path": "/md/etc/trumpet1.wav",
+    "label": "Trumpet1",
+    "seconds": 0.73
+   },
+   {
+    "path": "/md/etc/usb_insert_dengding.wav",
+    "label": "Usb insert dengding",
+    "seconds": 0.7
+   },
+   {
+    "path": "/md/etc/volume_high.wav",
+    "label": "Volume high",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/volume_low.wav",
+    "label": "Volume low",
+    "seconds": 0.15
+   },
+   {
+    "path": "/md/etc/volume_mid.wav",
+    "label": "Volume mid",
+    "seconds": 0.15
+   }
+  ],
+  "games": [
+   {
+    "path": "/md/etc/game_audio_resource/balance/new_record_en.wav",
+    "label": "New record en",
+    "seconds": 0.72
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_00.wav",
+    "label": "Num en",
+    "seconds": 0.41
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_01.wav",
+    "label": "Num en",
+    "seconds": 0.55
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_02.wav",
+    "label": "Num en",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_03.wav",
+    "label": "Num en",
+    "seconds": 0.31
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_04.wav",
+    "label": "Num en",
+    "seconds": 0.33
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_05.wav",
+    "label": "Num en",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_06.wav",
+    "label": "Num en",
+    "seconds": 0.43
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_07.wav",
+    "label": "Num en",
+    "seconds": 0.42
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_08.wav",
+    "label": "Num en",
+    "seconds": 0.32
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_09.wav",
+    "label": "Num en",
+    "seconds": 0.31
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_10.wav",
+    "label": "Num en",
+    "seconds": 0.32
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_11.wav",
+    "label": "Num en",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_12.wav",
+    "label": "Num en",
+    "seconds": 0.32
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_13.wav",
+    "label": "Num en",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_14.wav",
+    "label": "Num en",
+    "seconds": 0.48
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_15.wav",
+    "label": "Num en",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_16.wav",
+    "label": "Num en",
+    "seconds": 0.57
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_17.wav",
+    "label": "Num en",
+    "seconds": 0.5
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_18.wav",
+    "label": "Num en",
+    "seconds": 0.46
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_19.wav",
+    "label": "Num en",
+    "seconds": 0.47
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_20.wav",
+    "label": "Num en",
+    "seconds": 0.36
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_30.wav",
+    "label": "Num en",
+    "seconds": 0.34
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_40.wav",
+    "label": "Num en",
+    "seconds": 0.38
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_50.wav",
+    "label": "Num en",
+    "seconds": 0.48
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_60.wav",
+    "label": "Num en",
+    "seconds": 0.42
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_70.wav",
+    "label": "Num en",
+    "seconds": 0.48
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_80.wav",
+    "label": "Num en",
+    "seconds": 0.35
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_90.wav",
+    "label": "Num en",
+    "seconds": 0.4
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_finished_in.wav",
+    "label": "Num en finished in",
+    "seconds": 0.91
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_hundred.wav",
+    "label": "Num en hundred",
+    "seconds": 0.4
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_point.wav",
+    "label": "Num en point",
+    "seconds": 0.26
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/num_en_seconds.wav",
+    "label": "Num en seconds",
+    "seconds": 0.48
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/ready_go.wav",
+    "label": "Ready go",
+    "seconds": 1.5
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_big_win.wav",
+    "label": "Settle big win",
+    "seconds": 1.18
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_lose.wav",
+    "label": "Settle lose",
+    "seconds": 0.84
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_1.wav",
+    "label": "Settle rise",
+    "seconds": 0.17
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_10.wav",
+    "label": "Settle rise",
+    "seconds": 1.7
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_11.wav",
+    "label": "Settle rise",
+    "seconds": 1.87
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_12.wav",
+    "label": "Settle rise",
+    "seconds": 2.04
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_2.wav",
+    "label": "Settle rise",
+    "seconds": 0.34
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_3.wav",
+    "label": "Settle rise",
+    "seconds": 0.51
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_4.wav",
+    "label": "Settle rise",
+    "seconds": 0.68
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_5.wav",
+    "label": "Settle rise",
+    "seconds": 0.85
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_6.wav",
+    "label": "Settle rise",
+    "seconds": 1.02
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_7.wav",
+    "label": "Settle rise",
+    "seconds": 1.19
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_8.wav",
+    "label": "Settle rise",
+    "seconds": 1.36
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_rise_9.wav",
+    "label": "Settle rise",
+    "seconds": 1.53
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/settle_small_win.wav",
+    "label": "Settle small win",
+    "seconds": 0.45
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/stage_up.wav",
+    "label": "Stage up",
+    "seconds": 0.37
+   },
+   {
+    "path": "/md/etc/game_audio_resource/balance/whistle.wav",
+    "label": "Whistle",
+    "seconds": 0.65
+   },
+   {
+    "path": "/md/etc/game_audio_resource/camera_battle/match_win.wav",
+    "label": "Match win",
+    "seconds": 0.81
+   },
+   {
+    "path": "/md/etc/game_audio_resource/camera_battle/meter.wav",
+    "label": "Meter",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/game_audio_resource/camera_battle/meter_file.wav",
+    "label": "Meter file",
+    "seconds": 0.2
+   },
+   {
+    "path": "/md/etc/game_audio_resource/camera_battle/reset_file.wav",
+    "label": "Reset file",
+    "seconds": 0.54
+   },
+   {
+    "path": "/md/etc/game_audio_resource/camera_battle/shutter.wav",
+    "label": "Shutter",
+    "seconds": 0.3
+   },
+   {
+    "path": "/md/etc/game_audio_resource/camera_battle/shutter_file.wav",
+    "label": "Shutter file",
+    "seconds": 0.3
+   },
+   {
+    "path": "/md/etc/game_audio_resource/global/enter_game.wav",
+    "label": "Enter game",
+    "seconds": 1.41
+   },
+   {
+    "path": "/md/etc/game_audio_resource/global/exit_game.wav",
+    "label": "Exit game",
+    "seconds": 1.43
+   },
+   {
+    "path": "/md/etc/game_audio_resource/global/game_enter_confirm.wav",
+    "label": "Game enter confirm",
+    "seconds": 0.54
+   },
+   {
+    "path": "/md/etc/game_audio_resource/global/game_over.wav",
+    "label": "Game over",
+    "seconds": 1.2
+   },
+   {
+    "path": "/md/etc/game_audio_resource/global/game_pause.wav",
+    "label": "Game pause",
+    "seconds": 0.99
+   },
+   {
+    "path": "/md/etc/game_audio_resource/global/game_resume.wav",
+    "label": "Game resume",
+    "seconds": 0.51
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_air_pickup_1.wav",
+    "label": "Coin air pickup",
+    "seconds": 0.26
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_air_pickup_2.wav",
+    "label": "Coin air pickup",
+    "seconds": 0.26
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_air_pickup_3.wav",
+    "label": "Coin air pickup",
+    "seconds": 0.26
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_air_pickup_4.wav",
+    "label": "Coin air pickup",
+    "seconds": 0.26
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_air_pickup_5.wav",
+    "label": "Coin air pickup",
+    "seconds": 0.26
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_beep.wav",
+    "label": "Coin beep",
+    "seconds": 0.27
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_beep_air.wav",
+    "label": "Coin beep air",
+    "seconds": 0.12
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_finish.wav",
+    "label": "Coin finish",
+    "seconds": 1.54
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_get.wav",
+    "label": "Coin get",
+    "seconds": 0.94
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_new_record.wav",
+    "label": "Coin new record",
+    "seconds": 1.15
+   },
+   {
+    "path": "/md/etc/game_audio_resource/treasure_hunt/coin_ready_go.wav",
+    "label": "Coin ready go",
+    "seconds": 1.5
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_calibration_failed.wav",
+    "label": "Tug calibration failed",
+    "seconds": 0.9
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_countdown.wav",
+    "label": "Tug countdown",
+    "seconds": 1.18
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_roster_locked.wav",
+    "label": "Tug roster locked",
+    "seconds": 0.36
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_settlement_big.wav",
+    "label": "Tug settlement big",
+    "seconds": 2.35
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_settlement_small.wav",
+    "label": "Tug settlement small",
+    "seconds": 1.5
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_settlement_whistle.wav",
+    "label": "Tug settlement whistle",
+    "seconds": 1.0
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_swing_p1.wav",
+    "label": "Tug swing p1",
+    "seconds": 0.13
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_swing_p2.wav",
+    "label": "Tug swing p2",
+    "seconds": 0.13
+   },
+   {
+    "path": "/md/etc/game_audio_resource/tug/tug_warmup_wait.wav",
+    "label": "Tug warmup wait",
+    "seconds": 1.75
+   }
+  ],
+  "voice": [
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/balance/too_tight.wav",
+    "label": "Too tight",
+    "seconds": 0.65
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/global/press_to_play.wav",
+    "label": "Press to play",
+    "seconds": 0.68
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/global/report_current_mode_balance_domain.wav",
+    "label": "Report current mode balance domain",
+    "seconds": 1.07
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/global/report_current_mode_camera_battle.wav",
+    "label": "Report current mode camera battle",
+    "seconds": 1.0
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/global/report_current_mode_motion_control.wav",
+    "label": "Report current mode motion control",
+    "seconds": 1.23
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/global/report_current_mode_treasure_hunt.wav",
+    "label": "Report current mode treasure hunt",
+    "seconds": 0.71
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/global/report_current_mode_tug_of_war.wav",
+    "label": "Report current mode tug of war",
+    "seconds": 0.81
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/global/tutorial_required.wav",
+    "label": "Tutorial required",
+    "seconds": 1.06
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/treasure_hunt/too_tight.wav",
+    "label": "Too tight",
+    "seconds": 0.65
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/tug/tug_referee_passed.wav",
+    "label": "Tug referee passed",
+    "seconds": 0.67
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/tug/tug_referee_too_close.wav",
+    "label": "Tug referee too close",
+    "seconds": 0.77
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/tug/tug_referee_too_far.wav",
+    "label": "Tug referee too far",
+    "seconds": 0.53
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/tug/tug_wait_rc1_start.wav",
+    "label": "Tug wait rc1 start",
+    "seconds": 0.87
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/game/tug/tug_warmup_start.wav",
+    "label": "Tug warmup start",
+    "seconds": 0.54
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/remote/circle.wav",
+    "label": "Circle",
+    "seconds": 0.98
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/remote/parallel_tracking.wav",
+    "label": "Parallel tracking",
+    "seconds": 1.28
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/remote/spotlight.wav",
+    "label": "Spotlight",
+    "seconds": 0.98
+   },
+   {
+    "path": "/md/etc/voice_packages/EN-US/remote/trail_tracking.wav",
+    "label": "Trail tracking",
+    "seconds": 1.16
+   }
+  ]
+ }
+}

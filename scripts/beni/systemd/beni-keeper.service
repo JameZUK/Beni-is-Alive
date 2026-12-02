@@ -1,0 +1,12 @@
+# Install: copy both units to ~/.config/systemd/user/, set ExecStart to where you cloned this repository,
+# put BENI_IP=<Beni's LAN address> in ~/beni/keeper.env, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now beni-keeper.timer
+[Unit]
+Description=Keep Beni on the home Wi-Fi (re-provision when it falls back to its hotspot)
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/beni/keeper.env
+ExecStart=%h/beni-local/scripts/beni/beni_keeper.sh
+TimeoutStartSec=240

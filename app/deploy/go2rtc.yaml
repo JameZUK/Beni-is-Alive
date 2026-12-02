@@ -1,0 +1,20 @@
+# go2rtc for Beni's live video. Each browser gets the best it can play over WebRTC/MSE:
+#  - Beni's native HEVC (stream copy from the gateway's /api/video.ts) for Safari / iPad;
+#  - an H.264 transcode, started only when a client needs it, for browsers without HEVC (Android Firefox).
+# The API is NOT published: nginx forwards only the player scripts and /go2rtc/api/ws?src=beni (behind Authelia).
+api:
+  listen: ":1984"
+  base_path: "/go2rtc"
+rtsp:
+  listen: "127.0.0.1:8554"     # internal only (ffmpeg transcodes read the stream back from here)
+webrtc:
+  listen: ":8555"              # published LAN-only via compose; browsers connect here directly
+  candidates:
+    - ${BENI_WEBRTC_CANDIDATE}   # IP:8555 browsers can reach, resolved from BENI_WEBRTC_HOST at start (compose)
+  ice_servers: []              # LAN only: no STUN/TURN
+streams:
+  beni:
+    - http://gateway:8770/api/video.ts
+    - ffmpeg:beni#video=h264
+log:
+  level: info

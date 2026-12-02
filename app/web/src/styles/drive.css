@@ -1,0 +1,899 @@
+/*
+ * Drive (screens/Pilot.tsx, components/drive/*), in the same frame and theme as every tab: the page bar and the
+ * tab bar / rail come from the shell, the parts are the app's (cards, chips, Home's tiles, the orange main button
+ * and cream secondary); only the live picture is dark. Four layouts, picked in JS from the window size, all one
+ * CSS grid of the same pieces:
+ *   .l-phone-port / .l-tab-port   picture / tool chips / tiles / Sit + Stand up / sticks with the gear between
+ *   .l-phone-land                 left column (Stand up, Sit, drive stick) | picture + chips | right column (tiles,
+ *                                 gear, camera stick)
+ *   .l-tab-land                   picture, chips and the controls on the left, the open tool docked on the right
+ * A tool takes the picture's place (.d-video.pip) except on a sideways iPad. Nothing changes size with state: the
+ * primary button keeps its place whether it says Stand up, STOP or Resume, and a tool never pushes the controls.
+ */
+
+html.drive-open,
+html.drive-open body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.main.main-drive {
+  max-width: none;
+  padding: 0;
+  animation: none;
+}
+
+.drive {
+  --glass: rgba(9, 8, 7, 0.62);
+  --stick: 132px;
+  --pip-w: 128px;
+  --gap: 8px;
+  --pad: var(--space-4); /* the same page margins as every tab (.main) */
+  position: relative;
+  box-sizing: border-box;
+  /* exactly the space between the page bar and the docked tab bar: one screen, nothing scrolls */
+  height: calc(100dvh - var(--header-h) - env(safe-area-inset-top) - var(--tabbar-h) - env(safe-area-inset-bottom));
+  display: grid;
+  gap: var(--gap);
+  padding: var(--space-3) var(--pad) var(--pad);
+  overflow: hidden;
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* with the rail (iPad / desktop, sideways phones) there is no bar at the bottom */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
+  .drive {
+    height: calc(100dvh - var(--header-h) - env(safe-area-inset-top));
+    padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
+  }
+}
+@media (min-width: 900px) {
+  .drive {
+    --pad: var(--space-6);
+    padding-top: var(--space-4);
+  }
+}
+.drive button {
+  touch-action: manipulation;
+}
+.drive :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---- the picture (or the open tool, with the picture as a picture-in-picture) ---- */
+
+.d-stage {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--video-bg, #000);
+}
+.d-video {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  background: var(--video-bg, #000);
+}
+/* contained, never cropped: what you see is the frame Beni records, and the people boxes line up */
+.d-video .liveview {
+  width: min(100cqw, 100cqh * 16 / 9);
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.d-video .liveview.vertical {
+  width: min(100cqw, 100cqh * 9 / 16);
+  aspect-ratio: 9 / 16;
+}
+.d-video .liveview-img {
+  object-fit: contain;
+}
+/* the LIVE label, the same on every tab's picture: top left */
+.d-video .liveview-still {
+  top: 10px;
+  left: 10px;
+  bottom: auto;
+  transform: none;
+  padding: 5px 10px;
+  background: var(--glass);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.d-video .hud-tr {
+  top: 10px;
+  right: 10px;
+}
+.d-vbtn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--glass);
+  color: #f7f1e8;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+.d-video.pip {
+  inset: auto 10px 10px auto;
+  z-index: 6;
+  width: var(--pip-w);
+  height: calc(var(--pip-w) * 0.75);
+  border-radius: 12px;
+  border: 2px solid #fff;
+  box-shadow: 0 8px 20px rgba(40, 25, 10, 0.35);
+}
+.d-video.pip .liveview-still,
+.d-video.pip .liveview-msg,
+.d-video.pip .liveview-targets,
+.d-video.pip .tbox-hit,
+.d-video.pip .hud {
+  display: none;
+}
+.d-pip-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---- the tools ---- */
+
+.d-toolchips {
+  grid-area: chips;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* the row scrolls edge to edge, its first chip lines up with the picture */
+  margin: 0 calc(-1 * var(--pad));
+  padding: 0 var(--pad);
+  scroll-padding: 0 var(--pad);
+}
+.d-toolchips::-webkit-scrollbar {
+  display: none;
+}
+.d-toolchip {
+  min-height: 40px;
+  padding: 0 13px;
+  font-size: 0.86rem;
+}
+/* Follow or a map drive is running: a dot on its chip */
+.d-toolchip.busy::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.d-toolchip.busy[aria-pressed='true']::after {
+  background: currentColor;
+}
+
+.d-tools {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.d-tools[hidden],
+.d-pane[hidden] {
+  display: none !important;
+}
+.d-tools.v-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+.d-tools.v-dock {
+  grid-area: dock;
+}
+.d-tools-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 6px 0 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent-text);
+}
+.d-tools-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.d-tools-head .icon-btn {
+  width: 40px;
+  height: 40px;
+}
+.d-tools-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+/* the picture-in-picture sits over the bottom corner: the tool scrolls clear of it */
+.d-tools.v-stage .d-tools-body {
+  padding-bottom: calc(var(--pip-w) * 0.75 + 22px);
+}
+.d-stack {
+  display: grid;
+  gap: 10px;
+}
+.d-sec {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.d-h {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.d-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.d-sec > p {
+  margin: 0;
+}
+/* panels written as stand-alone cards (Senses, Body, the old sections) sit flat inside the tool panel */
+.d-tools .card {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.d-pane > .card,
+.d-pane > section.card {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* ---- tiles: Home's tiles (Tricks, Record, Speak, Mute) ---- */
+
+.d-tiles {
+  grid-area: tiles;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.d-quick-btn {
+  --tone: var(--accent);
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 36%, var(--border));
+  background: linear-gradient(158deg, color-mix(in srgb, var(--tone) 13%, var(--surface)), var(--surface) 75%);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--tone) 55%, transparent);
+  transition: transform 180ms var(--spring);
+}
+.d-quick-btn > svg {
+  flex: none;
+  color: color-mix(in srgb, var(--tone) 82%, var(--text));
+}
+.d-quick-btn > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.d-quick-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.d-quick-btn.on,
+.d-quick-btn[aria-pressed='true'] {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 22%, var(--surface));
+}
+.d-quick-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.d-tricks-toggle {
+  --tone: var(--sun);
+}
+.d-rec {
+  --tone: var(--rec);
+}
+.d-speak {
+  --tone: var(--sky);
+}
+.d-mute {
+  --tone: var(--mint);
+}
+/* Record: a red dot that becomes a stop square */
+.d-rec .d-rec-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--rec);
+  transition:
+    border-radius 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+.d-rec.on .d-rec-dot {
+  border-radius: 4px;
+  transform: scale(0.82);
+}
+
+/* ---- Sit + the main button (Stand up → STOP → Resume, same place, same size) ---- */
+
+.d-sitstand {
+  grid-area: sitstand;
+  display: flex;
+  gap: var(--gap);
+}
+.d-primary {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: var(--accent-ink);
+  font: inherit;
+  cursor: pointer;
+  --hold-fill: rgba(255, 255, 255, 0.45);
+}
+.d-primary.go {
+  background-color: var(--accent);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 72%, #000);
+}
+.d-primary.stop {
+  background-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--danger) 66%, #000);
+}
+.d-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.d-prim-l {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1;
+}
+.d-prim-s {
+  font-size: 11.5px;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.d-sit {
+  flex: 0 0 104px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.d-sit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- the sticks and the gear ---- */
+
+.d-deck {
+  grid-area: deck;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  min-height: 0;
+}
+.d-stick {
+  position: relative;
+  flex: none;
+  width: var(--stick);
+  height: var(--stick);
+}
+.d-stick-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11%;
+  z-index: 1;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+/* a cream well with the app's orange knob (the knob shows a lock until Beni stands) */
+.drive .joystick {
+  box-sizing: border-box;
+  border: 1.5px solid var(--border-strong);
+  background: radial-gradient(circle at 50% 45%, var(--surface) 0 34%, var(--surface-2) 35% 100%);
+  box-shadow: inset 0 2px 12px rgba(90, 55, 20, 0.12);
+}
+.drive .joystick svg {
+  inset: -1.5px;
+}
+.drive .joystick svg circle:first-of-type {
+  fill: transparent;
+  stroke: transparent;
+}
+.drive .joystick .knob {
+  display: grid;
+  place-items: center;
+}
+.drive .joystick.locked .knob {
+  background: var(--surface);
+  box-shadow:
+    0 6px 14px -4px rgba(90, 55, 20, 0.35),
+    0 0 0 1px var(--border);
+}
+.drive .joystick.locked .knob::after {
+  content: '';
+  width: 38%;
+  height: 38%;
+  background: var(--text-dim);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1zM8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Gear: L M H in a cream well (High at the top when upright, like a gear lever) */
+.d-gear {
+  grid-area: gear;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.d-gear-label {
+  margin: 0 4px 0 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.d-gear-btn {
+  width: 44px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+.d-gear-btn.on {
+  background: var(--surface);
+  color: var(--accent-text);
+  box-shadow: 0 2px 6px rgba(90, 55, 20, 0.18);
+}
+.d-gear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.d-gear.vertical {
+  flex-direction: column;
+}
+.d-gear.vertical .d-gear-label {
+  margin: 3px 0 1px;
+}
+.d-gear.vertical .d-gear-btn {
+  width: 42px;
+  min-height: 44px;
+}
+
+/* ---- messages (in the bar's chip pop-over) and the tricks pop-over ---- */
+
+.d-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+.alerts-chip .d-dot {
+  width: 8px;
+  height: 8px;
+}
+.d-dot.ok {
+  background: var(--ok);
+}
+.d-dot.info {
+  background: var(--info);
+}
+.d-dot.warn {
+  background: var(--warn);
+}
+.d-dot.danger {
+  background: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 28%, transparent);
+}
+.d-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.d-msg > .d-dot {
+  margin-top: 4px;
+}
+.d-msg-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.d-msg-text strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+.d-msg-text span {
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: var(--text-dim);
+}
+.d-msg-act {
+  flex: none;
+  align-self: center;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.d-msg-act.danger {
+  background-color: var(--danger);
+  color: #fff;
+}
+.d-rec-led {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  animation: d-blink 1.2s steps(2, jump-none) infinite;
+}
+@keyframes d-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.d-pop {
+  position: absolute;
+  z-index: 20;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  user-select: text;
+  -webkit-user-select: text;
+}
+.d-tricks {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  max-width: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.d-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.d-pop-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+}
+.d-icon-btn {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.d-tricks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.d-trick {
+  min-height: 48px;
+  padding: 0 6px;
+  border: 1.5px dashed color-mix(in srgb, var(--sun) 75%, transparent);
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--sun) 12%, var(--surface));
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.d-trick:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.d-pop-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-dim);
+}
+
+/* ==== upright (phone and iPad) ================================================================================ */
+
+.l-phone-port,
+.l-tab-port {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(140px, 1fr) auto auto auto auto;
+  grid-template-areas:
+    'stage'
+    'chips'
+    'tiles'
+    'sitstand'
+    'deck';
+}
+/* upright iPad: the picture stays near its own shape (no tall black bars); the sticks keep to the bottom edge */
+.l-tab-port {
+  --pip-w: 200px;
+  grid-template-rows: minmax(160px, calc((100vw - 2 * var(--pad)) * 0.75)) auto auto auto minmax(var(--stick), 1fr);
+}
+.l-tab-port .d-deck {
+  align-self: end;
+  justify-content: space-around;
+}
+.l-tab-port .d-quick-btn {
+  min-height: 62px;
+  font-size: 0.9rem;
+}
+.l-tab-port .d-primary,
+.l-tab-port .d-sit {
+  height: 64px;
+}
+.l-tab-port .d-sit {
+  flex-basis: 160px;
+}
+@media (max-width: 360px) {
+  .l-phone-port {
+    --gap: 6px;
+  }
+  .l-phone-port .d-sit {
+    flex-basis: 84px;
+  }
+}
+/* short upright phones (small screens, a browser's own bars): slimmer rows so the picture keeps some height */
+@media (orientation: portrait) and (max-height: 640px) {
+  .l-phone-port .d-quick-btn {
+    min-height: 46px;
+    flex-direction: row;
+    gap: 6px;
+  }
+  .l-phone-port .d-primary,
+  .l-phone-port .d-sit {
+    height: 50px;
+  }
+}
+
+/* ==== sideways phone ========================================================================================== */
+
+.l-phone-land {
+  --pip-w: 112px;
+  grid-template-columns: max(var(--stick), 156px) minmax(0, 1fr) max(var(--stick), 156px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'left stage right'
+    'left chips right';
+}
+.d-col {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+.d-col-l {
+  grid-area: left;
+}
+.d-col-r {
+  grid-area: right;
+}
+.d-col .d-stick {
+  margin-top: auto;
+  align-self: center;
+}
+.d-col .d-primary {
+  flex: none;
+  height: 52px;
+}
+.d-col .d-sit {
+  flex: none;
+  height: 44px;
+}
+.d-col .d-tiles {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.d-col .d-quick-btn {
+  min-height: 42px;
+  flex-direction: row;
+  gap: 5px;
+  font-size: 0.75rem;
+}
+.d-col .d-gear {
+  align-self: center;
+}
+.d-col .d-gear-label {
+  display: none;
+}
+/* the tool chips are icons only here (each has its name as a tooltip and in the open tool's title) */
+.l-phone-land .d-toolchip {
+  flex: 1 1 0;
+  min-width: 40px;
+  max-width: 56px;
+  justify-content: center;
+  padding: 0;
+}
+.l-phone-land .d-toolchip > span {
+  display: none;
+}
+.l-phone-land .d-toolchips {
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  justify-content: space-between;
+}
+.l-phone-land .d-tricks {
+  top: 6px;
+}
+
+/* ==== sideways iPad and desktop: the open tool docks on the right ============================================== */
+
+.l-tab-land {
+  grid-template-columns: var(--stick) minmax(0, 1fr) var(--stick);
+  grid-template-rows: minmax(0, 1fr) auto auto auto auto;
+  grid-template-areas:
+    'stage  stage    stage'
+    'chips  chips    chips'
+    'dstick tiles    cstick'
+    'dstick sitstand cstick'
+    'dstick gear     cstick';
+}
+.l-tab-land.tool-open {
+  grid-template-columns: var(--stick) minmax(0, 1fr) var(--stick) clamp(320px, 30vw, 420px);
+  grid-template-areas:
+    'stage  stage    stage  dock'
+    'chips  chips    chips  dock'
+    'dstick tiles    cstick dock'
+    'dstick sitstand cstick dock'
+    'dstick gear     cstick dock';
+}
+.l-tab-land .d-deck {
+  display: contents;
+}
+.l-tab-land .d-stick-drive {
+  grid-area: dstick;
+  align-self: end;
+}
+.l-tab-land .d-stick-cam {
+  grid-area: cstick;
+  align-self: end;
+}
+.l-tab-land .d-gear {
+  justify-self: center;
+}
+.l-tab-land .d-toolchips {
+  margin: 0;
+  padding: 0;
+}
+.l-tab-land .d-tiles,
+.l-tab-land .d-sitstand {
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+.l-tab-land .d-primary,
+.l-tab-land .d-sit {
+  height: 60px;
+}
+.l-tab-land .d-tricks {
+  top: 16px;
+}

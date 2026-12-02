@@ -1,0 +1,10 @@
+# Chaquopy's own native runtime libraries, needed by the prebuilt Android wheels of numpy and cffi. The phone's
+# packages are installed with --no-deps (requirements-android.txt is complete), so these must be listed too;
+# they live only in Chaquopy's repository (https://chaquo.com/pypi-13.1/), not on PyPI.
+#   cffi  -> libffi
+#   numpy -> OpenBLAS (-> libgfortran) and libc++
+# cryptography needs OpenSSL, which Chaquopy's Python runtime already ships (libssl_python, libcrypto_python).
+chaquopy-libffi==3.3
+chaquopy-openblas==0.2.20
+chaquopy-libgfortran==4.9
+chaquopy-libcxx==180000

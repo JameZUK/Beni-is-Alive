@@ -1,0 +1,14 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+.kotlin/
+# the bundled ffmpeg: build output of ffmpeg/build.sh
+/app/src/main/jniLibs/

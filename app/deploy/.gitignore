@@ -1,0 +1,5 @@
+.env
+tls/
+data/
+authelia/*
+!authelia/configuration.yml.example

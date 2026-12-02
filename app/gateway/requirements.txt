@@ -1,0 +1,12 @@
+# beni-gateway + beni-mcp (Python 3.14): what the gateway needs, pinned exactly. The image installs it with
+# requirements.lock as constraints (every transitive version too). Tests: requirements-dev.txt.
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt -c requirements.lock
+fastapi==0.163.1
+uvicorn[standard]==0.54.0
+cryptography==50.0.2
+httpx==0.28.1
+mcp==2.3.0
+anthropic==1.17.0
+vosk==0.3.45
+numpy==2.5.5
+onnxruntime==1.32.0

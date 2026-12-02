@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Beni</string>
+    <string name="shortcut_away_short">Away mode</string>
+    <string name="shortcut_away_long">Away mode (connect straight to Beni)</string>
+    <string name="shortcut_settings_short">App settings</string>
+    <string name="shortcut_settings_long">Phone app settings</string>
+    <string name="shortcut_onboard_short">Set up Beni</string>
+    <string name="shortcut_onboard_long">Set up Beni\'s Wi-Fi</string>
+</resources>

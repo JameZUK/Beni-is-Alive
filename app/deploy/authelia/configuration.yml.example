@@ -1,0 +1,49 @@
+# Authelia for Beni Local. init-authelia.sh copies this to ./authelia/configuration.yml (mode 600)
+# and replaces every CHANGE_ME with its own random value. Users go in ./authelia/users_database.yml.
+theme: 'dark'
+
+server:
+  # The /authelia prefix puts the login page on the same origin and port as the app.
+  address: 'tcp://0.0.0.0:9091/authelia'
+
+log:
+  level: 'info'
+
+identity_validation:
+  reset_password:
+    jwt_secret: 'CHANGE_ME'
+
+authentication_backend:
+  password_reset:
+    disable: true
+  file:
+    path: '/config/users_database.yml'
+    password:
+      algorithm: 'argon2'
+
+access_control:
+  default_policy: 'one_factor'
+
+session:
+  secret: 'CHANGE_ME'
+  cookies:
+    - name: 'beni_session'
+      domain: 'beni-local.home.arpa'                # = BENI_HOSTNAME (init-authelia.sh fills it in)
+      authelia_url: 'https://beni-local.home.arpa:3001/authelia'
+      expiration: '12 hours'
+      inactivity: '30 days'
+      remember_me: '90 days'
+
+regulation:
+  max_retries: 5
+  find_time: '2 minutes'
+  ban_time: '5 minutes'
+
+storage:
+  encryption_key: 'CHANGE_ME'
+  local:
+    path: '/config/db.sqlite3'
+
+notifier:
+  filesystem:
+    filename: '/config/notification.txt'

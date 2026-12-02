@@ -1,0 +1,25 @@
+{
+  "name": "Beni Local",
+  "short_name": "Beni",
+  "description": "Local, offline control and debugging for a Beni camera robot.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "categories": ["utilities", "photo"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Drive", "url": "./drive", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Talk", "url": "./talk", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

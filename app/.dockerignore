@@ -1,0 +1,7 @@
+gateway/.venv
+gateway/tests
+**/__pycache__
+**/*.pyc
+web/node_modules
+web/src
+deploy

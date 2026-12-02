@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home · iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;family=Nunito:wght@400..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a84a1c}a:hover{color:#7a3210}
+.hi-svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hi-face{flex:none;display:grid;place-items:center;border-radius:30%;background:#2a2320;box-shadow:inset 0 0 0 4px #fffdf9,0 0 0 1px rgba(70,45,20,0.14)}
+.hi-eye{display:inline-block;width:22%;height:36%;margin:0 6%;border-radius:999px;background:#ff7a45;box-shadow:0 0 9px rgba(255,122,69,0.85)}
+.hi-rail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:76px;min-height:62px;border-radius:16px;color:#6c5e51;text-decoration:none;font-size:11.5px;font-weight:800}
+.hi-rail[aria-current="page"]{background:#ff7a45;color:#2a1206}
+.hi-tile{--tone:#ff7a45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:104px;padding:8px 4px;box-sizing:border-box;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--tone) 38%,rgba(70,45,20,0.1));background:linear-gradient(158deg,color-mix(in srgb,var(--tone) 14%,#ffffff),#ffffff 75%);color:#2c2118;text-decoration:none;font:inherit;font-size:13px;font-weight:800;line-height:1.15;text-align:center;cursor:pointer;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--tone) 55%,transparent)}
+.hi-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--tone);color:#ffffff}
+.hi-card{position:absolute;box-sizing:border-box;border-radius:22px;background:#ffffff;border:1px solid rgba(70,45,20,0.10)}
+.hi-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(70,45,20,0.14);background:#f6eee3;color:#2c2118;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.hi-stat{padding:10px 12px;border-radius:12px;background:#f6eee3}
+.hi-k{font-size:11px;font-weight:800;letter-spacing:0.04em;color:#6c5e51}
+.hi-v{font-size:14.5px;font-weight:800}
+</style>
+</helmet>
+<div style="position: relative; width: 1180px; height: 820px; overflow: hidden; background: #fbf5ec; font-family: 'Nunito', system-ui, sans-serif; color: #2c2118">
+
+<nav aria-label="Main" style="position: absolute; left: 0; top: 0; bottom: 0; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; box-sizing: border-box; background: #fffdf9; border-right: 1px solid rgba(70,45,20,0.08)">
+<span class="hi-face" style="width: 54px; height: 54px; margin-bottom: 10px" aria-hidden="true"><span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center"><span class="hi-eye"></span><span class="hi-eye"></span></span></span>
+<a class="hi-rail" href="HomeIpad.dc.html" aria-current="page"><svg class="hi-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"></path></svg>Home</a>
+<a class="hi-rail" href="TalkIpad.dc.html"><svg class="hi-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Talk</a>
+<a class="hi-rail" href="DriveIpadLandscape.dc.html"><svg class="hi-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M3.5 10.5l5.6 1M14.9 11.5l5.6-1M12 15v6"></path></svg>Drive</a>
+<a class="hi-rail" href="#"><svg class="hi-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 8a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3"></path></svg>Gallery</a>
+<span style="flex: 1 1 auto"></span>
+<a class="hi-rail" href="#"><svg class="hi-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+
+<header style="position: absolute; left: 96px; top: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 24px; box-sizing: border-box">
+<div style="flex: 1 1 auto; display: flex; flex-direction: column; line-height: 1.15">
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 21px">Beni</span>
+<span style="font-size: 12.5px; font-weight: 800; color: #6c5e51">Up and about</span>
+</div>
+<button type="button" aria-label="Status: Too dark, and 1 more" style="flex: none; height: 38px; padding: 0 12px; display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; border: 1px solid rgba(224,154,0,0.55); background: rgba(255,191,77,0.22); color: #2c2118; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">
+<svg class="hi-svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"></path></svg>Too dark: obstacle avoidance off<span style="padding: 1px 7px; border-radius: 999px; background: rgba(70,45,20,0.10); font-size: 11.5px">+1</span>
+</button>
+</header>
+
+<section aria-label="Beni" class="hi-card" style="left: 120px; top: 76px; width: 560px; height: 220px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(120% 150% at 0% 0%, rgba(255,122,69,0.26), rgba(255,122,69,0) 55%), radial-gradient(95% 130% at 100% 100%, rgba(34,184,165,0.20), rgba(34,184,165,0) 58%), #ffffff; border: 1.5px solid rgba(255,122,69,0.2); box-shadow: 0 22px 48px -26px rgba(255,122,69,0.6)">
+<div style="display: flex; align-items: center; gap: 18px">
+<span class="hi-face" style="width: 104px; height: 104px" aria-hidden="true"><span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center"><span class="hi-eye"></span><span class="hi-eye"></span></span></span>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 800; color: #6c5e51">Hi, I’m Beni</span>
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.02">Up and about</span>
+<span style="font-size: 14px; font-weight: 700; color: #6c5e51">say “Beni Beni” or tap Talk</span>
+<div style="display: flex; gap: 6px; margin-top: 4px">
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 11px; border-radius: 999px; background: rgba(31,148,97,0.12); font-size: 12.5px; font-weight: 800; color: #176c47">Battery 87%</span>
+<span style="display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px; background: rgba(34,184,165,0.14); font-size: 12.5px; font-weight: 800; color: #136b60">Listening for “Beni Beni”</span>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 10px">
+<a href="TalkIpad.dc.html" style="flex: 1 1 0; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 15px; background: #ff7a45; color: #2a1206; text-decoration: none; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 17px; box-shadow: 0 6px 0 #c9562b">Talk to Beni</a>
+<a href="DriveIpadLandscape.dc.html" style="flex: 1 1 0; min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 15px; background: #f6eee3; color: #2c2118; text-decoration: none; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 17px; border: 1px solid rgba(70,45,20,0.12)">Drive</a>
+</div>
+</section>
+
+<div style="position: absolute; left: 120px; top: 308px; width: 560px; height: 315px; overflow: hidden; border-radius: 22px; background: #000000">
+<dc-import name="Scene" hint-size="560px,315px"></dc-import>
+<a href="DriveIpadLandscape.dc.html" style="position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 999px; background: rgba(9,8,7,0.7); color: #f7f1e8; text-decoration: none; font-size: 12.5px; font-weight: 800">
+<span style="width: 7px; height: 7px; border-radius: 50%; background: #44d39b"></span>Live peek · tap to drive</a>
+</div>
+
+<a href="TalkIpad.dc.html" class="hi-card" style="left: 120px; top: 635px; width: 560px; height: 72px; display: flex; align-items: center; gap: 12px; padding: 0 16px; color: #2c2118; text-decoration: none">
+<span class="hi-face" style="width: 36px; height: 36px" aria-hidden="true"><span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center"><span class="hi-eye"></span><span class="hi-eye"></span></span></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">On my way! Following you now. Wave if I fall behind.</span>
+<span style="font-size: 12.5px; font-weight: 800; color: #a84a1c">2 min ago · continue the chat</span>
+</span>
+</a>
+
+<h2 style="position: absolute; left: 706px; top: 78px; margin: 0; display: flex; align-items: center; gap: 9px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 20px">
+<span style="width: 6px; height: 19px; border-radius: 999px; background: linear-gradient(#ff7a45, #ef4d6a)"></span>Things to do</h2>
+<div style="position: absolute; left: 704px; top: 114px; width: 452px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<button type="button" class="hi-tile" style="--tone: #ef4d6a"><span class="hi-ic"><span style="width: 17px; height: 17px; border-radius: 50%; background: #ffffff"></span></span>Record</button>
+<a class="hi-tile" style="--tone: #22b8a5" href="DriveIpadLandscape.dc.html"><span class="hi-ic"><svg class="hi-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M6 20a6 6 0 0 1 12 0"></path></svg></span>Follow me</a>
+<a class="hi-tile" style="--tone: #e9a800" href="DriveIpadLandscape.dc.html"><span class="hi-ic"><svg class="hi-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg></span>Tricks</a>
+<button type="button" class="hi-tile" style="--tone: #ef4d6a"><span class="hi-ic"><svg class="hi-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0a3 3 0 1 1 6 0M20 16a3 3 0 1 1-6 0a3 3 0 1 1 6 0"></path></svg></span>Dance!</button>
+<button type="button" class="hi-tile" style="--tone: #4aa3ff"><span class="hi-ic"><svg class="hi-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10M11 13l-2 4h4l-2 4"></path></svg></span>Go charge</button>
+<a class="hi-tile" style="--tone: #4aa3ff" href="#"><span class="hi-ic"><svg class="hi-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M7 6h10a5 5 0 0 1 5 5v1a5 5 0 0 1-9 3h-2a5 5 0 0 1-9-3v-1a5 5 0 0 1 5-5z"></path></svg></span>Games</a>
+<a class="hi-tile" style="--tone: #ff7a45" href="#"><span class="hi-ic"><svg class="hi-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 8a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3"></path></svg></span>Gallery</a>
+<a class="hi-tile" style="--tone: #22b8a5" href="DriveIpadLandscape.dc.html"><span class="hi-ic"><svg class="hi-svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path></svg></span>Sounds</a>
+</div>
+
+<section aria-label="Behind the scenes" class="hi-card" style="left: 704px; top: 344px; width: 452px; height: 452px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 17px">Behind the scenes</h2>
+<span style="font-size: 12.5px; font-weight: 800; color: #176c47">● live</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<div class="hi-stat"><div class="hi-k">FIRMWARE</div><div class="hi-v">26.10.28.4</div></div>
+<div class="hi-stat"><div class="hi-k">LINK</div><div class="hi-v">RTT 38 ms · −51 dBm</div></div>
+<div class="hi-stat"><div class="hi-k">STORAGE</div><div class="hi-v">56 MB free of 119 MB</div></div>
+<div class="hi-stat"><div class="hi-k">GATEWAY</div><div class="hi-v">live · up 2 h</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<button type="button" class="hi-btn">Sync time</button>
+<button type="button" class="hi-btn">Ping</button>
+<button type="button" class="hi-btn">Reconnect</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; font-size: 13px">
+<span class="hi-k">RECENT EVENTS</span>
+<div style="display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 10px; background: #fbf5ec"><span style="font-weight: 700">Link ready</span><span style="color: #6c5e51">20:05</span></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 10px; background: #fbf5ec"><span style="font-weight: 700">Recording saved</span><span style="color: #6c5e51">19:52</span></div>
+<div style="display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 10px; background: #fbf5ec"><span style="font-weight: 700">Gesture: thumbs-up</span><span style="color: #6c5e51">19:51</span></div>
+</div>
+<div style="display: flex; gap: 14px; margin-top: auto; font-size: 13.5px; font-weight: 800">
+<a href="#">All events</a><a href="#">Gateway details</a><a href="#">Developer tools</a>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

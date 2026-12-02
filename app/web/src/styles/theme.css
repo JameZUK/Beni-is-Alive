@@ -1,0 +1,124 @@
+/*
+ * Beni Local theme tokens: "friendly companion". Warm cream by day, deep ink by night, a tangerine
+ * accent (Beni's glow) with mint and sun as supporting colours. Every colour, radius, font and motion
+ * curve in the app comes from these variables. The accent can be changed at runtime (Settings → App),
+ * which overrides --accent on <html>; --accent-ink is recomputed for contrast.
+ */
+@import '@fontsource-variable/fredoka/index.css';
+@import '@fontsource-variable/nunito/index.css';
+
+:root {
+  /* brand */
+  --accent: #ff7a45;
+  --accent-ink: #2a1206; /* text/icons on top of --accent */
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
+  --mint: #22b8a5;
+  --sun: #ffc23d;
+  --berry: #ef4d6a;
+  --sky: #4aa3ff;
+
+  /* type: Fredoka (rounded, characterful) for display, Nunito for reading */
+  --font-display: 'Fredoka Variable', 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Nunito Variable', ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-hero: 2.5rem;
+
+  /* shape */
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  /* spacing & sizing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --touch: 46px;
+  --tabbar-h: 58px;
+  --rail-w: 104px;
+  --header-h: 60px;
+  --content-max: 1180px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur: 200ms;
+}
+
+/* Dark: deep ink with warm light (default until prefs apply the saved/system choice) */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #11141d;
+  --bg-elev: #161a26;
+  --surface: #1b2030;
+  --surface-2: #232a3d;
+  --surface-3: #2c3449;
+  --map-wall: #d6cfc2;
+  --border: rgba(255, 244, 230, 0.08);
+  --border-strong: rgba(255, 244, 230, 0.16);
+  --text: #f7f1e8;
+  --text-dim: #bdb3a7;
+  --text-faint: #8f877e;
+  --ok: #44d39b;
+  --warn: #ffbf4d;
+  --danger: #ff6b7a;
+  --info: #6cb4ff;
+  --rec: #ff4d5e;
+  --focus: #ffd8c6;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --scrim: rgba(6, 8, 14, 0.7);
+  --video-bg: #07090d;
+  --accent-text: color-mix(in srgb, var(--accent) 82%, #fff);
+  --face: #0d1018;
+  --face-glow: var(--accent);
+  --atmos-1: color-mix(in srgb, var(--accent) 14%, transparent);
+  --atmos-2: color-mix(in srgb, var(--mint) 10%, transparent);
+  --dot: rgba(255, 244, 230, 0.05);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fbf5ec;
+  --bg-elev: #fffdf9;
+  --surface: #ffffff;
+  --surface-2: #f6eee3;
+  --surface-3: #eee3d3;
+  --map-wall: #3f4552;
+  --border: rgba(70, 45, 20, 0.1);
+  --border-strong: rgba(70, 45, 20, 0.2);
+  --text: #2c2118;
+  --text-dim: #6c5e51;
+  --text-faint: #978878;
+  --ok: #1f9461;
+  --warn: #b86e00;
+  --danger: #d23b4f;
+  --info: #2b78c9;
+  --rec: #e0304a;
+  --focus: #2c2118;
+  --shadow-sm: 0 1px 2px rgba(90, 55, 20, 0.1);
+  --shadow: 0 10px 28px rgba(90, 55, 20, 0.1), 0 2px 6px rgba(90, 55, 20, 0.06);
+  --shadow-lg: 0 24px 60px rgba(90, 55, 20, 0.16);
+  --scrim: rgba(44, 33, 24, 0.42);
+  --video-bg: #14110e;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-text: color-mix(in srgb, var(--accent) 62%, #3a1a08);
+  --face: #2a2320;
+  --face-glow: var(--accent);
+  --atmos-1: color-mix(in srgb, var(--accent) 12%, transparent);
+  --atmos-2: color-mix(in srgb, var(--mint) 12%, transparent);
+  --dot: rgba(70, 45, 20, 0.06);
+}

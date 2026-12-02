@@ -1,0 +1,3 @@
+# the gateway's requirements plus the test runner (not in the image)
+-r requirements.txt
+pytest==9.2.0

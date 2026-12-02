@@ -1,0 +1,48 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-22T20:50:00Z" },
+  "title": "Beni redesign mockups",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 844, "h": 390, "title": "Drive · phone sideways", "is_interactive": true, "radius": 28 },
+    "DrivePhoneLandMap.dc.html": { "x": 0, "y": 510, "w": 844, "h": 390, "title": "Drive · phone sideways · Map open while exploring", "is_interactive": true, "radius": 28 },
+    "DrivePhonePortrait.dc.html": { "x": 924, "y": 0, "w": 390, "h": 844, "title": "Drive · phone upright", "is_interactive": true, "radius": 36 },
+    "DrivePhonePortraitFolded.dc.html": { "x": 1394, "y": 0, "w": 390, "h": 844, "title": "Drive · phone upright · folded, Drive options", "is_interactive": true, "radius": 36 },
+    "DriveIpadLandscape.dc.html": { "x": 0, "y": 1300, "w": 1180, "h": 820, "title": "Drive · iPad sideways (cockpit)", "is_interactive": true, "radius": 24 },
+    "DriveIpadPortrait.dc.html": { "x": 1260, "y": 1300, "w": 820, "h": 1180, "title": "Drive · iPad upright", "is_interactive": true, "radius": 24 },
+    "ToolPanel.dc.html": { "x": 0, "y": 2880, "w": 420, "h": 720, "title": "Tool panel · every Drive function, 8 tabs", "is_interactive": true },
+    "Scene.dc.html": { "x": 500, "y": 2880, "w": 640, "h": 360, "title": "Live view (illustration)", "is_interactive": true },
+    "TalkPhone.dc.html": { "x": 0, "y": 3980, "w": 390, "h": 844, "title": "Talk · phone", "is_interactive": true, "radius": 36 },
+    "HomePhone.dc.html": { "x": 470, "y": 3980, "w": 390, "h": 844, "title": "Home · phone", "is_interactive": true, "radius": 36 },
+    "TalkIpad.dc.html": { "x": 940, "y": 3980, "w": 1180, "h": 820, "title": "Talk · iPad", "radius": 24 },
+    "HomeIpad.dc.html": { "x": 2200, "y": 3980, "w": 1180, "h": 820, "title": "Home · iPad", "radius": 24 }
+  },
+  "order": [
+    "Main.dc.html",
+    "DrivePhoneLandMap.dc.html",
+    "DrivePhonePortrait.dc.html",
+    "DrivePhonePortraitFolded.dc.html",
+    "DriveIpadLandscape.dc.html",
+    "DriveIpadPortrait.dc.html",
+    "ToolPanel.dc.html",
+    "Scene.dc.html",
+    "TalkPhone.dc.html",
+    "HomePhone.dc.html",
+    "TalkIpad.dc.html",
+    "HomeIpad.dc.html"
+  ],
+  "notes": {
+    "t1": { "x": 0, "y": -300, "text": "Drive · phone", "kind": "title1", "maxW": 1784 },
+    "t2": { "x": 0, "y": 1000, "text": "Drive · iPad", "kind": "title1", "maxW": 2080 },
+    "t3": { "x": 0, "y": 2580, "text": "Tool panel & live view", "kind": "title1", "maxW": 1140 },
+    "t4": { "x": 0, "y": 3680, "text": "Talk & Home", "kind": "title1", "maxW": 3380 },
+    "s1": { "x": 2160, "y": 0, "w": 400, "fill": "orange", "text": "One place for messages. The top strip holds Beni's state (left), its current message (middle: fixed width, one line, tap for the full list and any action) and REC, battery and signal (right). Alerts, follow status, map progress, errors and confirmations all appear there. Nothing slides in and pushes a control." },
+    "s2": { "x": 2160, "y": 560, "w": 400, "fill": "orange", "text": "Controls never move. The drive stick, the big button (Stand up → STOP → Resume, same spot), Sit, gear and the side rails stay put in every state. Tools opens as a drawer that covers only the camera stick, so you can keep driving with the map open." },
+    "s3": { "x": 2160, "y": 1300, "w": 400, "fill": "teal", "text": "iPad sideways is a cockpit: video with the controls underneath on the left, the tool panel docked on the right, so the map, camera or sound stay open while you drive. iPad upright stacks video, tools and controls like the upright phone." },
+    "s4": { "x": 2160, "y": 1860, "w": 400, "fill": "blue", "text": "Keyboard & mouse: W A S D drive · arrow keys move the head · Space = STOP · hold Enter = stand up · Esc closes panels · 1–8 switch tool tabs · R records. With a mouse the layout gets denser and shows hover labels; with touch every target stays 44 px or larger." },
+    "s5": { "x": 1220, "y": 2880, "w": 420, "fill": "purple", "text": "Every function from today's seven decks lives in one tool panel with eight tabs: Drive options, Follow (new: it had no home in full-screen mode), Map, Camera, Shots, Sound, Senses and Body. The same panel everywhere: a drawer on a sideways phone, a band on upright screens, docked on a sideways iPad." },
+    "s6": { "x": 3460, "y": 3980, "w": 420, "fill": "green", "text": "Talk and Home: one top bar (with the alert chip) instead of two headers, a docked tab bar instead of the floating one, the conversation filling the space and the live view as picture-in-picture. Home fits one screen: compact status, camera peek, last chat and all eight actions." }
+  },
+  "designSystems": []
+}

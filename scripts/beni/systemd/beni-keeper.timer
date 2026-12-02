@@ -1,0 +1,10 @@
+[Unit]
+Description=Check every minute that Beni is on the home Wi-Fi
+
+[Timer]
+OnBootSec=90
+OnUnitInactiveSec=60
+AccuracySec=10
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,3489 @@
+{
+ "version": 1,
+ "generated_by": "re_work/semantics/build_semantics.py (static RE of libapp.so; no device/network)",
+ "legend": {
+  "C": "confirmed from disassembly",
+  "I": "inferred (names/strings/structure)",
+  "?": "open"
+ },
+ "conventions": {
+  "success": "0 is success for every retCode/result/returnCode/errorCode (the device->app code maps never list 0); camera/capture_controls_set additionally needs appliedMask == updateMask and failedMask == 0.",
+  "reply_code_maps": "Each command service maps device codes to app error codes 2xxxxx (domain = 200000 + 100*module + n); the app shows the zh/en text from function 0x9cbf04. camera/pre_record_set errorCode is already an app code.",
+  "smi": "Values read from registers are raw; Dart objects (named args, clamp() bounds, stub-baked constants) are Smi (value << 1) and were decoded.",
+  "raw_models": "Status decoders copy proto fields into plain Dart models in tag order (8-byte ints, 4-byte compressed pointers for bytes/Int64); offsets in evidence refer to those models."
+ },
+ "commands": {
+  "camera/record": {
+   "summary": "Start / stop video recording.",
+   "flow": "Record button (CaptureMixin 0x13cb898, labels \"开始录制\"/\"停止录制\") -> record service 0x15fea84 via thunks 0x12a2290 (action=1) / 0x12a32d0 (action=2) -> 0x15fec04 builds the request model (0x12a2ffc) and sends it (0x12a2390, timeout 80 s). Rejected -> toast \"录像命令被板端拒绝: \"; no/unknown reply -> \"录像命令结果未知，等待板端状态\" and the app waits for status/camera/status.",
+   "fields": {
+    "action": {
+     "values": {
+      "1": "start recording",
+      "2": "stop recording"
+     },
+     "confidence": "C",
+     "evidence": "0x12a22a4 mov x2,#1 / 0x12a32e4 mov x2,#2 -> 0x15fea84; meaning fixed by the reply check 0x12a2344 (action==1 => expect state 2 else 0) and the legacy fallback 0x15feadc (action==1 => camera/unified triggerFlags 2 else 0)"
+    },
+    "requestId": {
+     "confidence": "C",
+     "evidence": "0x12a3084 (counter at service+0x37, ka::_kqd = native current-time [I: µs]); echo check 0x12a2308",
+     "note": "uint64 = (DateTime current time in microseconds << 4) | (per-service counter & 0xF). Any unique value works; the reply must echo it."
+    }
+   },
+   "reply": {
+    "action": {
+     "confidence": "C",
+     "evidence": "0x12a2334",
+     "note": "echo of the request action; must match"
+    },
+    "requestId": {
+     "confidence": "C",
+     "evidence": "0x12a2300",
+     "note": "echo; mismatch -> \"record_response_identity_mismatch\""
+    },
+    "state": {
+     "values": {
+      "0": "idle (stop accepted)",
+      "2": "recording (start accepted)"
+     },
+     "confidence": "C",
+     "evidence": "0x12a2340..0x12a235c; checked only when service+0x3f == 2 (0x15feafc; [I] = status/camera/status recordResponseVersion), otherwise the state is not validated",
+     "note": "Not the same space as status/camera/status.recordingState (there 1=recording, 2=pre-recording)."
+    }
+   },
+   "example": {
+    "action": 1,
+    "requestId": 27400000000000000
+   },
+   "example_note": "requestId e.g. (time_us << 4) | n",
+   "req_topic": "app/cmd/camera/record_req",
+   "rsp_topic": "device/cmd/camera/record_rsp",
+   "req_message": "CameraRecordReqData",
+   "rsp_message": "CameraRecordRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x8db08",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 201613,
+      "zh": "相机请求参数无效",
+      "en": "Invalid camera request parameters"
+     },
+     "2": {
+      "app_code": 201614,
+      "zh": "当前相机状态不允许执行该操作",
+      "en": "The camera is not in a state that allows this operation"
+     },
+     "3": {
+      "app_code": 200905,
+      "zh": "存储设备正忙，请稍后重试",
+      "en": "The storage device is busy. Please try again."
+     },
+     "4": {
+      "app_code": 200903,
+      "zh": "未检测到存储设备",
+      "en": "No storage device was detected."
+     },
+     "5": {
+      "app_code": 201603,
+      "zh": "开始录像失败",
+      "en": "Failed to start recording"
+     },
+     "6": {
+      "app_code": 201604,
+      "zh": "停止录像失败",
+      "en": "Failed to stop recording"
+     },
+     "7": {
+      "app_code": 201608,
+      "zh": "相机服务暂不可用",
+      "en": "Camera service is temporarily unavailable"
+     },
+     "8": {
+      "app_code": 201609,
+      "zh": "开始录像提示音播放失败，录制未启动",
+      "en": "Failed to play the start cue; recording was not started"
+     },
+     "9": {
+      "app_code": 201610,
+      "zh": "录像请求已被取消或被更新的请求替代",
+      "en": "The recording request was cancelled or superseded"
+     },
+     "10": {
+      "app_code": 201612,
+      "zh": "存储空间不足，无法开始录像",
+      "en": "Insufficient storage space to start recording"
+     },
+     "11": {
+      "app_code": 201611,
+      "zh": "主相机故障，无法开始录像",
+      "en": "Primary camera fault; recording cannot start"
+     },
+     "12": {
+      "app_code": 200909,
+      "zh": "存储正被电脑占用，请先在电脑上安全弹出存储，再断开 USB 连接后重试",
+      "en": "The storage is in use by a computer. Safely eject the storage on your computer first, then disconnect the USB cable and try again."
+     }
+    }
+   }
+  },
+  "camera/pre_record_set": {
+   "summary": "Enable/disable the pre-record ring buffer and set its length.",
+   "flow": "Pre-recording toggle / duration picker (\"预录制\", PreRecordingBadge) -> 0x14b10fc -> model 0x14b1620 -> encoder 0xc8ffe4.",
+   "fields": {
+    "enabled": {
+     "values": {
+      "0": "off",
+      "1": "on"
+     },
+     "confidence": "C",
+     "evidence": "0x14b12ac tst #0x10 ; cset eq (bool -> 1/0)"
+    },
+    "durationS": {
+     "confidence": "C",
+     "evidence": "0x14b11e0 cmp #1 / 0x14b11e8 cmp #0x12c; presets [I] from enum names",
+     "note": "seconds, app enforces 1..300 (\"预录时长越界\" -> 200501). UI presets (enum VEc): fiveSeconds, tenSeconds, fifteenSeconds, thirtySeconds, oneMinute, twoMinutes, fiveMinutes",
+     "range": [
+      1,
+      300
+     ]
+    }
+   },
+   "preconditions": "refused while recording/switching (\"当前状态不能配置预录\"); duration is locked while enabled (\"预录时长已锁定\" - turn pre-record off first).",
+   "reply": {
+    "errorCode": {
+     "confidence": "C",
+     "evidence": "pp+0x99418 Map<int,int> identity map",
+     "note": "already an app-level error code (identity map): 0 ok, 200501 invalid config, 200503 update failed, 200901 storage access failed, 200905 storage busy, 200908 not enough space, 201601 busy (switching/recording/saving), 201602 turn pre-record off before changing duration"
+    }
+   },
+   "example": {
+    "enabled": 1,
+    "durationS": 10
+   },
+   "req_topic": "app/cmd/camera/pre_record_set_req",
+   "rsp_topic": "device/cmd/camera/pre_record_set_rsp",
+   "req_message": "CameraPreRecordSetReqData",
+   "rsp_message": "CameraPreRecordSetRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x99418",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "200501": {
+      "app_code": 200501,
+      "zh": "参数配置无效，请检查后重试",
+      "en": "The parameter configuration is invalid."
+     },
+     "200503": {
+      "app_code": 200503,
+      "zh": "参数更新失败，请稍后重试",
+      "en": "The parameter could not be updated. Please try again."
+     },
+     "200901": {
+      "app_code": 200901,
+      "zh": "存储设备访问失败",
+      "en": "The storage device could not be accessed."
+     },
+     "200905": {
+      "app_code": 200905,
+      "zh": "存储设备正忙，请稍后重试",
+      "en": "The storage device is busy. Please try again."
+     },
+     "200908": {
+      "app_code": 200908,
+      "zh": "设备存储空间不足，无法开启预录制",
+      "en": "Not enough device storage space to enable pre-recording."
+     },
+     "201601": {
+      "app_code": 201601,
+      "zh": "设备正在切换配置、开始录像、录像或保存，请结束后再修改预录配置",
+      "en": "Pre-recording settings cannot be changed while switching modes, starting recording, recording, or saving. Please try again when finished."
+     },
+     "201602": {
+      "app_code": 201602,
+      "zh": "请先关闭预录制，再修改缓存时长",
+      "en": "Turn off pre-recording before changing its duration."
+     }
+    }
+   }
+  },
+  "camera/pre_record_get": {
+   "summary": "Read the pre-record configuration (request has no fields).",
+   "fields": {},
+   "reply": {
+    "enabled": {
+     "values": {
+      "0": "off",
+      "1": "on"
+     },
+     "confidence": "I",
+     "evidence": "mirror of pre_record_set"
+    },
+    "durationS": {
+     "confidence": "I",
+     "evidence": "mirror of pre_record_set",
+     "note": "seconds"
+    },
+    "retCode": {
+     "confidence": "I",
+     "evidence": "decoder 0x788b58 (has/get tags 2..4)",
+     "note": "0 = ok"
+    }
+   },
+   "example": {},
+   "req_topic": "app/cmd/camera/pre_record_get_req",
+   "rsp_topic": "device/cmd/camera/pre_record_get_rsp",
+   "req_message": "CameraPreRecordGetReqData",
+   "rsp_message": "CameraPreRecordGetRspData"
+  },
+  "tracking/ctrl": {
+   "summary": "Select a detected target and start following it, or cancel tracking.",
+   "flow": "Tap on a target box in the live view (FollowStateProvider) -> closure 0x9c5548 (start) / 0x9c38a8 (cancel, \"[FollowStateProvider] 目标已取消\") -> model ctor 0x9c47ac -> encoder 0x9c458c.",
+   "fields": {
+    "selectedId": {
+     "confidence": "C",
+     "evidence": "0x9c4800 range check; pp+0x20b70",
+     "note": "target id from data/tracking/target_data, 0..255 (\"targetId\" 必须在 0 到 255 之间)"
+    },
+    "startTracking": {
+     "values": {
+      "0": "cancel / stop tracking",
+      "1": "start tracking the selected target"
+     },
+     "confidence": "C",
+     "evidence": "0x9c55c4 mov x3,#1 (start closure) / 0x9c390c mov x3,#0 (cancel closure)"
+    },
+    "selectedPosX": {
+     "confidence": "C",
+     "evidence": "pp+0x20b68; 0x9c5590",
+     "note": "normalised tap x 0..1 (\"坐标必须在 0 到 1 之间\"); 0 when cancelling"
+    },
+    "selectedPosY": {
+     "confidence": "C",
+     "evidence": "pp+0x20b68; 0x9c5598",
+     "note": "normalised tap y 0..1; 0 when cancelling"
+    },
+    "requestMode": {
+     "values": {
+      "0": "always 0 in this app build"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x9c46b8 (set#5, const 0)"
+    },
+    "reserved1": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x9c4680"
+    },
+    "reserved2": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x76054c"
+    },
+    "reserved3": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x9c4648"
+    }
+   },
+   "reply": {
+    "result": {
+     "values": {
+      "0": "ok",
+      "1": "invalid target (200403)",
+      "2": "target unavailable or lost (200404)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x20a78 Map<int,int>; 0 = ok [I]"
+    },
+    "selectedId": {
+     "confidence": "C",
+     "evidence": "pp+0x20a10",
+     "note": "echo, must equal the request (\"startTracking ACK 回显不匹配: requestedTarget=\")"
+    },
+    "startTracking": {
+     "confidence": "C",
+     "evidence": "pp+0x20a10 / pp+0x20bd0",
+     "note": "echo, must equal the request"
+    }
+   },
+   "example": {
+    "selectedId": 3,
+    "startTracking": 1,
+    "selectedPosX": 0.5,
+    "selectedPosY": 0.6,
+    "requestMode": 0
+   },
+   "example_stop": {
+    "selectedId": 3,
+    "startTracking": 0
+   },
+   "req_topic": "app/cmd/tracking/ctrl_cmd",
+   "rsp_topic": "device/cmd/tracking/ctrl_cmd_ack",
+   "req_message": "TrackingCtrlCmdData",
+   "rsp_message": "TrackingCtrlCmdAckData",
+   "reply_code_map": {
+    "evidence": "pp+0x20a78",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200403,
+      "zh": "跟踪目标无效，请重新选择",
+      "en": "The tracking target is invalid. Please select it again."
+     },
+     "2": {
+      "app_code": 200404,
+      "zh": "跟踪目标不可用或已丢失",
+      "en": "The tracking target is unavailable or lost."
+     }
+    }
+   }
+  },
+  "speaker/play": {
+   "summary": "Play a sound effect on the robot speaker (horn button).",
+   "flow": "Horn/trumpet button (ControlTimerMixin, icon24_fpv_trumpet, \"喇叭音效下发失败\") -> 0x13c7544.",
+   "fields": {
+    "soundEffectId": {
+     "values": {
+      "0": "horn / trumpet (the only id the app sends)"
+     },
+     "confidence": "C",
+     "evidence": "0x13c7594 stur xzr,[model+7] (only allocation of the request model); range 0..255 0x13c75ac",
+     "note": "Other ids are not used by the app; the device answers 1 for an invalid id."
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "invalid sound effect (200101)",
+      "2": "playback failed (200102)",
+      "4": "sound effect request error (200107)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x85ea0"
+    }
+   },
+   "example": {
+    "soundEffectId": 0
+   },
+   "req_topic": "app/cmd/speaker/play_cmd",
+   "rsp_topic": "device/cmd/speaker/play_rsp",
+   "req_message": "SpeakerPlayCmdData",
+   "rsp_message": "SpeakerPlayRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x85ea0",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200101,
+      "zh": "音效参数无效，请重新选择",
+      "en": "The selected sound effect is invalid."
+     },
+     "2": {
+      "app_code": 200102,
+      "zh": "音效播放失败，请稍后重试",
+      "en": "Sound effect playback failed. Please try again."
+     },
+     "4": {
+      "app_code": 200107,
+      "zh": "音效请求异常，请稍后重试",
+      "en": "The sound effect request is invalid. Please try again."
+     }
+    }
+   }
+  },
+  "audio/op": {
+   "summary": "Start/stop the talk-back (intercom) audio path on the robot.",
+   "flow": "IntercomService.startRecording (0x135db58 -> 0x12f8e84 with true) / stopRecording (0x12f8b4c, false). 0x12f8ed4 converts the bool: operationType = flag ? 0 : 1.",
+   "fields": {
+    "operationType": {
+     "values": {
+      "0": "start (intercom on)",
+      "1": "stop (intercom off)"
+     },
+     "confidence": "C",
+     "evidence": "0x12f8ed4 tst #0x10 ; cset ne ; 0x135dce4 passes true (start), 0x12f8bb8 passes false (stop)"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "audio operation not supported (200103)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x15928"
+    }
+   },
+   "example": {
+    "operationType": 0
+   },
+   "req_topic": "app/cmd/audio/op_req",
+   "rsp_topic": "device/cmd/audio/op_rsp",
+   "req_message": "AudioOpReqData",
+   "rsp_message": "AudioOpRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x15928",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200103,
+      "zh": "不支持当前音频操作",
+      "en": "This audio operation is not supported."
+     }
+    }
+   }
+  },
+  "storage/op": {
+   "summary": "Switch the recording storage or format a medium (2 and 3 ERASE the medium - never send them casually).",
+   "flow": "Storage management page (\"存储管理\", \"格式化SD卡或内置存储\") -> thunks 0xe04864 (\"switch\") / 0xe05a60 (\"format\") -> 0x1522bb8 -> mapping 0xe05328(operation, target).",
+   "fields": {
+    "operationType": {
+     "values": {
+      "0": "use internal storage for recording",
+      "1": "use SD card for recording",
+      "2": "format internal storage",
+      "3": "format SD card"
+     },
+     "confidence": "C",
+     "evidence": "0xe05328: (\"switch\",internal)=0 @0xe054a0, (\"switch\",sdCard)=1 @0xe054f0, (\"format\",internal)=2 @0xe0537c, (\"format\",sdCard)=3 @0xe053ec"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "2": "storage access failed (200901)",
+      "3": "operation not supported (200902)",
+      "4": "no storage device (200903)",
+      "5": "file system not recognised (200904)",
+      "6": "storage busy (200905)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x999f8"
+    }
+   },
+   "example": {
+    "operationType": 1
+   },
+   "req_topic": "app/cmd/storage/op_req",
+   "rsp_topic": "device/cmd/storage/op_rsp",
+   "req_message": "StorageOpReqData",
+   "rsp_message": "StorageOpRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x999f8",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "2": {
+      "app_code": 200901,
+      "zh": "存储设备访问失败",
+      "en": "The storage device could not be accessed."
+     },
+     "3": {
+      "app_code": 200902,
+      "zh": "不支持当前存储操作",
+      "en": "This storage operation is not supported."
+     },
+     "4": {
+      "app_code": 200903,
+      "zh": "未检测到存储设备",
+      "en": "No storage device was detected."
+     },
+     "5": {
+      "app_code": 200904,
+      "zh": "无法识别存储设备的文件系统",
+      "en": "The storage file system is not recognized."
+     },
+     "6": {
+      "app_code": 200905,
+      "zh": "存储设备正忙，请稍后重试",
+      "en": "The storage device is busy. Please try again."
+     }
+    }
+   }
+  },
+  "camera/capture_controls_set": {
+   "summary": "Manual exposure controls (pro mode): shutter, ISO, white balance, EV.",
+   "flow": "Pro-mode camera parameter panel -> 0x15df9fc (validation + mask) -> model ctor 0x11c57b0 -> encoder 0x11c5660.",
+   "fields": {
+    "updateMask": {
+     "values": {
+      "1": "isProMode",
+      "2": "shutter (shutterMode + shutterNs)",
+      "4": "ISO (isoMode + iso)",
+      "8": "white balance (wbMode + wbKelvin)",
+      "16": "evCompensation"
+     },
+     "confidence": "C",
+     "evidence": "bits built at 0x15dfb1c..0x15dfb8c (cset/lsl Smi -> 1,2,4,8,16); empty mask is refused (\"empty_capture_controls_update\")",
+     "bitmask": true
+    },
+    "isProMode": {
+     "values": {
+      "false": "auto camera",
+      "true": "pro/manual camera"
+     },
+     "confidence": "C",
+     "evidence": "model+0xf <- bool (0x11c57ec)"
+    },
+    "shutterMode": {
+     "values": {
+      "0": "unset",
+      "1": "auto",
+      "2": "manual"
+     },
+     "confidence": "C",
+     "evidence": "0x15dfbd0..0x15dfc18 (enum rCb auto/manual -> Smi 2/4 -> 1/2)"
+    },
+    "shutterNs": {
+     "confidence": "C",
+     "evidence": "0x15dfa48..0x15dfa74; Int64 0x15dfc4c",
+     "note": "exposure time in nanoseconds; must be > 0 when shutterMode = 2"
+    },
+    "isoMode": {
+     "values": {
+      "0": "unset",
+      "1": "auto",
+      "2": "manual"
+     },
+     "confidence": "C",
+     "evidence": "0x15dfc60..0x15dfcac"
+    },
+    "iso": {
+     "confidence": "C",
+     "evidence": "0x15dfa94..0x15dfac0",
+     "note": "ISO value; > 0 when isoMode = 2"
+    },
+    "wbMode": {
+     "values": {
+      "0": "unset",
+      "1": "auto",
+      "2": "manual"
+     },
+     "confidence": "C",
+     "evidence": "0x15dfce4..0x15dfd30"
+    },
+    "wbKelvin": {
+     "confidence": "C",
+     "evidence": "0x15dfae0..0x15dfb0c",
+     "note": "white balance in Kelvin; > 0 when wbMode = 2"
+    },
+    "evCompensation": {
+     "confidence": "C",
+     "evidence": "0x15dfd74 ldur d0",
+     "note": "EV compensation (float)"
+    }
+   },
+   "reply": {
+    "result": {
+     "values": {
+      "0": "ok"
+     },
+     "confidence": "C",
+     "evidence": "0x15dfe04 cbnz result -> failure"
+    },
+    "appliedMask": {
+     "confidence": "C",
+     "evidence": "0x15dfe10",
+     "note": "must equal updateMask for success"
+    },
+    "failedMask": {
+     "confidence": "C",
+     "evidence": "0x15dfe1c",
+     "note": "must be 0 for success"
+    }
+   },
+   "example": {
+    "updateMask": 3,
+    "isProMode": true,
+    "shutterMode": 2,
+    "shutterNs": 10000000
+   },
+   "req_topic": "app/cmd/camera/capture_controls_set_req",
+   "rsp_topic": "device/cmd/camera/capture_controls_set_rsp",
+   "req_message": "CaptureControlsSetReqData",
+   "rsp_message": "CaptureControlsSetRspData"
+  },
+  "camera/unified": {
+   "summary": "One-way \"camera settings changed\" command: cmdType says which setting triggered it, the message always carries the full current camera state.",
+   "flow": "Generic sender 0x15e5178 (fills every field from the camera service state) called by: zoom 0x1290ec8 (4), EIS 0x12a3a44 (8), horizon lock 0x1230b50 (0x400), raw record 0x12923d4 (0x40), pro params 0x15e4b14 (0x80), legacy record 0x15f01ac (2); record profile 0x15fe928 (0x10) builds it directly. No seqNum (one-way).",
+   "fields": {
+    "cmdType": {
+     "values": {
+      "2": "record start/stop (legacy firmware path, see triggerFlags)",
+      "4": "zoom changed",
+      "8": "EIS changed",
+      "16": "record profile changed",
+      "64": "RAW recording changed",
+      "128": "pro-mode exposure indices changed",
+      "1024": "horizon lock changed"
+     },
+     "confidence": "C",
+     "evidence": "0x15f01f0 (x2=2 from 0x15feb3c), 0x1290f40 #4, 0x12a3af4 #8, 0x15fe9f4 #0x10, 0x12923f4 #0x40, 0x15e4f34 #0x80, 0x1230bb8 #0x400; range 0..65535 (0x11d17f4)",
+     "bitmask": true
+    },
+    "triggerFlags": {
+     "values": {
+      "0": "none / stop (cmdType 2)",
+      "2": "start recording (cmdType 2)"
+     },
+     "confidence": "C",
+     "evidence": "0x15feadc (action==1 ? 2 : 0) -> 0x15f01e4 boxed as named arg OMl -> model+0xf"
+    },
+    "zoomData": {
+     "confidence": "C",
+     "evidence": "0x1290efc clamp(v, Smi 0x14=10, Smi 0x28=20) via 0x12b68f0; display v/10 \"×\" at 0xb09480",
+     "note": "zoom ×10 (tenths); the app clamps to 10..20 = 1.0×..2.0×"
+    },
+    "eisEnable": {
+     "values": {
+      "0": "off",
+      "1": "on"
+     },
+     "confidence": "C",
+     "evidence": "0x12a3a80 bool -> 1/0"
+    },
+    "eisLevel": {
+     "confidence": "C",
+     "evidence": "0x12a3ab4 clamp(v, Smi 0, Smi 4=2)",
+     "note": "EIS strength, clamped 0..2"
+    },
+    "horizonLock": {
+     "values": {
+      "0": "off",
+      "1": "on"
+     },
+     "confidence": "C",
+     "evidence": "0x1230b84 bool -> 1/0"
+    },
+    "storageType": {
+     "values": {
+      "0": "always 0 in this message"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x76054c (set#7 const 0)"
+    },
+    "rawRecordEnable": {
+     "values": {
+      "0": "off",
+      "1": "on (the app only sends 1 with cmdType 64)"
+     },
+     "confidence": "C",
+     "evidence": "0x12923ec named jYn = Smi 2"
+    },
+    "recordProfileId": {
+     "confidence": "C",
+     "evidence": "0x15fe95c..0x15fe96c, \"录像规格 ID 超出范围\"",
+     "note": "record profile (resolution/fps) id 1..65535 from capability/hardware_snapshot cameraRecordProfiles; 0 unless cmdType = 16"
+    },
+    "vtConfigIndex": {
+     "values": {
+      "255": "always 255 (no change)"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x11d16a4 const Smi 0x1fe"
+    },
+    "proModeEnable": {
+     "values": {
+      "0": "off",
+      "1": "on"
+     },
+     "confidence": "I",
+     "evidence": "from pro params (named iYn) 0x15e5320.."
+    },
+    "expTimeIndex": {
+     "confidence": "I",
+     "evidence": "model+0x5f",
+     "note": "pro-mode shutter index"
+    },
+    "isoIndex": {
+     "confidence": "I",
+     "evidence": "model+0x67",
+     "note": "pro-mode ISO index"
+    },
+    "evIndex": {
+     "confidence": "C",
+     "evidence": "0x15fea00 mov x6,#9 (raw)",
+     "note": "pro-mode EV index; 9 when sending a profile change (assumed EV 0)"
+    },
+    "wbIndex": {
+     "confidence": "I",
+     "evidence": "model+0x77",
+     "note": "pro-mode white-balance index"
+    },
+    "reserved": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x11d14e4"
+    }
+   },
+   "example": {
+    "cmdType": 4,
+    "triggerFlags": 0,
+    "zoomData": 15,
+    "eisEnable": 0,
+    "eisLevel": 0,
+    "horizonLock": 0,
+    "storageType": 0,
+    "rawRecordEnable": 0,
+    "recordProfileId": 0,
+    "vtConfigIndex": 255,
+    "proModeEnable": 0,
+    "expTimeIndex": 0,
+    "isoIndex": 0,
+    "evIndex": 9,
+    "wbIndex": 0,
+    "reserved": 0
+   },
+   "example_note": "zoom to 1.5×; the device expects the full state, so send the other fields as currently set.",
+   "req_topic": "app/cmd/camera/unified_cmd",
+   "rsp_topic": null,
+   "req_message": "CameraUnifiedCmdData",
+   "rsp_message": null
+  },
+  "tracking/algo_switch": {
+   "summary": "Select the tracking model (person vs dog).",
+   "flow": "TrackingModelProvider on connect (\"设备连接已就绪，发送当前模型版本同步\") 0x15b3a60 -> 0x15b3d38 -> closure 0x1101400 -> model 0x11020bc -> encoder 0x1102050.",
+   "fields": {
+    "modelVersion": {
+     "values": {
+      "0": "human model (\"人模型\")",
+      "1": "dog model (\"狗模型\")"
+     },
+     "confidence": "I",
+     "evidence": "value = provider.currentModel.index (0x15b3adc); enum YNb (human 0 / dog 1, wire==index) is the tracking target model used by the status decoder 0x79d9e8"
+    },
+    "reserved0": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x67f924"
+    },
+    "reserved1": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x67f8ec"
+    },
+    "reserved2": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x7a58e0"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "invalid algorithm version (200401)",
+      "255": "switch failed (200402)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x182a0"
+    },
+    "currentModelVersion": {
+     "confidence": "I",
+     "evidence": "pp+0x18300",
+     "note": "model now active (0 human, 1 dog)"
+    }
+   },
+   "example": {
+    "modelVersion": 0
+   },
+   "req_topic": "app/cmd/tracking/algo_switch_cmd",
+   "rsp_topic": "device/cmd/tracking/algo_switch_cmd_ack",
+   "req_message": "TrackingAlgoSwitchCmdData",
+   "rsp_message": "TrackingAlgoSwitchCmdAckData",
+   "reply_code_map": {
+    "evidence": "pp+0x182a0",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200401,
+      "zh": "跟踪算法版本无效",
+      "en": "The tracking algorithm version is invalid."
+     },
+     "255": {
+      "app_code": 200402,
+      "zh": "跟踪算法切换失败，请稍后重试",
+      "en": "The tracking algorithm could not be switched."
+     }
+    }
+   }
+  },
+  "tracking/param_update": {
+   "summary": "Write a tracking-engine parameter.",
+   "flow": "UWB follow setting (keys \"uwb_follow_intent\", \"fpv_ctrl_uwb_status\") -> closure 0xcc9f70 -> ctor 0xccab58.",
+   "fields": {
+    "paramId": {
+     "values": {
+      "2": "UWB follow (value 1.0 = on, 0.0 = off) - the only id this app writes"
+     },
+     "confidence": "I",
+     "evidence": "0xcc9fd4 mov x2,#2 (raw); meaning from neighbouring strings pp+0xab670..0xab688"
+    },
+    "paramValue": {
+     "confidence": "C",
+     "evidence": "0xcc9fcc d0",
+     "note": "float value"
+    },
+    "reserved": {
+     "confidence": "C",
+     "evidence": "0xcc9fb8 AllocateUint8Array(Smi 6 = 3)",
+     "note": "3 zero bytes"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "tracking parameter not found (200407)",
+      "2": "invalid value (200408)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0xab6e8"
+    }
+   },
+   "example": {
+    "paramId": 2,
+    "paramValue": 1.0,
+    "reserved": "000000"
+   },
+   "req_topic": "app/cmd/tracking/param_update_req",
+   "rsp_topic": "device/cmd/tracking/param_update_rsp",
+   "req_message": "TrackingParamUpdateReqData",
+   "rsp_message": "TrackingParamUpdateRspData",
+   "reply_code_map": {
+    "evidence": "pp+0xab6e8",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200407,
+      "zh": "未找到指定跟踪参数",
+      "en": "The requested tracking parameter was not found."
+     },
+     "2": {
+      "app_code": 200408,
+      "zh": "跟踪参数值无效",
+      "en": "The tracking parameter value is invalid."
+     }
+    }
+   }
+  },
+  "tracking/param_query": {
+   "summary": "Read a tracking-engine parameter.",
+   "fields": {
+    "paramId": {
+     "values": {
+      "2": "UWB follow state"
+     },
+     "confidence": "I",
+     "evidence": "0xcc8d18 mov x2,#2"
+    },
+    "reserved": {
+     "confidence": "C",
+     "evidence": "0xcc8d00",
+     "note": "3 zero bytes"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "tracking parameter not found (200407)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0xab590"
+    },
+    "paramValue": {
+     "confidence": "C",
+     "evidence": "decoder",
+     "note": "float"
+    }
+   },
+   "example": {
+    "paramId": 2,
+    "reserved": "000000"
+   },
+   "req_topic": "app/cmd/tracking/param_query_req",
+   "rsp_topic": "device/cmd/tracking/param_query_rsp",
+   "req_message": "TrackingParamQueryReqData",
+   "rsp_message": "TrackingParamQueryRspData",
+   "reply_code_map": {
+    "evidence": "pp+0xab590",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200407,
+      "zh": "未找到指定跟踪参数",
+      "en": "The requested tracking parameter was not found."
+     }
+    }
+   }
+  },
+  "common/get_parameter": {
+   "summary": "Read a typed device parameter (KV store).",
+   "flow": "Typed wrapper getParameter 0xd57cbc(category, parameterId, timeout); response decoded by 0x14fb930 (checks echo \"业务参数响应不匹配\", type via PNb).",
+   "fields": {
+    "category": {
+     "values": {
+      "1": "system",
+      "2": "camera",
+      "4": "audio",
+      "16": "speed gear / odometer (speedUnlock)"
+     },
+     "confidence": "C",
+     "evidence": "enum ONb wire values (pp+0x58d08 list, fromWire 0xd580bc)"
+    },
+    "parameterId": {
+     "confidence": "C",
+     "evidence": "0x1512044, 0x14fb300, 0x1565c54, 0x15212d8, 0xdf76a8",
+     "note": "id within the category, 1..255. Seen: audio/1 smart noise reduction (uint8), audio/3 volume (int16), camera/17 (get only), system/<runtime> RC stick sensitivity (uint8), system string16 setting"
+    }
+   },
+   "reply": {
+    "returnCode": {
+     "values": {
+      "0": "ok",
+      "1": "parameter not found (200207)",
+      "3": "read/save failed (200209)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x58d60"
+    },
+    "type": {
+     "values": {
+      "1": "int8",
+      "2": "uint8",
+      "3": "int16",
+      "4": "uint16",
+      "5": "int32",
+      "6": "uint32",
+      "7": "int64",
+      "8": "uint64",
+      "9": "float",
+      "10": "double",
+      "11": "string16",
+      "12": "string32",
+      "13": "string64",
+      "14": "string128"
+     },
+     "confidence": "C",
+     "evidence": "enum PNb wire values + byte sizes (fromWire 0xd58018)"
+    },
+    "len": {
+     "confidence": "C",
+     "evidence": "PNb off_20",
+     "note": "byte size of value: 1,1,2,2,4,4,8,8,4,8,16,32,64,128 for types 1..14"
+    },
+    "value": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "raw bytes of the value (byte order not proven; little-endian assumed)"
+    }
+   },
+   "example": {
+    "category": 4,
+    "parameterId": 3
+   },
+   "req_topic": "app/cmd/common/get_parameter_req",
+   "rsp_topic": "device/cmd/common/get_parameter_rsp",
+   "req_message": "CommonGetParameterReqData",
+   "rsp_message": "CommonGetParameterRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x58d60",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200207,
+      "zh": "未找到指定参数",
+      "en": "The requested parameter was not found."
+     },
+     "3": {
+      "app_code": 200209,
+      "zh": "参数读取或保存失败，请稍后重试",
+      "en": "The parameter could not be read or saved. Please try again."
+     }
+    }
+   }
+  },
+  "common/set_parameter": {
+   "summary": "Write a typed device parameter.",
+   "flow": "Typed wrapper setParameter 0xd592f0(category, parameterId, timeout, type, value); AudioVolumeService and SmartNoiseReductionService re-read with GET after a missing ACK.",
+   "fields": {
+    "category": {
+     "values": {
+      "1": "system",
+      "2": "camera",
+      "4": "audio",
+      "16": "speed gear / odometer"
+     },
+     "confidence": "C",
+     "evidence": "enum ONb"
+    },
+    "parameterId": {
+     "confidence": "C",
+     "evidence": "params.py",
+     "note": "see get_parameter"
+    },
+    "type": {
+     "values": {
+      "1": "int8",
+      "2": "uint8",
+      "3": "int16",
+      "4": "uint16",
+      "5": "int32",
+      "6": "uint32",
+      "7": "int64",
+      "8": "uint64",
+      "9": "float",
+      "10": "double",
+      "11": "string16",
+      "12": "string32",
+      "13": "string64",
+      "14": "string128"
+     },
+     "confidence": "C",
+     "evidence": "enum PNb"
+    },
+    "len": {
+     "confidence": "C",
+     "evidence": "PNb off_20",
+     "note": "byte size for the type (see get_parameter)"
+    },
+    "value": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "raw value bytes"
+    }
+   },
+   "reply": {
+    "returnCode": {
+     "values": {
+      "0": "ok",
+      "1": "parameter not found (200207)",
+      "2": "type mismatch (200208)",
+      "3": "read/save failed (200209)",
+      "4": "invalid length (200210)",
+      "5": "read-only (200211)",
+      "6": "invalid value (200212)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x1e208"
+    }
+   },
+   "example": {
+    "category": 4,
+    "parameterId": 3,
+    "type": 3,
+    "len": 2,
+    "value": "3200"
+   },
+   "example_note": "volume 50 as int16 (little-endian assumed)",
+   "req_topic": "app/cmd/common/set_parameter_req",
+   "rsp_topic": "device/cmd/common/set_parameter_rsp",
+   "req_message": "CommonSetParameterReqData",
+   "rsp_message": "CommonSetParameterRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x1e208",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200207,
+      "zh": "未找到指定参数",
+      "en": "The requested parameter was not found."
+     },
+     "2": {
+      "app_code": 200208,
+      "zh": "参数类型不匹配",
+      "en": "The parameter type does not match."
+     },
+     "3": {
+      "app_code": 200209,
+      "zh": "参数读取或保存失败，请稍后重试",
+      "en": "The parameter could not be read or saved. Please try again."
+     },
+     "4": {
+      "app_code": 200210,
+      "zh": "参数长度无效",
+      "en": "The parameter length is invalid."
+     },
+     "5": {
+      "app_code": 200211,
+      "zh": "该参数不允许修改",
+      "en": "This parameter cannot be changed."
+     },
+     "6": {
+      "app_code": 200212,
+      "zh": "参数值无效，请检查后重试",
+      "en": "The parameter value is invalid. Please check and try again."
+     }
+    }
+   }
+  },
+  "parameter/query": {
+   "summary": "Read a motion / behaviour parameter of a control mode.",
+   "fields": {
+    "modeType": {
+     "values": {
+      "1": "function layer (Manual/Spotlight shared)",
+      "2": "following mode"
+     },
+     "confidence": "C",
+     "evidence": "enum EEb wire values"
+    },
+    "paramId": {
+     "confidence": "C",
+     "evidence": "",
+     "note": "see parameter/update"
+    },
+    "reserved": {
+     "confidence": "I",
+     "evidence": "",
+     "note": "zero bytes"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "success",
+      "1": "invalid parameter config (200501)",
+      "2": "not supported in this mode (200502)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x14f80"
+    },
+    "paramValue": {
+     "confidence": "C",
+     "evidence": "",
+     "note": "float"
+    }
+   },
+   "example": {
+    "modeType": 1,
+    "paramId": 1
+   },
+   "req_topic": "app/cmd/parameter/query_req",
+   "rsp_topic": "device/cmd/parameter/query_rsp",
+   "req_message": "ParameterQueryReqData",
+   "rsp_message": "ParameterQueryRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x14f80",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200501,
+      "zh": "参数配置无效，请检查后重试",
+      "en": "The parameter configuration is invalid."
+     },
+     "2": {
+      "app_code": 200502,
+      "zh": "当前模式不支持该参数",
+      "en": "This parameter is not supported in the current mode."
+     }
+    }
+   }
+  },
+  "parameter/update": {
+   "summary": "Write a motion / behaviour parameter of a control mode.",
+   "flow": "ParameterCommand.update 0x12cfa88 (modeType 1, paramId 1..255 \"参数ID超出范围 (应为 1-255)\") and the MotionSense/SpeedLimit/PowerResponse settings pages (0x141b7a8, ctor 0x67a344).",
+   "fields": {
+    "modeType": {
+     "values": {
+      "1": "function layer (Manual/Spotlight shared)",
+      "2": "following mode"
+     },
+     "confidence": "C",
+     "evidence": "0x12cfbbc mov x2,#1; enum EEb (function=1, following=2)"
+    },
+    "paramId": {
+     "values": {
+      "1": "maxSpeed m/s",
+      "2": "maxYawRate °/s",
+      "3": "powerResponseLevel",
+      "4": "circlingLinearVelocity m/s",
+      "6": "uwbSmoothstepPower",
+      "7": "uwbExpoPower",
+      "8": "uwbMaxSpeed m/s",
+      "9": "uwbMaxTurnSpeed °/s",
+      "10": "midSpeed (mid gear) m/s",
+      "11": "minSpeed (low gear) m/s",
+      "13": "standingJumpDistance cm",
+      "14": "midGimbalAngle °",
+      "15": "lowGimbalAngle °",
+      "18": "minTurnMode (direct reverse)"
+     },
+     "confidence": "I",
+     "evidence": "enum HEb (wire value, zh label, unit) used by SpeedLimitService/PowerResponseService; MotionSense ids 0x20..0x46 in enum yEb (see enums.motion_sense_params)"
+    },
+    "paramValue": {
+     "confidence": "C",
+     "evidence": "0x12cfbb4 d0",
+     "note": "float"
+    },
+    "reserved": {
+     "confidence": "C",
+     "evidence": "0x12cfb9c / 0x141b98c AllocateUint8Array(x4 = Smi 4 -> length 2; the same Smi-length convention gives the 6-byte MAC at 0x14545bc, matching registry max_len 6)",
+     "note": "2 zero bytes"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "success",
+      "1": "parameter error (200501)",
+      "2": "mode not supported (200502)",
+      "3": "file write failed / update failed (200503)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x14998; enum GEb"
+    }
+   },
+   "example": {
+    "modeType": 1,
+    "paramId": 1,
+    "paramValue": 1.5,
+    "reserved": "0000"
+   },
+   "req_topic": "app/cmd/parameter/update_req",
+   "rsp_topic": "device/cmd/parameter/update_rsp",
+   "req_message": "ParameterUpdateReqData",
+   "rsp_message": "ParameterUpdateRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x14998",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200501,
+      "zh": "参数配置无效，请检查后重试",
+      "en": "The parameter configuration is invalid."
+     },
+     "2": {
+      "app_code": 200502,
+      "zh": "当前模式不支持该参数",
+      "en": "This parameter is not supported in the current mode."
+     },
+     "3": {
+      "app_code": 200503,
+      "zh": "参数更新失败，请稍后重试",
+      "en": "The parameter could not be updated. Please try again."
+     }
+    }
+   }
+  },
+  "game/control": {
+   "summary": "Control an on-device game session.",
+   "flow": "Game pages (Tug of war \"Tug game control failed\", treasure hunt, ...) -> 0x13451d8 -> ctor 0x7606f8; ack validated by 0x75cb28 (\"Game control acknowledgement has a different game, action, or session\").",
+   "fields": {
+    "gameType": {
+     "values": {
+      "0": "none",
+      "16": "treasureHunt",
+      "17": "motionSense",
+      "18": "tugOfWar",
+      "19": "arRacing",
+      "20": "cameraBattle",
+      "21": "holdGround (balance_domain)",
+      "22": "menuTest1",
+      "23": "menuTest2"
+     },
+     "confidence": "C",
+     "evidence": "enum ceb wire values, fromWire 0x75cd54 (compares off_14)"
+    },
+    "action": {
+     "values": {
+      "0": "unknown",
+      "1": "start",
+      "2": "stop",
+      "3": "pause",
+      "4": "resume",
+      "5": "reset",
+      "6": "restart",
+      "7": "confirmPosition",
+      "8": "completeTutorial",
+      "9": "join",
+      "10": "declineJoin",
+      "11": "leave",
+      "12": "confirmPlayerReady"
+     },
+     "confidence": "C",
+     "evidence": "enum doc wire values, fromWire 0x75cc74"
+    },
+    "timestampNs": {
+     "confidence": "I",
+     "evidence": "",
+     "note": "phone timestamp ns"
+    },
+    "version": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "protocol version of the game control (from capability games)"
+    },
+    "flags": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "game-specific flags"
+    },
+    "sessionId": {
+     "confidence": "I",
+     "evidence": "",
+     "note": "current game session id (from status/game/status)"
+    },
+    "paramHash": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "hash of the game parameters sent via data/robot/chase_game_params etc."
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "invalid parameter",
+      "2": "game mismatch",
+      "3": "phase not supported",
+      "4": "busy",
+      "255": "unknown"
+     },
+     "confidence": "C",
+     "evidence": "enum eoc, fromWire 0x75cdbc"
+    },
+    "gameType": {
+     "confidence": "C",
+     "evidence": "0x75cb5c",
+     "note": "echo"
+    },
+    "action": {
+     "confidence": "C",
+     "evidence": "0x75cb70",
+     "note": "echo"
+    },
+    "sessionId": {
+     "confidence": "I",
+     "evidence": "",
+     "note": "echo"
+    }
+   },
+   "example": {
+    "timestampNs": 0,
+    "version": 1,
+    "gameType": 18,
+    "action": 1,
+    "flags": 0,
+    "sessionId": 0,
+    "paramHash": 0
+   },
+   "req_topic": "app/cmd/game/control_req",
+   "rsp_topic": "device/cmd/game/control_rsp",
+   "req_message": "GameControlReqData",
+   "rsp_message": "GameControlRspData"
+  },
+  "game/menu_get": {
+   "summary": "Read the on-robot game menu configuration.",
+   "fields": {
+    "version": {
+     "values": {
+      "1": "only value used"
+     },
+     "confidence": "C",
+     "evidence": "0x142f230 mov x0,#1 -> model+7; sent only when capability games version == 1"
+    }
+   },
+   "example": {
+    "version": 1
+   },
+   "req_topic": "app/cmd/game/menu_get_req",
+   "rsp_topic": "device/cmd/game/menu_get_rsp",
+   "req_message": "GameMenuGetReqData",
+   "rsp_message": "GameMenuGetRspData"
+  },
+  "game/menu_set": {
+   "summary": "Write the on-robot game menu configuration (nested message).",
+   "fields": {
+    "configuration": {
+     "confidence": "?",
+     "evidence": "model ufb @0x14f6334",
+     "note": "GameMenuConfiguration sub-message (slots)"
+    }
+   },
+   "req_topic": "app/cmd/game/menu_set_req",
+   "rsp_topic": "device/cmd/game/menu_set_rsp",
+   "req_message": "GameMenuSetReqData",
+   "rsp_message": "GameMenuSetRspData"
+  },
+  "rc/vibration_set": {
+   "summary": "Set the vibration (haptics) level of a paired remote control.",
+   "flow": "RC settings \"遥控器震动\" -> 0x1563b10 -> 0x1563cb0 -> ctor 0xec6d20.",
+   "fields": {
+    "level": {
+     "values": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+     },
+     "confidence": "C",
+     "evidence": "0x1563d18..0x1563d38 (RBb index 0/1/2 -> 1/2/3)"
+    },
+    "receiverType": {
+     "confidence": "C",
+     "evidence": "0x1563b7c [recv+0x17]",
+     "note": "from the paired receiver entry (common/accessory_list); must be non-zero"
+    },
+    "receiverIndex": {
+     "confidence": "C",
+     "evidence": "0x1563b70 [recv+0xf]",
+     "note": "from the paired receiver entry; must be non-zero"
+    }
+   },
+   "reply": {
+    "level": {
+     "values": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+     },
+     "confidence": "C",
+     "evidence": "0xec6294; other values -> \"未知的遥控器震动等级\""
+    }
+   },
+   "example": {
+    "level": 2,
+    "receiverType": 1,
+    "receiverIndex": 1
+   },
+   "example_note": "receiverType/index values depend on the paired accessory",
+   "req_topic": "app/cmd/rc/vibration_set_req",
+   "rsp_topic": "device/cmd/rc/vibration_set_rsp",
+   "req_message": "RcVibrationSetReqData",
+   "rsp_message": "RcVibrationSetRspData"
+  },
+  "rc/vibration_get": {
+   "summary": "Read the RC vibration level.",
+   "fields": {
+    "receiverType": {
+     "confidence": "C",
+     "evidence": "",
+     "note": "as vibration_set"
+    },
+    "receiverIndex": {
+     "confidence": "C",
+     "evidence": "",
+     "note": "as vibration_set"
+    }
+   },
+   "reply": {
+    "level": {
+     "values": {
+      "1": "low",
+      "2": "medium",
+      "3": "high"
+     },
+     "confidence": "C",
+     "evidence": "0xec6294"
+    }
+   },
+   "req_topic": "app/cmd/rc/vibration_get_req",
+   "rsp_topic": "device/cmd/rc/vibration_get_rsp",
+   "req_message": "RcVibrationGetReqData",
+   "rsp_message": "RcVibrationGetRspData"
+  },
+  "rc/function_key_mode": {
+   "summary": "Assign the remote control function (camera) button to a follow mode.",
+   "flow": "RC button settings -> 0x1451490 -> ctor 0xaed15c -> encoder 0xaed06c.",
+   "fields": {
+    "cameraBtnMode": {
+     "values": {
+      "3": "orbit clockwise",
+      "4": "forward follow",
+      "5": "backward follow"
+     },
+     "confidence": "C",
+     "evidence": "0x14514e0..0x145150c (UI index 0 -> backward 5, 1 -> forward 4, >=2 -> orbitClockwise 3; enum nEb follow sub-mode wire values)"
+    },
+    "gameBtnMode": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "0x1451534 mov x3,#0"
+    },
+    "updateFlag": {
+     "values": {
+      "1": "always 1"
+     },
+     "confidence": "C",
+     "evidence": "stub 0xaed0e4 const Smi 2 = 1"
+    },
+    "reserved": {
+     "values": {
+      "0": "always 0"
+     },
+     "confidence": "C",
+     "evidence": "stub 0x7a58e0"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "confidence": "I",
+     "evidence": "",
+     "note": "0 = ok"
+    }
+   },
+   "example": {
+    "cameraBtnMode": 4,
+    "gameBtnMode": 0,
+    "updateFlag": 1,
+    "reserved": 0
+   },
+   "req_topic": "app/cmd/rc/function_key_mode",
+   "rsp_topic": "device/cmd/rc/function_key_mode_ack",
+   "req_message": "RcFunctionKeyModeData",
+   "rsp_message": "RcFunctionKeyModeAckData"
+  },
+  "mic/scan": {
+   "summary": "Start/stop discovery of Bluetooth microphones.",
+   "flow": "\"发现麦克风 / Discover Mic\" sheet (closure 0x1454b6c, pp+0x9d248) starts; closure 0x1454a4c and 0xf95428 stop.",
+   "fields": {
+    "action": {
+     "values": {
+      "0": "stop scan",
+      "1": "start scan"
+     },
+     "confidence": "C",
+     "evidence": "0x1454bc4 mov x1,#1 (discover sheet) / 0x1454aa8 stur xzr"
+    },
+    "durationS": {
+     "values": {
+      "0": "device default (app always sends 0)"
+     },
+     "confidence": "C",
+     "evidence": "0x1454bd0 / 0x1454aac stur xzr"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "Bluetooth adapter unavailable or busy (200111)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x111e0"
+    }
+   },
+   "example": {
+    "action": 1,
+    "durationS": 0
+   },
+   "req_topic": "app/cmd/mic/scan_req",
+   "rsp_topic": "device/cmd/mic/scan_rsp",
+   "req_message": "MicScanReqData",
+   "rsp_message": "MicScanRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x111e0",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200111,
+      "zh": "蓝牙适配器不可用或正忙，请稍后重试",
+      "en": "The Bluetooth adapter is unavailable or busy. Please try again."
+     }
+    }
+   }
+  },
+  "mic/source_select": {
+   "summary": "Choose the audio input used for recordings.",
+   "flow": "Microphone settings (\"同一时间仅使用一支麦克风收音\") -> 0x1454518 -> ctor 0xb063ac.",
+   "fields": {
+    "kind": {
+     "values": {
+      "0": "none / off",
+      "1": "Beni built-in microphone",
+      "2": "Bluetooth microphone"
+     },
+     "confidence": "C",
+     "evidence": "0x145456c..0x14545a0 (flag false -> 0; MAC list empty -> Smi 2 = 1; else Smi 4 = 2); enum yDc invalid/beni/btMic"
+    },
+    "mac": {
+     "confidence": "C",
+     "evidence": "0x14545bc AllocateUint8Array(Smi 0xc = 6) / 0xb065f4",
+     "note": "6-byte Bluetooth MAC for kind 2, 6 zero bytes otherwise"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "invalid audio source (200108)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x8b238"
+    }
+   },
+   "example": {
+    "kind": 1,
+    "mac": "000000000000"
+   },
+   "req_topic": "app/cmd/mic/source_select_req",
+   "rsp_topic": "device/cmd/mic/source_select_rsp",
+   "req_message": "MicSourceSelectReqData",
+   "rsp_message": "MicSourceSelectRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x8b238",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 200108,
+      "zh": "收音音源无效，请重新选择",
+      "en": "The audio input source is invalid. Please select it again."
+     }
+    }
+   }
+  },
+  "snapback/capture_control": {
+   "summary": "Enable the snapback (instant replay) capture buffer.",
+   "flow": "closure 0xa77a1c (SHb) -> ctor 0xa77fbc.",
+   "fields": {
+    "enabled": {
+     "values": {
+      "0": "off",
+      "1": "on"
+     },
+     "confidence": "C",
+     "evidence": "0xa77a58 bool -> 1/0"
+    },
+    "manualCaptureEnabled": {
+     "values": {
+      "0": "off",
+      "1": "on"
+     },
+     "confidence": "C",
+     "evidence": "0xa77a68 bool -> 1/0"
+    },
+    "captureVersion": {
+     "confidence": "?",
+     "evidence": "0xa77a8c",
+     "note": "uint64 version/generation from the caller"
+    }
+   },
+   "example": {
+    "enabled": 1,
+    "manualCaptureEnabled": 1,
+    "captureVersion": 1
+   },
+   "req_topic": "app/cmd/snapback/capture_control",
+   "rsp_topic": null,
+   "req_message": "SnapbackCaptureControlData",
+   "rsp_message": null
+  },
+  "time/correction": {
+   "summary": "Set the robot clock from the phone.",
+   "flow": "DeviceTimeSyncCapability 0x12f5764: N x common/ping, average RTT, then time/correction (\"TIME_SYNC_OK retCode=0\").",
+   "fields": {
+    "timestamp": {
+     "confidence": "C",
+     "evidence": "0x12f5bb4..0x12f5be8",
+     "note": "phone wall clock, Unix epoch milliseconds (DateTime µs / 1000)"
+    },
+    "offset": {
+     "confidence": "C",
+     "evidence": "0x12f5b5c..0x12f5b84",
+     "note": "one-way latency in ms = average ping RTT (µs) / 2 / 1000"
+    }
+   },
+   "reply": {
+    "retCode": {
+     "values": {
+      "0": "ok",
+      "1": "time correction failed (201401)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x15158"
+    }
+   },
+   "example": {
+    "timestamp": 1795000000000,
+    "offset": 12
+   },
+   "req_topic": "app/cmd/time/correction_req",
+   "rsp_topic": "device/cmd/time/correction_rsp",
+   "req_message": "TimeCorrectionReqData",
+   "rsp_message": "TimeCorrectionRspData",
+   "reply_code_map": {
+    "evidence": "pp+0x15158",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 201401,
+      "zh": "设备时间校准失败",
+      "en": "Device time correction failed."
+     }
+    }
+   }
+  },
+  "mission/request": {
+   "summary": "Switch work mode / mission (bonus, not fully traced).",
+   "fields": {
+    "missionId": {
+     "values": {
+      "0": "reserved",
+      "1": "FPV",
+      "2": "following (跟拍)",
+      "3": "pet",
+      "4": "game",
+      "254": "production test"
+     },
+     "confidence": "I",
+     "evidence": "enum lEb wire values, decoded together with nEb by 0x9d45dc (\"ctrlMode\")"
+    },
+    "subMode": {
+     "values": {
+      "0": "none",
+      "1": "manual follow-shot",
+      "2": "autonomous follow",
+      "3": "orbit clockwise",
+      "4": "forward follow",
+      "5": "backward follow",
+      "6": "directional follow",
+      "7": "free follow",
+      "8": "orbit counter-clockwise"
+     },
+     "confidence": "I",
+     "evidence": "enum nEb wire values (zh labels 手动跟拍/自主跟随拍摄/顺时针环绕跟随/...)"
+    }
+   },
+   "reply": {
+    "resultCode": {
+     "values": {
+      "0": "ok",
+      "1": "mission request failed (201101)"
+     },
+     "confidence": "C",
+     "evidence": "pp+0x190b0"
+    }
+   },
+   "req_topic": "app/cmd/mission/request",
+   "rsp_topic": "device/cmd/mission/request_ack",
+   "req_message": "MissionRequestData",
+   "rsp_message": "MissionRequestAckData",
+   "reply_code_map": {
+    "evidence": "pp+0x190b0",
+    "note": "device code -> app error code (zh / en UI text); 0 = success (absent from the map)",
+    "codes": {
+     "1": {
+      "app_code": 201101,
+      "zh": "任务请求失败，请检查后重试",
+      "en": "The mission request failed. Please check and try again."
+     }
+    }
+   }
+  }
+ },
+ "streams": {
+  "status/camera/status": {
+   "message": "CameraStatusData",
+   "fields": {
+    "recState": {
+     "values": {
+      "0": "not recording (\"未录像\")",
+      "1": "recording (\"正在录像\")"
+     },
+     "confidence": "I",
+     "evidence": "0x10cff38 (debug label; object identity with recState not proven)"
+    },
+    "recordingState": {
+     "values": {
+      "0": "idle",
+      "1": "recording",
+      "2": "pre-recording"
+     },
+     "confidence": "C",
+     "evidence": "0x7884ec reads raw+0xcf (tag 26)"
+    },
+    "recDurationS": {
+     "confidence": "C",
+     "evidence": "0x7885e4 raw+0x97 (tag 19)",
+     "note": "elapsed recording seconds (×1e6 -> Duration)"
+    },
+    "currentProfileId": {
+     "confidence": "C",
+     "evidence": "0x78853c raw+0xc7 (tag 25)",
+     "note": "active record profile id (see camera/unified recordProfileId)"
+    },
+    "zoomData": {
+     "confidence": "C",
+     "evidence": "display /10 at 0xb09480",
+     "note": "zoom ×10"
+    },
+    "recordResponseVersion": {
+     "confidence": "I",
+     "evidence": "0x15feafc",
+     "note": "2 => camera/record replies carry a validated state (see camera/record)"
+    }
+   }
+  },
+  "status/tracking/status": {
+   "message": "TrackingStatusData",
+   "fields": {
+    "status": {
+     "values": {
+      "0": "idle",
+      "1": "tracking",
+      "2": "lost",
+      "3": "recovery ended (shown as idle)",
+      "255": "error"
+     },
+     "confidence": "C",
+     "evidence": "enum snb wire values, fromWire 0x79da8c; app state 0x79d798"
+    },
+    "targetType": {
+     "values": {
+      "0": "human",
+      "1": "dog"
+     },
+     "confidence": "C",
+     "evidence": "enum YNb, fromWire 0x79d9e8"
+    },
+    "uwbFollowEnabled": {
+     "values": {
+      "0": "off",
+      "1": "on (any non-zero)"
+     },
+     "confidence": "C",
+     "evidence": "0x79d744"
+    }
+   }
+  },
+  "status/storage/status": {
+   "message": "StorageStatusData",
+   "fields": {
+    "storageType": {
+     "values": {
+      "0": "internal storage",
+      "1": "SD card (any non-zero)"
+     },
+     "confidence": "C",
+     "evidence": "0x79b870 raw+0x27"
+    },
+    "sdStatus": {
+     "values": {
+      "0": "absent",
+      "1": "ready",
+      "2": "unmounted",
+      "3": "error (any other value)"
+     },
+     "confidence": "C",
+     "evidence": "0x79b8d4..0x79b914 raw+0x2f"
+    },
+    "sdFsType": {
+     "values": {
+      "0": "raw / unformatted",
+      "1": "exFAT",
+      "2": "FAT32",
+      "3": "unknown (any other value)"
+     },
+     "confidence": "C",
+     "evidence": "0x79b918..0x79b958"
+    },
+    "internalUsedSpace": {
+     "confidence": "I",
+     "evidence": "0x79b648",
+     "note": "bytes (UI divides by 1024)"
+    }
+   }
+  },
+  "status/pmu/osd_status": {
+   "message": "PmuOsdStatusData",
+   "fields": {
+    "soc": {
+     "confidence": "C",
+     "evidence": "BatteryData toString 0x10cf6d8",
+     "note": "battery state of charge %"
+    },
+    "powerBits": {
+     "values": {
+      "1": "inputPresent (power input connected)",
+      "2": "isCharging"
+     },
+     "confidence": "C",
+     "evidence": "0x138b1dc and #1, 0x138b1fc and #2",
+     "bitmask": true
+    },
+    "abnormalFlags": {
+     "confidence": "?",
+     "evidence": "0x138b214",
+     "note": "raw bitmask, printed as hex (\"abnormalFlags: 0x\"); bits not decoded by the app"
+    }
+   }
+  },
+  "status/robot/status": {
+   "message": "RobotStatusData",
+   "fields": {
+    "velocity": {
+     "confidence": "C",
+     "evidence": "0x138ae54..0x138ae5c",
+     "note": "cm/s, positive forward (live 2026-11-17); a move starts with a brief negative dip (balancing)"
+    },
+    "obstacleDis": {
+     "confidence": "C",
+     "evidence": "0x138ae74",
+     "note": "cm (÷100 -> m)"
+    },
+    "pitchAngle": {
+     "confidence": "C",
+     "evidence": "0x138ae88",
+     "note": "0.1° units (÷10)"
+    },
+    "gimbalAngle": {
+     "confidence": "C",
+     "evidence": "0x138ae9c",
+     "note": "0.1° units (÷10)"
+    },
+    "rollAngle": {
+     "confidence": "C",
+     "evidence": "0x138aeb0",
+     "note": "0.1° units (÷10)"
+    },
+    "height": {
+     "confidence": "C",
+     "evidence": "0x138aec0",
+     "note": "mm (×0.001 -> m)"
+    },
+    "robotState": {
+     "values": {
+      "0": "folded (released)",
+      "1": "standing up",
+      "2": "sitting down",
+      "3": "active (standing)"
+     },
+     "confidence": "C",
+     "evidence": "enum YEb; LIVE 2026-11-17 drive test: 0 -> 1 -> 3 on stand, 3 -> 2 -> 0 on fold"
+    },
+    "sportMode": {
+     "confidence": "?",
+     "evidence": "0x138aed0",
+     "note": "raw; not decoded in the projection 0x138adf0 (speed gear enum oEb low/medium/high is a candidate)"
+    },
+    "abnormalFlags": {
+     "confidence": "?",
+     "evidence": "0x138aed8",
+     "note": "raw bitmask"
+    }
+   }
+  },
+  "status/scheduler/status": {
+   "message": "SchedulerStatusData",
+   "fields": {
+    "currentMode": {
+     "values": {
+      "1": "camera",
+      "2": "game",
+      "3": "pet",
+      "10": "QA",
+      "255": "unknown"
+     },
+     "confidence": "C",
+     "evidence": "enum qEb, fromWire 0x7dd89c"
+    },
+    "requestSource": {
+     "values": {
+      "0": "app",
+      "1": "remote control",
+      "2": "voice",
+      "3": "internal",
+      "4": "safety",
+      "255": "unknown"
+     },
+     "confidence": "C",
+     "evidence": "enum xEb, fromWire 0x7dd7f8"
+    },
+    "isLocked": {
+     "values": {
+      "0": "no",
+      "1": "yes"
+     },
+     "confidence": "C",
+     "evidence": "0x7dcfa4 == 1"
+    },
+    "isPaused": {
+     "values": {
+      "0": "no",
+      "1": "yes"
+     },
+     "confidence": "C",
+     "evidence": "0x7dcfbc == 1"
+    },
+    "egoActive": {
+     "values": {
+      "0": "no",
+      "1": "yes"
+     },
+     "confidence": "C",
+     "evidence": "0x7dcfd4 == 1"
+    },
+    "obstacleAvoidanceFlags": {
+     "confidence": "C",
+     "evidence": "0x7dd7d4",
+     "note": "low 4 bits used"
+    },
+    "subModeState": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "byte blob; layout depends on (currentMode=camera, subMode 0/1/2): byte0 + floats/int16 (0x7dd09c, 0x7dd57c, 0x7dd364)"
+    }
+   }
+  },
+  "status/mic/status": {
+   "message": "MicStatusData",
+   "fields": {
+    "activeKind": {
+     "values": {
+      "0": "invalid / none",
+      "1": "Beni built-in",
+      "2": "Bluetooth mic"
+     },
+     "confidence": "I",
+     "evidence": "enum yDc via 0xecc8a8"
+    },
+    "lastEventKind": {
+     "values": {
+      "0": "none",
+      "1": "switchSuccess",
+      "2": "switchTimeout",
+      "3": "switchAborted",
+      "4": "disconnect",
+      "5": "audioOff",
+      "6": "audioOn"
+     },
+     "confidence": "I",
+     "evidence": "enum ADc via 0xecc8a8"
+    },
+    "lastEventReason": {
+     "values": {
+      "0": "none",
+      "1": "deviceUnknown",
+      "2": "profileUnavail",
+      "3": "auth",
+      "4": "busy",
+      "5": "noResponse",
+      "6": "codecNotReady",
+      "7": "pcmOpenFailed",
+      "9": "recordAudioCommand"
+     },
+     "confidence": "I",
+     "evidence": "enum BDc via 0xecc8a8"
+    }
+   }
+  },
+  "status/rc/fsm_state": {
+   "message": "RcFsmStateData",
+   "fields": {
+    "keyId": {
+     "values": {
+      "132": "camera/record button (keyId 0x84) - acted on by the camera service when eventType = 0x21"
+     },
+     "confidence": "I",
+     "evidence": "0x78e228 cmp #0x84 ; 0x78e234 cmp #0x21 in camera service Mzb"
+    },
+    "eventType": {
+     "values": {
+      "33": "press event consumed for keyId 0x84"
+     },
+     "confidence": "I",
+     "evidence": "0x78e234"
+    },
+    "prevState": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "RC FSM state ids not named in the app"
+    },
+    "nextState": {
+     "confidence": "?",
+     "evidence": "",
+     "note": "see prevState"
+    }
+   }
+  },
+  "status/game/status": {
+   "message": "GameStatusData",
+   "fields": {
+    "state": {
+     "values": {
+      "0": "none",
+      "1": "remotePrepare",
+      "2": "robotPositioning",
+      "3": "playerReady",
+      "4": "refereeCheck",
+      "5": "countdown",
+      "6": "running",
+      "7": "settlement",
+      "8": "tutorialGate",
+      "9": "gameMenu",
+      "10": "devicePrepare",
+      "11": "warmup",
+      "12": "restartConfirm",
+      "13": "joinLobby"
+     },
+     "confidence": "I",
+     "evidence": "enum goc (17 values) via 0xe68c84; field linkage inferred"
+    },
+    "winner": {
+     "values": {
+      "0": "none",
+      "1": "player 1",
+      "2": "player 2",
+      "3": "draw",
+      "255": "unknown"
+     },
+     "confidence": "I",
+     "evidence": "enum hoc via 0xe68c84"
+    },
+    "gameType": {
+     "values": {
+      "16": "treasureHunt",
+      "17": "motionSense",
+      "18": "tugOfWar",
+      "19": "arRacing",
+      "20": "cameraBattle",
+      "21": "holdGround"
+     },
+     "confidence": "I",
+     "evidence": "enum ceb"
+    }
+   }
+  }
+ },
+ "enum_tables": {
+  "motion_sense_params": {
+   "dart_enum": "yEb",
+   "use": "parameter/update paramIds for the motion-sense (motion tracker) layer: wire id, min, max, decimals, step, isBool, isPreset",
+   "values": [
+    {
+     "index": 0,
+     "name": "pitchDeadzoneDeg",
+     "off_14": 32,
+     "off_1c": 0,
+     "off_24": "double(20)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 1,
+     "name": "pitchFullScaleDeg",
+     "off_14": 33,
+     "off_1c": "double(5)",
+     "off_24": "double(60)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 2,
+     "name": "rollDeadzoneDeg",
+     "off_14": 34,
+     "off_1c": 0,
+     "off_24": "double(20)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 3,
+     "name": "rollFullScaleDeg",
+     "off_14": 35,
+     "off_1c": "double(5)",
+     "off_24": "double(60)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 4,
+     "name": "pitchExpo",
+     "off_14": 36,
+     "off_1c": "double(1)",
+     "off_24": "double(5)",
+     "off_2c": 1,
+     "off_34": "double(0.1)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 5,
+     "name": "maxVxMps",
+     "off_14": 37,
+     "off_1c": "double(0.1)",
+     "off_24": "double(5)",
+     "off_2c": 2,
+     "off_34": "double(0.05)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 6,
+     "name": "maxYawRateDps",
+     "off_14": 38,
+     "off_1c": "double(10)",
+     "off_24": "double(300)",
+     "off_2c": 0,
+     "off_34": "double(5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 7,
+     "name": "maxLeanRollDeg",
+     "off_14": 39,
+     "off_1c": 0,
+     "off_24": "double(20)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 8,
+     "name": "maxAccelMps2",
+     "off_14": 40,
+     "off_1c": "double(0.2)",
+     "off_24": "double(10)",
+     "off_2c": 1,
+     "off_34": "double(0.1)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 9,
+     "name": "maxYawAccelRadps2",
+     "off_14": 41,
+     "off_1c": "double(0.5)",
+     "off_24": "double(20)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 10,
+     "name": "attitudeLpfAlpha",
+     "off_14": 42,
+     "off_1c": "double(0.02)",
+     "off_24": "double(1)",
+     "off_2c": 2,
+     "off_34": "double(0.01)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 11,
+     "name": "invertPitch",
+     "off_14": 43,
+     "off_1c": 0,
+     "off_24": "double(1)",
+     "off_2c": 0,
+     "off_34": "double(1)",
+     "off_3c": "true",
+     "off_40": "false"
+    },
+    {
+     "index": 12,
+     "name": "invertRoll",
+     "off_14": 44,
+     "off_1c": 0,
+     "off_24": "double(1)",
+     "off_2c": 0,
+     "off_34": "double(1)",
+     "off_3c": "true",
+     "off_40": "false"
+    },
+    {
+     "index": 13,
+     "name": "invertLean",
+     "off_14": 45,
+     "off_1c": 0,
+     "off_24": "double(1)",
+     "off_2c": 0,
+     "off_34": "double(1)",
+     "off_3c": "true",
+     "off_40": "false"
+    },
+    {
+     "index": 14,
+     "name": "rollExpo",
+     "off_14": 47,
+     "off_1c": "double(1)",
+     "off_24": "double(5)",
+     "off_2c": 1,
+     "off_34": "double(0.1)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 15,
+     "name": "leanPerYawRateDegS",
+     "off_14": 48,
+     "off_1c": 0,
+     "off_24": "double(30)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 16,
+     "name": "speedSteerCurve",
+     "off_14": 49,
+     "off_1c": 0,
+     "off_24": "double(3)",
+     "off_2c": 1,
+     "off_34": "double(0.1)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 17,
+     "name": "speedLeanGain",
+     "off_14": 50,
+     "off_1c": 0,
+     "off_24": "double(2)",
+     "off_2c": 1,
+     "off_34": "double(0.1)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 18,
+     "name": "leanLpfAlpha",
+     "off_14": 51,
+     "off_1c": "double(0.02)",
+     "off_24": "double(1)",
+     "off_2c": 2,
+     "off_34": "double(0.01)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 19,
+     "name": "yawAssistEnabled",
+     "off_14": 52,
+     "off_1c": 0,
+     "off_24": "double(1)",
+     "off_2c": 0,
+     "off_34": "double(1)",
+     "off_3c": "true",
+     "off_40": "false"
+    },
+    {
+     "index": 20,
+     "name": "yawAssistGain",
+     "off_14": 53,
+     "off_1c": 0,
+     "off_24": "double(0.05)",
+     "off_2c": 3,
+     "off_34": "double(0.001)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 21,
+     "name": "recenterDegPerS",
+     "off_14": 54,
+     "off_1c": 0,
+     "off_24": "double(10)",
+     "off_2c": 1,
+     "off_34": "double(0.5)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 22,
+     "name": "jitterDegPerFrame",
+     "off_14": 55,
+     "off_1c": 0,
+     "off_24": "double(5)",
+     "off_2c": 2,
+     "off_34": "double(0.05)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 23,
+     "name": "yawAssistDeadzoneDps",
+     "off_14": 56,
+     "off_1c": 0,
+     "off_24": "double(60)",
+     "off_2c": 0,
+     "off_34": "double(1)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 24,
+     "name": "presetId",
+     "off_14": 67,
+     "off_1c": 0,
+     "off_24": "double(3)",
+     "off_2c": 0,
+     "off_34": "double(1)",
+     "off_3c": "false",
+     "off_40": "true"
+    },
+    {
+     "index": 25,
+     "name": "presetReset",
+     "off_14": 68,
+     "off_1c": 0,
+     "off_24": "double(3)",
+     "off_2c": 0,
+     "off_34": "double(1)",
+     "off_3c": "false",
+     "off_40": "true"
+    },
+    {
+     "index": 26,
+     "name": "fwdSensitivity",
+     "off_14": 69,
+     "off_1c": "double(0.05)",
+     "off_24": "double(3)",
+     "off_2c": 2,
+     "off_34": "double(0.05)",
+     "off_3c": "false",
+     "off_40": "false"
+    },
+    {
+     "index": 27,
+     "name": "steerSensitivity",
+     "off_14": 70,
+     "off_1c": "double(0.05)",
+     "off_24": "double(3)",
+     "off_2c": 2,
+     "off_34": "double(0.05)",
+     "off_3c": "false",
+     "off_40": "false"
+    }
+   ]
+  },
+  "tracking_status": {
+   "dart_enum": "snb",
+   "use": "status/tracking/status.status",
+   "values": [
+    {
+     "index": 0,
+     "name": "idle",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "tracking",
+     "off_14": 1
+    },
+    {
+     "index": 2,
+     "name": "lost",
+     "off_14": 2
+    },
+    {
+     "index": 3,
+     "name": "recoveryEnded",
+     "off_14": 3
+    },
+    {
+     "index": 4,
+     "name": "error",
+     "off_14": 255
+    }
+   ]
+  },
+  "game_state": {
+   "dart_enum": "goc",
+   "use": "status/game/status.state candidates",
+   "values": [
+    {
+     "index": 0,
+     "name": "none",
+     "off_14": 0,
+     "off_1c": "无"
+    },
+    {
+     "index": 1,
+     "name": "remotePrepare",
+     "off_14": 1,
+     "off_1c": "遥控准备"
+    },
+    {
+     "index": 2,
+     "name": "robotPositioning",
+     "off_14": 2,
+     "off_1c": "站位"
+    },
+    {
+     "index": 3,
+     "name": "playerReady",
+     "off_14": 3,
+     "off_1c": "玩家就绪"
+    },
+    {
+     "index": 4,
+     "name": "refereeCheck",
+     "off_14": 4,
+     "off_1c": "裁判确认"
+    },
+    {
+     "index": 5,
+     "name": "countdown",
+     "off_14": 5,
+     "off_1c": "倒计时"
+    },
+    {
+     "index": 6,
+     "name": "running",
+     "off_14": 6,
+     "off_1c": "进行中"
+    },
+    {
+     "index": 7,
+     "name": "settlement",
+     "off_14": 7,
+     "off_1c": "结算"
+    },
+    {
+     "index": 8,
+     "name": "tutorialGate",
+     "off_14": 8,
+     "off_1c": "首次教程"
+    },
+    {
+     "index": 9,
+     "name": "gameMenu",
+     "off_14": 9,
+     "off_1c": "游戏菜单"
+    },
+    {
+     "index": 10,
+     "name": "devicePrepare",
+     "off_14": 10,
+     "off_1c": "设备准备"
+    },
+    {
+     "index": 11,
+     "name": "warmup",
+     "off_14": 11,
+     "off_1c": "热身"
+    },
+    {
+     "index": 12,
+     "name": "restartConfirm",
+     "off_14": 12,
+     "off_1c": "再来一局"
+    },
+    {
+     "index": 13,
+     "name": "joinLobby",
+     "off_14": 13,
+     "off_1c": "加入大厅"
+    },
+    {
+     "index": 14,
+     "name": "waitingSecondPlayer",
+     "off_14": 14,
+     "off_1c": "等待第二玩家"
+    },
+    {
+     "index": 15,
+     "name": "rosterLocked",
+     "off_14": 15,
+     "off_1c": "阵容已锁定"
+    },
+    {
+     "index": 16,
+     "name": "unknown",
+     "off_14": 255,
+     "off_1c": "未知"
+    }
+   ]
+  },
+  "hms_severity": {
+   "dart_enum": "Krc",
+   "use": "HMS fault severity (info/warning/error/fatal) - hms/active_snapshot, event_broadcast",
+   "values": [
+    {
+     "index": 0,
+     "name": "info",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "warning",
+     "off_14": 1
+    },
+    {
+     "index": 2,
+     "name": "error",
+     "off_14": 2
+    },
+    {
+     "index": 3,
+     "name": "fatal",
+     "off_14": 3
+    }
+   ]
+  },
+  "hms_event_kind": {
+   "dart_enum": "Lrc",
+   "use": "HMS event kind (unknown/assert/clear/update)",
+   "values": [
+    {
+     "index": 0,
+     "name": "unknown",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "assert_",
+     "off_14": 1
+    },
+    {
+     "index": 2,
+     "name": "clear",
+     "off_14": 2
+    },
+    {
+     "index": 3,
+     "name": "update",
+     "off_14": 3
+    }
+   ]
+  },
+  "hms_dispatch_state": {
+   "dart_enum": "Mrc",
+   "use": "HMS stream state (invalid/live/resync/leaseExpire)",
+   "values": [
+    {
+     "index": 0,
+     "name": "invalid",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "live",
+     "off_14": 1
+    },
+    {
+     "index": 2,
+     "name": "resync",
+     "off_14": 2
+    },
+    {
+     "index": 3,
+     "name": "leaseExpire",
+     "off_14": 3
+    },
+    {
+     "index": 4,
+     "name": "unknown",
+     "off_14": 255
+    }
+   ]
+  },
+  "hms_recovery_state": {
+   "dart_enum": "Nrc",
+   "use": "HMS recovery state (invalid/recovering/ready)",
+   "values": [
+    {
+     "index": 0,
+     "name": "invalid",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "recovering",
+     "off_14": 1
+    },
+    {
+     "index": 2,
+     "name": "ready",
+     "off_14": 2
+    },
+    {
+     "index": 3,
+     "name": "unknown",
+     "off_14": 255
+    }
+   ]
+  },
+  "wifi_connect_result": {
+   "dart_enum": "EHc",
+   "use": "nm/wifi_connect result (ok/busy/invalidArg/ifaceFail/...)",
+   "values": [
+    {
+     "index": 0,
+     "name": "ok",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "busy",
+     "off_14": 1
+    },
+    {
+     "index": 2,
+     "name": "invalidArg",
+     "off_14": 2
+    },
+    {
+     "index": 3,
+     "name": "ifaceFail",
+     "off_14": 3
+    },
+    {
+     "index": 4,
+     "name": "modeFail",
+     "off_14": 4
+    },
+    {
+     "index": 5,
+     "name": "confFail",
+     "off_14": 5
+    },
+    {
+     "index": 6,
+     "name": "supplicantFail",
+     "off_14": 6
+    },
+    {
+     "index": 7,
+     "name": "assocTimeout",
+     "off_14": 7
+    },
+    {
+     "index": 8,
+     "name": "dhcpTimeout",
+     "off_14": 8
+    },
+    {
+     "index": 9,
+     "name": "interrupted",
+     "off_14": 9
+    },
+    {
+     "index": 10,
+     "name": "wrongKey",
+     "off_14": 10
+    },
+    {
+     "index": 11,
+     "name": "assocReject",
+     "off_14": 11
+    },
+    {
+     "index": 12,
+     "name": "apNotFound",
+     "off_14": 12
+    },
+    {
+     "index": 13,
+     "name": "cloudUnconfirmed",
+     "off_14": 13
+    }
+   ]
+  },
+  "wifi_security": {
+   "dart_enum": "XEc",
+   "use": "Wi-Fi security (open/wep/wpa/wpa2/wpa3/wpa2Wpa3)",
+   "values": [
+    {
+     "index": 0,
+     "name": "open",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "wep",
+     "off_14": 1
+    },
+    {
+     "index": 2,
+     "name": "wpa",
+     "off_14": 2
+    },
+    {
+     "index": 3,
+     "name": "wpa2",
+     "off_14": 3
+    },
+    {
+     "index": 4,
+     "name": "wpa3",
+     "off_14": 4
+    },
+    {
+     "index": 5,
+     "name": "wpa2Wpa3",
+     "off_14": 5
+    },
+    {
+     "index": 6,
+     "name": "unknown",
+     "off_14": -1
+    }
+   ]
+  },
+  "ota_control_cmd": {
+   "dart_enum": "HDb",
+   "use": "ota/upgrade_control controlCmd (start 0/cancel 1/query 3/install 4)",
+   "values": [
+    {
+     "index": 0,
+     "name": "start",
+     "off_14": 0
+    },
+    {
+     "index": 1,
+     "name": "cancel",
+     "off_14": 1
+    },
+    {
+     "index": 3,
+     "name": "query",
+     "off_14": 3
+    },
+    {
+     "index": 4,
+     "name": "install",
+     "off_14": 4
+    }
+   ]
+  },
+  "ota_progress_stage": {
+   "dart_enum": "VNc",
+   "use": "ota/upgrade_progress stage",
+   "values": [
+    {
+     "index": 0,
+     "name": "preparing",
+     "off_14": 0,
+     "off_1c": "准备中"
+    },
+    {
+     "index": 1,
+     "name": "downloading",
+     "off_14": 1,
+     "off_1c": "上传中"
+    },
+    {
+     "index": 2,
+     "name": "verifying",
+     "off_14": 2,
+     "off_1c": "校验中"
+    },
+    {
+     "index": 3,
+     "name": "installing",
+     "off_14": 3,
+     "off_1c": "升级中"
+    },
+    {
+     "index": 4,
+     "name": "completed",
+     "off_14": 4,
+     "off_1c": "完成"
+    },
+    {
+     "index": 5,
+     "name": "failed",
+     "off_14": 5,
+     "off_1c": "失败"
+    }
+   ]
+  }
+ },
+ "app_error_codes": {
+  "200001": {
+   "zh": "文件系统异常，请稍后重试",
+   "en": "File system error. Please try again."
+  },
+  "200002": {
+   "zh": "设备安全服务异常，请稍后重试",
+   "en": "Device security service error. Please try again."
+  },
+  "200003": {
+   "zh": "设备内存不足，请稍后重试",
+   "en": "The device does not have enough memory."
+  },
+  "200101": {
+   "zh": "音效参数无效，请重新选择",
+   "en": "The selected sound effect is invalid."
+  },
+  "200102": {
+   "zh": "音效播放失败，请稍后重试",
+   "en": "Sound effect playback failed. Please try again."
+  },
+  "200103": {
+   "zh": "不支持当前音频操作",
+   "en": "This audio operation is not supported."
+  },
+  "200104": {
+   "zh": "音频服务尚未就绪，请稍后重试",
+   "en": "The audio service is not ready. Please try again."
+  },
+  "200105": {
+   "zh": "音频播放失败，请稍后重试",
+   "en": "Audio playback failed. Please try again."
+  },
+  "200106": {
+   "zh": "音频参数无效，请检查后重试",
+   "en": "The audio parameters are invalid. Please check and try again."
+  },
+  "200107": {
+   "zh": "音效请求异常，请稍后重试",
+   "en": "The sound effect request is invalid. Please try again."
+  },
+  "200108": {
+   "zh": "收音音源无效，请重新选择",
+   "en": "The audio input source is invalid. Please select it again."
+  },
+  "200109": {
+   "zh": "所选麦克风不在已保存列表中",
+   "en": "The selected microphone is not in the saved list."
+  },
+  "200110": {
+   "zh": "当前固件不支持该麦克风型号",
+   "en": "The current firmware does not support this microphone model."
+  },
+  "200111": {
+   "zh": "蓝牙适配器不可用或正忙，请稍后重试",
+   "en": "The Bluetooth adapter is unavailable or busy. Please try again."
+  },
+  "200201": {
+   "zh": "配件控制失败，请检查后重试",
+   "en": "Accessory control failed. Please check and try again."
+  },
+  "200202": {
+   "zh": "未找到配件激活记录",
+   "en": "Accessory activation record not found."
+  },
+  "200203": {
+   "zh": "配件拒绝停用请求",
+   "en": "The accessory rejected the deactivation request."
+  },
+  "200204": {
+   "zh": "配件通信超时，请稍后重试",
+   "en": "Accessory communication timed out. Please try again."
+  },
+  "200205": {
+   "zh": "配件已离线，请检查连接",
+   "en": "The accessory is offline. Please check the connection."
+  },
+  "200206": {
+   "zh": "配件服务正忙，请稍后重试",
+   "en": "The accessory service is busy. Please try again."
+  },
+  "200207": {
+   "zh": "未找到指定参数",
+   "en": "The requested parameter was not found."
+  },
+  "200208": {
+   "zh": "参数类型不匹配",
+   "en": "The parameter type does not match."
+  },
+  "200209": {
+   "zh": "参数读取或保存失败，请稍后重试",
+   "en": "The parameter could not be read or saved. Please try again."
+  },
+  "200210": {
+   "zh": "参数长度无效",
+   "en": "The parameter length is invalid."
+  },
+  "200211": {
+   "zh": "该参数不允许修改",
+   "en": "This parameter cannot be changed."
+  },
+  "200212": {
+   "zh": "参数值无效，请检查后重试",
+   "en": "The parameter value is invalid. Please check and try again."
+  },
+  "200213": {
+   "zh": "分区不存在或读取失败",
+   "en": "The partition was not found or could not be read."
+  },
+  "200214": {
+   "zh": "分区槽位无效",
+   "en": "The partition slot is invalid."
+  },
+  "200215": {
+   "zh": "模块版本信息加载失败",
+   "en": "Module version information could not be loaded."
+  },
+  "200301": {
+   "zh": "安全请求参数无效",
+   "en": "The security request is invalid."
+  },
+  "200302": {
+   "zh": "当前安全操作无权限",
+   "en": "You do not have permission for this security operation."
+  },
+  "200303": {
+   "zh": "设备安全服务尚未就绪",
+   "en": "The device security service is not ready."
+  },
+  "200304": {
+   "zh": "设备安全数据已损坏",
+   "en": "Device security data is corrupted."
+  },
+  "200305": {
+   "zh": "设备安全状态冲突，请刷新后重试",
+   "en": "The device security state conflicts with this request."
+  },
+  "200306": {
+   "zh": "设备安全存储访问失败",
+   "en": "Device secure storage could not be accessed."
+  },
+  "200307": {
+   "zh": "设备安全校验失败",
+   "en": "Device security verification failed."
+  },
+  "200308": {
+   "zh": "设备安全服务正忙，请稍后重试",
+   "en": "The device security service is busy. Please try again."
+  },
+  "200309": {
+   "zh": "安全令牌无效，请重新操作",
+   "en": "The security token is invalid. Please try again."
+  },
+  "200310": {
+   "zh": "安全令牌已过期，请重新操作",
+   "en": "The security token has expired. Please try again."
+  },
+  "200311": {
+   "zh": "安全令牌与当前操作不匹配",
+   "en": "The security token does not match this operation."
+  },
+  "200312": {
+   "zh": "安全令牌与当前设备不匹配",
+   "en": "The security token does not match this device."
+  },
+  "200313": {
+   "zh": "该安全请求已执行，请刷新状态",
+   "en": "This security request has already been processed."
+  },
+  "200314": {
+   "zh": "无法获取核心板序列号",
+   "en": "The core board serial number is unavailable."
+  },
+  "200401": {
+   "zh": "跟踪算法版本无效",
+   "en": "The tracking algorithm version is invalid."
+  },
+  "200402": {
+   "zh": "跟踪算法切换失败，请稍后重试",
+   "en": "The tracking algorithm could not be switched."
+  },
+  "200403": {
+   "zh": "跟踪目标无效，请重新选择",
+   "en": "The tracking target is invalid. Please select it again."
+  },
+  "200404": {
+   "zh": "跟踪目标不可用或已丢失",
+   "en": "The tracking target is unavailable or lost."
+  },
+  "200405": {
+   "zh": "跟踪模型切换失败，请稍后重试",
+   "en": "The tracking model could not be switched."
+  },
+  "200406": {
+   "zh": "跟踪模型正在切换，请稍后重试",
+   "en": "The tracking model is being switched. Please try again."
+  },
+  "200407": {
+   "zh": "未找到指定跟踪参数",
+   "en": "The requested tracking parameter was not found."
+  },
+  "200408": {
+   "zh": "跟踪参数值无效",
+   "en": "The tracking parameter value is invalid."
+  },
+  "200501": {
+   "zh": "参数配置无效，请检查后重试",
+   "en": "The parameter configuration is invalid."
+  },
+  "200502": {
+   "zh": "当前模式不支持该参数",
+   "en": "This parameter is not supported in the current mode."
+  },
+  "200503": {
+   "zh": "参数更新失败，请稍后重试",
+   "en": "The parameter could not be updated. Please try again."
+  },
+  "200601": {
+   "zh": "PNL 模式请求无效或被拒绝",
+   "en": "The PNL mode request is invalid or was rejected."
+  },
+  "200602": {
+   "zh": "PNL 子系统不可用，请稍后重试",
+   "en": "The PNL subsystem is unavailable. Please try again."
+  },
+  "200603": {
+   "zh": "PNL 模式正在切换，请稍后重试",
+   "en": "The PNL mode is being switched. Please try again."
+  },
+  "200801": {
+   "zh": "Real RL 功能尚未启用",
+   "en": "Real RL is not enabled."
+  },
+  "200802": {
+   "zh": "Real RL 请求版本无效",
+   "en": "The Real RL request version is invalid."
+  },
+  "200803": {
+   "zh": "Real RL 推理模式无效",
+   "en": "The Real RL inference mode is invalid."
+  },
+  "200804": {
+   "zh": "Real RL 录制请求无效",
+   "en": "The Real RL recording request is invalid."
+  },
+  "200805": {
+   "zh": "Real RL 模型尚未就绪",
+   "en": "The Real RL model is not ready."
+  },
+  "200806": {
+   "zh": "Real RL 数据采集服务不可用",
+   "en": "The Real RL data collector is unavailable."
+  },
+  "200807": {
+   "zh": "Real RL 请求与当前状态冲突",
+   "en": "The Real RL request conflicts with the current state."
+  },
+  "200808": {
+   "zh": "Real RL 请求队列已满，请稍后重试",
+   "en": "The Real RL request queue is full. Please try again."
+  },
+  "200809": {
+   "zh": "Real RL 客户端会话无效",
+   "en": "The Real RL client session is invalid."
+  },
+  "200810": {
+   "zh": "Real RL 探索强度参数无效",
+   "en": "The Real RL exploration scale is invalid."
+  },
+  "200811": {
+   "zh": "Real RL 服务不可用或执行失败",
+   "en": "The Real RL service is unavailable or the request failed."
+  },
+  "200901": {
+   "zh": "存储设备访问失败",
+   "en": "The storage device could not be accessed."
+  },
+  "200902": {
+   "zh": "不支持当前存储操作",
+   "en": "This storage operation is not supported."
+  },
+  "200903": {
+   "zh": "未检测到存储设备",
+   "en": "No storage device was detected."
+  },
+  "200904": {
+   "zh": "无法识别存储设备的文件系统",
+   "en": "The storage file system is not recognized."
+  },
+  "200905": {
+   "zh": "存储设备正忙，请稍后重试",
+   "en": "The storage device is busy. Please try again."
+  },
+  "200906": {
+   "zh": "请先在电脑上安全弹出 Beni 的机身存储，再断开 USB 连接后重试",
+   "en": "Safely eject Beni\\'s internal storage on your computer first, then disconnect the USB cable and try again."
+  },
+  "200907": {
+   "zh": "机身存储异常，恢复出厂设置未能完成，请重启设备后重试",
+   "en": "Beni\\'s internal storage is abnormal. Factory reset could not be completed — please restart the device and try again."
+  },
+  "200908": {
+   "zh": "设备存储空间不足，无法开启预录制",
+   "en": "Not enough device storage space to enable pre-recording."
+  },
+  "200909": {
+   "zh": "存储正被电脑占用，请先在电脑上安全弹出存储，再断开 USB 连接后重试",
+   "en": "The storage is in use by a computer. Safely eject the storage on your computer first, then disconnect the USB cable and try again."
+  },
+  "201001": {
+   "zh": "系统正忙，暂时无法升级",
+   "en": "The system is busy and cannot start the update."
+  },
+  "201002": {
+   "zh": "当前升级状态不支持该操作",
+   "en": "This operation is not supported in the current update state."
+  },
+  "201003": {
+   "zh": "设备电量过低，无法升级",
+   "en": "The device battery is too low to update."
+  },
+  "201004": {
+   "zh": "设备存储空间不足，无法升级",
+   "en": "The device does not have enough storage to update."
+  },
+  "201005": {
+   "zh": "升级遇到错误，请重试",
+   "en": "Upgrade encountered error, please retry"
+  },
+  "201006": {
+   "zh": "操作超时，请重试",
+   "en": "Operation timeout, please retry"
+  },
+  "201007": {
+   "zh": "升级已取消",
+   "en": "Upgrade cancelled"
+  },
+  "201008": {
+   "zh": "参数错误，请重新升级",
+   "en": "Parameter error, please upgrade again"
+  },
+  "201009": {
+   "zh": "升级包不存在，请重新下载",
+   "en": "Upgrade package not found, please download again"
+  },
+  "201010": {
+   "zh": "升级包格式错误",
+   "en": "Upgrade package format error"
+  },
+  "201011": {
+   "zh": "版本不兼容",
+   "en": "Version incompatible"
+  },
+  "201012": {
+   "zh": "系统资源不足",
+   "en": "System resources insufficient"
+  },
+  "201013": {
+   "zh": "初始化失败，请重试",
+   "en": "Initialization failed, please retry"
+  },
+  "201014": {
+   "zh": "设备模块版本与升级记录不一致，请重新升级或联系支持",
+   "en": "Device module versions do not match the upgrade record. Please upgrade again or contact support."
+  },
+  "201015": {
+   "zh": "网络连接失败",
+   "en": "Network connection failed"
+  },
+  "201016": {
+   "zh": "下载超时",
+   "en": "Download timeout"
+  },
+  "201017": {
+   "zh": "服务器错误，请稍后重试",
+   "en": "Server error, please try again later"
+  },
+  "201018": {
+   "zh": "下载中断",
+   "en": "Download interrupted"
+  },
+  "201019": {
+   "zh": "文件校验失败",
+   "en": "File verification failed"
+  },
+  "201020": {
+   "zh": "签名验证失败",
+   "en": "Signature verification failed"
+  },
+  "201021": {
+   "zh": "升级包已损坏",
+   "en": "Upgrade package is corrupted"
+  },
+  "201022": {
+   "zh": "升级包大小异常",
+   "en": "Upgrade package size abnormal"
+  },
+  "201023": {
+   "zh": "文件写入失败",
+   "en": "File write failed"
+  },
+  "201024": {
+   "zh": "解压失败",
+   "en": "Decompression failed"
+  },
+  "201025": {
+   "zh": "配置更新失败",
+   "en": "Configuration update failed"
+  },
+  "201026": {
+   "zh": "固件写入失败",
+   "en": "Firmware write failed"
+  },
+  "201027": {
+   "zh": "系统重启失败",
+   "en": "System reboot failed"
+  },
+  "201028": {
+   "zh": "硬件不兼容",
+   "en": "Hardware incompatible"
+  },
+  "201029": {
+   "zh": "设备温度过高",
+   "en": "Device temperature too high"
+  },
+  "201030": {
+   "zh": "存储设备错误",
+   "en": "Storage device error"
+  },
+  "201031": {
+   "zh": "升级包验证失败",
+   "en": "Firmware package validation failed"
+  },
+  "201032": {
+   "zh": "目标固件包不支持升级恢复，请使用兼容的固件包",
+   "en": "Target package does not support upgrade recovery; use a compatible package"
+  },
+  "201033": {
+   "zh": "升级任务需要恢复处理",
+   "en": "Upgrade task recovery required"
+  },
+  "201101": {
+   "zh": "任务请求失败，请检查后重试",
+   "en": "The mission request failed. Please check and try again."
+  },
+  "201201": {
+   "zh": "设备能力信息尚未就绪",
+   "en": "Device capability information is not ready."
+  },
+  "201301": {
+   "zh": "视频传输连接重置失败",
+   "en": "The video transport connection could not be reset."
+  },
+  "201302": {
+   "zh": "视频传输模式无效",
+   "en": "The video transport mode is invalid."
+  },
+  "201303": {
+   "zh": "视频传输模式应用失败",
+   "en": "The video transport mode could not be applied."
+  },
+  "201401": {
+   "zh": "设备时间校准失败",
+   "en": "Device time correction failed."
+  },
+  "201501": {
+   "zh": "Wi-Fi 服务正忙，请稍后重试",
+   "en": "Wi-Fi is busy. Please try again later."
+  },
+  "201502": {
+   "zh": "Wi-Fi 请求参数无效",
+   "en": "The Wi-Fi request contains invalid parameters."
+  },
+  "201503": {
+   "zh": "未找到 Wi-Fi 配网凭据",
+   "en": "No Wi-Fi credentials are available."
+  },
+  "201504": {
+   "zh": "Wi-Fi 配网任务启动失败",
+   "en": "The Wi-Fi setup task could not be started."
+  },
+  "201505": {
+   "zh": "Wi-Fi 配网会话不匹配",
+   "en": "The Wi-Fi setup session does not match."
+  },
+  "201506": {
+   "zh": "未找到 Wi-Fi 配网结果",
+   "en": "No Wi-Fi setup result was found."
+  },
+  "201507": {
+   "zh": "Wi-Fi 网络接口操作失败",
+   "en": "The Wi-Fi interface operation failed."
+  },
+  "201508": {
+   "zh": "Wi-Fi 系统通信失败",
+   "en": "Wi-Fi system communication failed."
+  },
+  "201509": {
+   "zh": "Wi-Fi 扫描失败",
+   "en": "The Wi-Fi scan failed."
+  },
+  "201510": {
+   "zh": "Wi-Fi 已处于 Station 模式",
+   "en": "Wi-Fi is already in Station mode."
+  },
+  "201511": {
+   "zh": "切换 Wi-Fi 模式前停止蓝牙失败",
+   "en": "Bluetooth could not be stopped before switching Wi-Fi mode."
+  },
+  "201512": {
+   "zh": "切换 Wi-Fi 模式前停止热点失败",
+   "en": "The access point could not be stopped before switching Wi-Fi mode."
+  },
+  "201513": {
+   "zh": "启用 Wi-Fi 网络接口失败",
+   "en": "The Wi-Fi interface could not be enabled."
+  },
+  "201514": {
+   "zh": "启动 Wi-Fi 回退看门狗失败",
+   "en": "The Wi-Fi fallback watchdog could not be started."
+  },
+  "201601": {
+   "zh": "设备正在切换配置、开始录像、录像或保存，请结束后再修改预录配置",
+   "en": "Pre-recording settings cannot be changed while switching modes, starting recording, recording, or saving. Please try again when finished."
+  },
+  "201602": {
+   "zh": "请先关闭预录制，再修改缓存时长",
+   "en": "Turn off pre-recording before changing its duration."
+  },
+  "201603": {
+   "zh": "开始录像失败",
+   "en": "Failed to start recording"
+  },
+  "201604": {
+   "zh": "停止录像失败",
+   "en": "Failed to stop recording"
+  },
+  "201608": {
+   "zh": "相机服务暂不可用",
+   "en": "Camera service is temporarily unavailable"
+  },
+  "201609": {
+   "zh": "开始录像提示音播放失败，录制未启动",
+   "en": "Failed to play the start cue; recording was not started"
+  },
+  "201610": {
+   "zh": "录像请求已被取消或被更新的请求替代",
+   "en": "The recording request was cancelled or superseded"
+  },
+  "201611": {
+   "zh": "主相机故障，无法开始录像",
+   "en": "Primary camera fault; recording cannot start"
+  },
+  "201612": {
+   "zh": "存储空间不足，无法开始录像",
+   "en": "Insufficient storage space to start recording"
+  },
+  "201613": {
+   "zh": "相机请求参数无效",
+   "en": "Invalid camera request parameters"
+  },
+  "201614": {
+   "zh": "当前相机状态不允许执行该操作",
+   "en": "The camera is not in a state that allows this operation"
+  },
+  "201615": {
+   "zh": "请先停止录制，再恢复出厂设置",
+   "en": "Stop recording before restoring factory settings."
+  }
+ },
+ "problems": []
+}

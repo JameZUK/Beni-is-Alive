@@ -1,0 +1,109 @@
+# Beni Local: gateway + Authelia + nginx (TLS :3001, LAN only) + go2rtc. Runs in a container
+# (/opt/beni-local, pushed by ./push-lxc.sh) or, with the defaults below, from a local checkout.
+# Setup: app/deploy/README.md.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  gateway:
+    build:
+      context: ${BENI_BUILD_CONTEXT:-..}      # app/ (gateway + web/dist); ./src on the CT
+      dockerfile: gateway/Dockerfile
+    container_name: beni-gateway
+    logging: *logging
+    restart: unless-stopped
+    # Run as the owner of the 0600 pairing identity (and of ./data) so the bind mounts are readable.
+    user: "${BENI_UID:-1000}:${BENI_GID:-1000}"
+    environment:
+      BENI_GATEWAY_MODE: ${BENI_GATEWAY_MODE:-live}
+      BENI_HOSTS: ${BENI_HOSTS:-beni.home.arpa,host-192-168-1-50.home.arpa,192.168.1.50}
+      BENI_SN: ${BENI_SN:-RAARDXXXXXXXXXXX}
+      # Optional: Claude as Beni's brain (the key itself is the file mounted below) and the voice server.
+      # Leave any of these empty in .env to keep the gateway's default (docs/ai-and-voice.md).
+      BENI_BRAIN_MODEL: ${BENI_BRAIN_MODEL:-}
+      BENI_BRAIN_EFFORT: ${BENI_BRAIN_EFFORT:-}
+      BENI_BRAIN_VOICE: ${BENI_BRAIN_VOICE:-}
+      BENI_TTS_URL: ${BENI_TTS_URL:-}
+      BENI_TTS_VOICES_URL: ${BENI_TTS_VOICES_URL:-}
+      BENI_TTS_VOICE: ${BENI_TTS_VOICE:-}
+      BENI_STT_URL: ${BENI_STT_URL:-}
+      BENI_STT_MODEL: ${BENI_STT_MODEL:-}
+      # Signed-in phones may fetch the pairing identity and the Claude key (for the Android app's away mode).
+      BENI_ONBOARD_SHARE: ${BENI_ONBOARD_SHARE:-1}
+      BENI_SHARE_CLAUDE_KEY: ${BENI_SHARE_CLAUDE_KEY:-1}
+    volumes:
+      # Pairing identity from scripts/beni/beni_secure_pair.py. Optional: without it the gateway uses the pairing
+      # the Android app shares when it onboards Beni (./data/onboard.json).
+      - ${BENI_PAIR_FILE_HOST:-/dev/null}:/secrets/pair.json:ro
+      # Anthropic API key for Claude as Beni's brain (beni/brain.py). Optional: without it the brain is off.
+      - ${BENI_ANTHROPIC_KEY_HOST:-/dev/null}:/secrets/anthropic.key:ro
+      - ./data:/data
+    # Host-only: Claude Code's beni-mcp on dev talks to it here; browsers go through the proxy.
+    ports:
+      - "127.0.0.1:${BENI_GATEWAY_PORT:-8770}:8770"
+
+  authelia:
+    image: authelia/authelia:4.39
+    container_name: beni-authelia
+    logging: *logging
+    restart: unless-stopped
+    # Refuse to start without a real users file: when it is missing Authelia generates an EXAMPLE file
+    # with a demo account and, after the restart, serves it (seen 2026-11-17). Create users with
+    # ./add-user.sh first.
+    entrypoint: ["sh", "-c", "[ -s /config/users_database.yml ] && ! grep -q '^  authelia:$' /config/users_database.yml || { echo 'no users yet: run ./add-user.sh <name> (refusing to start)'; sleep 30; exit 1; }; exec /app/entrypoint.sh"]
+    volumes:
+      - ./authelia:/config          # configuration.yml + users_database.yml; holds secrets
+
+  go2rtc:
+    # Live video for every browser (go2rtc.yaml): native HEVC for Safari, H.264 transcode for the rest.
+    image: alexxit/go2rtc:1.9.15
+    container_name: beni-go2rtc
+    logging: *logging
+    restart: unless-stopped
+    # not root: it only needs its read-only config and ports above 1024 (and runs ffmpeg for the H.264 copy)
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [gateway]
+    environment:
+      # The host browsers reach for WebRTC media (go2rtc can't see it from inside the container).
+      BENI_WEBRTC_HOST: ${BENI_WEBRTC_HOST:-192.168.1.50}
+    # go2rtc puts a hostname candidate into the SDP as-is, and not every browser resolves those (Safari):
+    # resolve it to its IPv4 address at start, so a changed DHCP lease heals with a restart.
+    command: ["sh", "-c", "h=$${BENI_WEBRTC_HOST}; ip=$$(nslookup \"$$h\" 2>/dev/null | awk '/^Address/ && $$2 !~ /:/ {a=$$2} END {print a}'); export BENI_WEBRTC_CANDIDATE=$${ip:-$$h}:8555; echo \"webrtc candidate $$BENI_WEBRTC_CANDIDATE\"; exec go2rtc -config /config/go2rtc.yaml"]
+    volumes:
+      - ./go2rtc.yaml:/config/go2rtc.yaml:ro
+    ports:
+      # WebRTC media (browsers connect directly; LAN only). The API stays internal (nginx /go2rtc/).
+      - "${BENI_WEBRTC_BIND:-0.0.0.0}:8555:8555/tcp"
+      - "${BENI_WEBRTC_BIND:-0.0.0.0}:8555:8555/udp"
+
+  proxy:
+    image: nginx:1.30-alpine
+    container_name: beni-proxy
+    logging: *logging
+    restart: unless-stopped
+    depends_on: [gateway, authelia, go2rtc]
+    environment:
+      BENI_HOSTNAME: ${BENI_HOSTNAME:-beni-local.home.arpa}
+      NGINX_ENVSUBST_FILTER: "BENI_HOSTNAME"
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      # In a container: a cert your clients trust (/srv/beni-local/config/ssl/cert.pem + cert.key);
+      # locally: make-cert.sh's self-signed pair.
+      - ${BENI_TLS_CERT:-./tls/cert.pem}:/etc/nginx/tls/cert.pem:ro
+      - ${BENI_TLS_KEY:-./tls/key.pem}:/etc/nginx/tls/key.pem:ro
+    ports:
+      - "${BENI_LOGIN_BIND:-0.0.0.0}:${BENI_LOGIN_PORT:-3001}:3001"
+    networks:
+      default:
+        ipv4_address: ${BENI_PROXY_IP:-172.27.0.10}
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${BENI_SUBNET:-172.27.0.0/24}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-mock/
+*.tsbuildinfo
+.vite/
+public/beni/*.png
+public/beni/*.json

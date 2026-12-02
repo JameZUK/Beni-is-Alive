@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Long-press the app icon: the phone app's own settings and Beni set-up, reachable even when the gateway's web
+     app can't load. They open MainActivity (exported) with an action, which opens the screen (MainActivity.kt). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="away"
+        android:enabled="true"
+        android:icon="@drawable/ic_settings"
+        android:shortcutShortLabel="@string/shortcut_away_short"
+        android:shortcutLongLabel="@string/shortcut_away_long">
+        <intent
+            android:action="uk.co.jmuk.beni.AWAY_MODE"
+            android:targetPackage="uk.co.jmuk.beni"
+            android:targetClass="uk.co.jmuk.beni.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="settings"
+        android:enabled="true"
+        android:icon="@drawable/ic_settings"
+        android:shortcutShortLabel="@string/shortcut_settings_short"
+        android:shortcutLongLabel="@string/shortcut_settings_long">
+        <intent
+            android:action="uk.co.jmuk.beni.OPEN_SETTINGS"
+            android:targetPackage="uk.co.jmuk.beni"
+            android:targetClass="uk.co.jmuk.beni.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="onboard"
+        android:enabled="true"
+        android:icon="@drawable/ic_settings"
+        android:shortcutShortLabel="@string/shortcut_onboard_short"
+        android:shortcutLongLabel="@string/shortcut_onboard_long">
+        <intent
+            android:action="uk.co.jmuk.beni.OPEN_ONBOARDING"
+            android:targetPackage="uk.co.jmuk.beni"
+            android:targetClass="uk.co.jmuk.beni.MainActivity" />
+    </shortcut>
+</shortcuts>

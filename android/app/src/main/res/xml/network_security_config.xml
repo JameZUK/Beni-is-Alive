@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Trust the system CAs plus any CA the user has installed on the device (so your own internal CA,
+         once installed on the phone, lets the WebView reach https://beni-local.home.arpa:3001). -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Away mode: the gateway on this phone serves the web app on http://127.0.0.1:8770 (loopback only,
+         gated by a per-start token). -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+
+    <!-- Onboarding talks to Beni's SoftAP over plain HTTP on its AP subnet. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">192.168.7.1</domain>
+    </domain-config>
+</network-security-config>

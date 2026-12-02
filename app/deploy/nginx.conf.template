@@ -1,0 +1,145 @@
+# Beni Local behind Authelia: HTTPS, private LAN only, every page needs a login.
+# Authelia forward-auth, plus WebSocket upgrade for /api/ws.
+
+# Authelia's cookie is for ${BENI_HOSTNAME} only: send any other name or bare IP there.
+server {
+    listen 3001 ssl default_server;
+    ssl_certificate     /etc/nginx/tls/cert.pem;
+    ssl_certificate_key /etc/nginx/tls/key.pem;
+    return 301 https://${BENI_HOSTNAME}:3001$request_uri;
+}
+
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 3001 ssl;
+    http2 on;
+    server_name ${BENI_HOSTNAME};
+
+    ssl_certificate     /etc/nginx/tls/cert.pem;
+    ssl_certificate_key /etc/nginx/tls/key.pem;
+
+    allow 10.0.0.0/8;
+    allow 172.16.0.0/12;
+    allow 192.168.0.0/16;
+    deny  all;
+
+    resolver 127.0.0.11 valid=30s;
+    set $authelia http://authelia:9091;
+    set $gateway http://gateway:8770;
+
+    # $http_host keeps the :3001 port in Authelia's redirects.
+    auth_request /internal/authelia/authz;
+    auth_request_set $redirection_url $upstream_http_location;
+    auth_request_set $user $upstream_http_remote_user;
+    error_page 401 =302 $redirection_url;
+
+    location /internal/authelia/authz {
+        internal;
+        auth_request off;
+        proxy_pass $authelia/authelia/api/authz/auth-request;
+        proxy_set_header X-Original-Method $request_method;
+        proxy_set_header X-Original-URL $scheme://$http_host$request_uri;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header Content-Length "";
+        proxy_set_header Connection "";
+        proxy_pass_request_body off;
+        proxy_http_version 1.1;
+    }
+
+    location /authelia {
+        auth_request off;
+        proxy_pass $authelia$request_uri;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host $http_host;
+        proxy_http_version 1.1;
+    }
+
+    # PWA metadata: browsers fetch the manifest WITHOUT cookies, so behind a login it would bounce
+    # to Authelia and "Install app" fails. These files are static and contain nothing sensitive.
+    location ~ ^/(manifest\.webmanifest|icons/.*|favicon\.ico|favicon\.svg|apple-touch-icon\.png)$ {
+        auth_request off;
+        proxy_pass $gateway;
+        proxy_set_header Host $http_host;
+        proxy_http_version 1.1;
+    }
+
+    # Live feed: WebSocket upgrade, long-lived.
+    location /api/ws {
+        proxy_pass $gateway;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Host $http_host;
+        proxy_set_header Remote-User $user;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+    }
+
+    # go2rtc live video (go2rtc.yaml). Only the player scripts and the WebSocket for stream "beni" are
+    # forwarded; go2rtc's API can create streams (incl. exec sources), so everything else is refused.
+    location ~ ^/go2rtc/(video-stream|video-rtc)\.js$ {
+        set $go2rtc http://go2rtc:1984;
+        proxy_pass $go2rtc;
+        proxy_set_header Host $http_host;
+    }
+    location = /go2rtc/api/ws {
+        # the whole query, exactly: $arg_src matched src case-insensitively and undecoded, so ?%73rc=rtsp://x&src=beni
+        # got past it and go2rtc (which decodes, case-sensitively) made a stream from the attacker's URL
+        if ($args != "src=beni") { return 403; }
+        set $go2rtc http://go2rtc:1984;
+        proxy_pass $go2rtc;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Host $http_host;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+    }
+    location /go2rtc/ {
+        return 403;
+    }
+
+    # Two-way audio: binary WebSocket.
+    location = /api/audio/ws {
+        proxy_pass $gateway;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Host $http_host;
+        proxy_set_header Remote-User $user;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_read_timeout 1h;
+        proxy_send_timeout 1h;
+    }
+
+    # Live MJPEG (multipart/x-mixed-replace): never buffer, long-lived.
+    location = /api/video.mjpg {
+        proxy_pass $gateway;
+        proxy_set_header Host $http_host;
+        proxy_set_header Remote-User $user;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_read_timeout 1h;
+    }
+
+    location / {
+        proxy_pass $gateway;
+        proxy_set_header Host $http_host;
+        # Always overwritten, so a browser can never supply its own Remote-User.
+        proxy_set_header Remote-User $user;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_http_version 1.1;
+        client_max_body_size 64m;          # firmware/media uploads later
+        proxy_buffer_size 16k;
+        proxy_buffers 32 32k;
+        proxy_busy_buffers_size 64k;
+    }
+}

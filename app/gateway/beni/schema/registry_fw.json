@@ -1,0 +1,926 @@
+{
+ "source": "re_work/media/fw/ROUTES_GAP.md \u00a75.1: firmware FileDescriptorProtos (md_videotrans route table); only routes safe to expose. Merged over registry.json by beni/catalog.py.",
+ "messages": {
+  "CameraConfigSwitchCmd": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "CameraConfigSwitchCmdData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "CameraConfigSwitchCmdData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "profileId",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    }
+   ]
+  },
+  "TrackingModelSwitchCmd": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "TrackingModelSwitchCmdData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "TrackingModelSwitchCmdData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "targetType",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "reserved0",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 3,
+     "name": "reserved1",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 4,
+     "name": "reserved2",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    }
+   ]
+  },
+  "TrackingModelSwitchCmdAck": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "TrackingModelSwitchCmdAckData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "TrackingModelSwitchCmdAckData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "retCode",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "currentTargetType",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 3,
+     "name": "reserved0",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 4,
+     "name": "reserved1",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    }
+   ]
+  },
+  "AudioPlayFileReq": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "AudioPlayFileReqData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "AudioPlayFileReqData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "sessionId",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "playAction",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 3,
+     "name": "audioPath",
+     "type": "bytes",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32
+    }
+   ]
+  },
+  "AudioPlayFileRsp": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "AudioPlayFileRspData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "AudioPlayFileRspData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "returnCode",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "sessionId",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 3,
+     "name": "timestampNs",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    }
+   ]
+  },
+  "PnlModeQueryReq": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "PnlModeQueryReqData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "PnlModeQueryReqData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "reserved1",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "reserved2",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 3,
+     "name": "reserved3",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 4,
+     "name": "reserved4",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    }
+   ]
+  },
+  "PnlModeQueryRsp": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "PnlModeQueryRspData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "PnlModeQueryRspData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "resultCode",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "currentPnlMode",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 3,
+     "name": "reserved1",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 4,
+     "name": "reserved2",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    }
+   ]
+  },
+  "LedCtrlOneway": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "LedCtrlOnewayData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  },
+  "LedCtrlOnewayData": {
+   "package": "md.protocol.cmd",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "seq",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "timestampUs",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 3,
+     "name": "rgbwData",
+     "type": "uint32",
+     "repeated": true,
+     "message": null,
+     "enum": null,
+     "packed": true,
+     "pbtype": 32774
+    }
+   ]
+  },
+  "RealRlStatusData": {
+   "package": "md.protocol.status",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "version",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 2,
+     "name": "supported",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 3,
+     "name": "reserved0",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 4,
+     "name": "controlSource",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 5,
+     "name": "requestedInferenceMode",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 6,
+     "name": "activeInferenceMode",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 7,
+     "name": "rolloutRecordingRequested",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 8,
+     "name": "rolloutRecordingActive",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 9,
+     "name": "runtimeState",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 10,
+     "name": "modelReady",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 11,
+     "name": "collectorReady",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 12,
+     "name": "collectorFault",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 13,
+     "name": "sessionActive",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 14,
+     "name": "episodeActive",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 15,
+     "name": "lastRequestSeqNum",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 16,
+     "name": "recordingRemainingMs",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 17,
+     "name": "sessionId",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 18,
+     "name": "episodeId",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 19,
+     "name": "writtenRecordCount",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 20,
+     "name": "pendingRecordCount",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 21,
+     "name": "droppedRecordCount",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 22,
+     "name": "completedFragmentCount",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 23,
+     "name": "lastRecordTimestampNs",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 24,
+     "name": "timestampNs",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 25,
+     "name": "inferenceActive",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 26,
+     "name": "lastClientSessionId",
+     "type": "uint64",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 65536
+    },
+    {
+     "tag": 27,
+     "name": "statusStale",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 28,
+     "name": "runtimeStatusAgeMs",
+     "type": "uint32",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 32768
+    },
+    {
+     "tag": 29,
+     "name": "requestedExplorationScale",
+     "type": "float",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 256
+    },
+    {
+     "tag": 30,
+     "name": "activeExplorationScale",
+     "type": "float",
+     "repeated": false,
+     "message": null,
+     "enum": null,
+     "packed": false,
+     "pbtype": 256
+    }
+   ]
+  },
+  "RealRlStatus": {
+   "package": "md.protocol.status",
+   "builder": null,
+   "dart_class": null,
+   "source": "firmware descriptor",
+   "fields": [
+    {
+     "tag": 1,
+     "name": "header",
+     "type": "message",
+     "repeated": false,
+     "message": "WireHeader",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    },
+    {
+     "tag": 2,
+     "name": "data",
+     "type": "message",
+     "repeated": false,
+     "message": "RealRlStatusData",
+     "enum": null,
+     "packed": false,
+     "pbtype": 2097152
+    }
+   ]
+  }
+ },
+ "commands": {
+  "camera/config_switch": {
+   "req": "CameraConfigSwitchCmd",
+   "req_data": "CameraConfigSwitchCmdData"
+  },
+  "tracking/model_switch": {
+   "req": "TrackingModelSwitchCmd",
+   "req_data": "TrackingModelSwitchCmdData",
+   "rsp": "TrackingModelSwitchCmdAck",
+   "rsp_data": "TrackingModelSwitchCmdAckData"
+  },
+  "audio/play_file": {
+   "req": "AudioPlayFileReq",
+   "req_data": "AudioPlayFileReqData",
+   "rsp": "AudioPlayFileRsp",
+   "rsp_data": "AudioPlayFileRspData"
+  },
+  "pnl/mode_query": {
+   "req": "PnlModeQueryReq",
+   "req_data": "PnlModeQueryReqData",
+   "rsp": "PnlModeQueryRsp",
+   "rsp_data": "PnlModeQueryRspData"
+  },
+  "led/ctrl_oneway": {
+   "req": "LedCtrlOneway",
+   "req_data": "LedCtrlOnewayData"
+  }
+ },
+ "streams": {
+  "status/real_rl/status": {
+   "topic": "device/status/real_rl/status",
+   "message": "RealRlStatus",
+   "data": "RealRlStatusData",
+   "flag": 1,
+   "live": true
+  }
+ }
+}

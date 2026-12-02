@@ -1,0 +1,37 @@
+# Safety net for the public release. Sub-directories keep their own .gitignore files too.
+
+# Secrets and personal config: never commit these
+.env
+*.env.local
+*.key
+*.jks
+*.keystore
+pair.json
+.beni_*.json
+anthropic.key
+users_database.yml
+# Certificates: only Beni's public local-TLS CA is shipped (see README "Scope of this release")
+*.pem
+!app/gateway/beni/certs/lz100_sub_ca_mock.pem
+
+# Vendor material and research artefacts: not part of this release
+re_work/
+captures/
+*.apk
+*.dex
+*.so
+*.btsnoop
+btsnoop_hci.log
+
+# Build output and caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/
+dist/
+build/
+.gradle/
+.idea/
+.vscode/
+.DS_Store

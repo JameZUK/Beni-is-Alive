@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drive · iPad sideways</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;family=Nunito:wght@400..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1180px; height: 820px; overflow: hidden; background: #0b0908; font-family: 'Nunito', system-ui, sans-serif; color: #f7f1e8">
+
+<div style="{{videoBox}}">
+<div style="{{sceneBox}}">
+<dc-import name="Scene" watching="{{watching}}" grid="{{grid}}" on-person="{{tapPerson}}" hint-size="790px,444px"></dc-import>
+</div>
+<span style="position: absolute; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: rgba(9,8,7,0.62); font-size: 11.5px; font-weight: 800">LIVE · WebRTC · 4K 60 · EIS on</span>
+</div>
+
+<div style="position: absolute; left: 0; top: 0; right: 0; height: 60px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 0 12px; box-sizing: border-box; background: #0b0908; border-bottom: 1px solid rgba(255,244,230,0.06)">
+<a href="HomeIpad.dc.html" aria-label="Leave driving" style="flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: rgba(255,255,255,0.08); color: #f7f1e8; text-decoration: none">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="{{svg}}"><path d="{{ic.back}}"></path></svg>
+</a>
+<div style="{{pillStyle}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{pillIcon}}"></path></svg>
+<div style="display: flex; flex-direction: column; min-width: 0; line-height: 1.12">
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px">{{pillTitle}}</span>
+<span style="font-size: 11.5px; font-weight: 700; opacity: 0.82; white-space: nowrap">{{pillSub}}</span>
+</div>
+</div>
+<div style="flex: 1 1 auto; min-width: 0; height: 44px; display: flex; align-items: stretch; overflow: hidden; box-sizing: border-box; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,244,230,0.12)">
+<button type="button" onClick="{{toggleMsgs}}" aria-expanded="{{msgsOpen}}" aria-label="{{msgAria}}" style="flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 0; background: transparent; color: #f7f1e8; font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer">
+<span style="{{msgDot}}"></span>
+<span style="flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{msgTitle}}</span>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ false }}">
+<span style="flex: none; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.14); font-size: 11.5px; font-weight: 800">{{moreLabel}}</span>
+</sc-if>
+</button>
+<sc-if value="{{msgHasAction}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{msgAct}}" style="{{msgActStyle}}">{{msgActLabel}}</button>
+</sc-if>
+</div>
+<div style="flex: none; width: 104px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 999px; background: rgba(255,255,255,0.07); font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums">
+<span style="{{recChipDot}}"></span>
+<span>{{recLabel}}</span>
+</div>
+<div style="flex: none; width: 72px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 999px; background: rgba(255,255,255,0.07); font-size: 12.5px; font-weight: 800">
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="{{svg}}"><path d="M3 8h15v8H3zM21 11v2"></path><path d="M5.5 10.5h8v3h-8z" style="fill: #44d39b; stroke: none"></path></svg>
+<span>87%</span>
+</div>
+<div style="flex: none; width: 140px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 999px; background: rgba(255,255,255,0.07); font-size: 12.5px; font-weight: 800">
+<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="{{svg}}"><path d="{{ic.wifi}}"></path></svg>
+<span>−51 dBm · 56 ms</span>
+</div>
+<button type="button" onClick="{{toggleFocus}}" aria-pressed="{{focus}}" aria-label="{{focusAria}}" title="{{focusAria}}" style="{{focusBtn}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{focusIcon}}"></path></svg>
+</button>
+</div>
+
+<sc-if value="{{deckBgShown}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; top: 504px; width: 790px; bottom: 0; background: #0b0908; z-index: 1"></div>
+</sc-if>
+
+<div style="{{quickRow}}">
+<button type="button" onClick="{{toggleTricks}}" aria-expanded="{{tricksOpen}}" style="{{qTricks}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{ic.star}}"></path></svg>
+<span style="font-size: 10.5px; font-weight: 800">Tricks</span>
+</button>
+<button type="button" onClick="{{openFollow}}" aria-pressed="{{followOn}}" style="{{qFollow}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{ic.follow}}"></path></svg>
+<span style="font-size: 10.5px; font-weight: 800">Follow</span>
+</button>
+<div role="group" aria-label="Speed gear" style="display: flex; gap: 3px; align-items: stretch">
+<sc-for list="{{gears}}" as="g" hint-placeholder-count="3">
+<button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" aria-label="{{g.aria}}" disabled="{{g.disabled}}" style="{{g.style}}">{{g.label}}</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{toggleRec}}" aria-pressed="{{rec}}" aria-label="{{recAria}}" style="{{qRec}}">
+<span style="{{recBtnDot}}"></span>
+<span style="font-size: 10.5px; font-weight: 800">{{recWord}}</span>
+</button>
+<button type="button" onClick="{{toggleTalk}}" aria-pressed="{{talking}}" style="{{qTalk}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{ic.mic}}"></path></svg>
+<span style="font-size: 10.5px; font-weight: 800">Talk</span>
+</button>
+<button type="button" onClick="{{toggleGrid}}" aria-pressed="{{grid}}" style="{{qGrid}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{ic.grid}}"></path></svg>
+<span style="font-size: 10.5px; font-weight: 800">Grid</span>
+</button>
+<button type="button" onClick="{{toggleMute}}" aria-pressed="{{muted}}" style="{{qMute}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{muteIcon}}"></path></svg>
+<span style="font-size: 10.5px; font-weight: 800">{{muteWord}}</span>
+</button>
+</div>
+
+<div role="img" aria-label="{{driveStickAria}}" style="{{driveStick}}">
+<span style="position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: rgba(247,241,232,0.82)">DRIVE</span>
+<span style="{{knob}}">
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{ic.lock}}"></path></svg>
+</sc-if>
+</span>
+</div>
+<div role="img" aria-label="{{camStickAria}}" style="{{camStick}}">
+<span style="position: absolute; left: 0; right: 0; top: 16px; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: rgba(247,241,232,0.82)">CAMERA</span>
+<span style="{{knob}}">
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{svg}}"><path d="{{ic.lock}}"></path></svg>
+</sc-if>
+</span>
+</div>
+<button type="button" onClick="{{primAct}}" style="{{primStyle}}">
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 24px; line-height: 1">{{primLabel}}</span>
+<span style="font-size: 12px; font-weight: 800; opacity: 0.8; margin-top: 4px">{{primSub}}</span>
+</button>
+<button type="button" onClick="{{sit}}" disabled="{{folded}}" style="{{sitStyle}}">Sit</button>
+
+<sc-if value="{{dockShown}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 790px; top: 60px; right: 0; bottom: 0; z-index: 4; overflow: hidden; border-left: 1px solid rgba(255,244,230,0.08)">
+<dc-import name="ToolPanel" tab="{{tab}}" seq="{{seq}}" theme="dark" variant="dock" standing="{{standing}}" hint-size="390px,760px"></dc-import>
+</div>
+</sc-if>
+
+<sc-if value="{{tricksOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Tricks" style="{{tricksBox}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 17px">Tricks · hold 1 s</span>
+<button type="button" onClick="{{toggleTricks}}" aria-label="Close tricks" style="width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 12px; background: rgba(255,255,255,0.08); color: #f7f1e8; cursor: pointer">
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="{{svg}}"><path d="{{ic.close}}"></path></svg>
+</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{tricks}}" as="t" hint-placeholder-count="5">
+<button type="button" disabled="{{notDriving}}" style="{{trickStyle}}">{{t}}</button>
+</sc-for>
+</div>
+<span style="font-size: 13px; line-height: 1.4; color: #bdb3a7">{{tricksNote}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{msgsOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="What Beni is telling you" style="position: absolute; left: 280px; top: 64px; width: 500px; z-index: 8; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; border-radius: 16px; background: #1b2030; border: 1px solid rgba(255,244,230,0.12); box-shadow: 0 18px 40px rgba(0,0,0,0.6)">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="2">
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05)">
+<span style="{{m.dotTop}}"></span>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-weight: 800; font-size: 14px">{{m.title}}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #bdb3a7">{{m.detail}}</span>
+</div>
+<sc-if value="{{m.hasAction}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{m.act}}" style="{{m.actStyle}}">{{m.actLabel}}</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["driving","folded","estop"],"default":"driving","section":"State"},"tab":{"editor":"enum","options":["drive","follow","map","camera","shots","sound","senses","body"],"default":"map","section":"State"},"alert":{"editor":"enum","options":["on","off"],"default":"on","section":"State"},"focus":{"editor":"boolean","default":false,"section":"State"},"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  st() { return this.state || {}; }
+  componentDidUpdate(prev) {
+    const p = this.props;
+    const patch = {};
+    if (prev.mode !== p.mode) patch.mode = undefined;
+    if (prev.tab !== p.tab) patch.tab = undefined;
+    if (prev.focus !== p.focus) patch.focus = undefined;
+    if (prev.alert !== p.alert) patch.alertGone = false;
+    if (Object.keys(patch).length) this.setState(patch);
+  }
+  componentWillUnmount() { clearTimeout(this._ft); clearInterval(this._rt); }
+  flash(title, detail, tone) {
+    clearTimeout(this._ft);
+    this.setState({ flash: { title: title, detail: detail || '', tone: tone || 'info' } });
+    this._ft = setTimeout(() => this.setState({ flash: null }), 3200);
+  }
+  toggleRec() {
+    clearInterval(this._rt);
+    if (this.st().rec) {
+      this.setState({ rec: false });
+      this.flash('Recording saved on Beni', 'You will find it in Gallery.', 'ok');
+    } else {
+      this.setState({ rec: true, recStart: Date.now() });
+      this._rt = setInterval(() => this.forceUpdate(), 1000);
+      this.flash('Recording started', 'Saving to the SD card in Beni.', 'info');
+    }
+  }
+  renderVals() {
+    const P = this.props;
+    const S = this.st();
+    const mode = S.mode !== undefined ? S.mode : (P.mode || 'driving');
+    const tab = S.tab !== undefined ? S.tab : (P.tab || 'map');
+    const focus = S.focus !== undefined ? S.focus : (P.focus === true || P.focus === 'true');
+    const alertOn = (P.alert || 'on') !== 'off' && !S.alertGone;
+    const rec = !!S.rec;
+    const gear = S.gear || 'low';
+    const watching = !!S.watching;
+    const grid = !!S.grid;
+    const muted = !!S.muted;
+    const talking = !!S.talking;
+    const folded = mode === 'folded';
+    const estop = mode === 'estop';
+    const driving = mode === 'driving';
+    const gearName = { low: 'Low', medium: 'Medium', high: 'High' }[gear];
+    const IC = {
+      back: 'M15 18l-6-6 6-6',
+      lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+      unlock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 7.6-1.7',
+      octagon: 'M8 3h8l5 5v8l-5 5H8l-5-5V8zM12 8v5M12 16h.01',
+      follow: 'M12 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M6 20a6 6 0 0 1 12 0',
+      star: 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z',
+      mic: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
+      grid: 'M3 9h18M3 15h18M9 3v18M15 3v18',
+      speaker: 'M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7',
+      mute: 'M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6',
+      wifi: 'M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01',
+      expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+      dock: 'M3 4h18v16H3zM15 4v16',
+      close: 'M6 6l12 12M18 6L6 18'
+    };
+    const svg = 'fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round';
+    const TONE = { warn: '#ffbf4d', danger: '#ff6b7a', info: '#22b8a5', ok: '#44d39b', dim: '#8f877e' };
+    const dot = (t) => 'flex: none; width: 10px; height: 10px; border-radius: 50%; background: ' + TONE[t] + '; box-shadow: 0 0 0 3px ' + TONE[t] + '33';
+
+    const msgs = [];
+    if (S.flash) msgs.push({ tone: S.flash.tone, title: S.flash.title, detail: S.flash.detail });
+    if (estop) msgs.push({ tone: 'danger', title: 'E-STOP: tap Resume, or Sit', detail: 'Beni is holding still with its brakes on.' });
+    if (alertOn) msgs.push({ tone: 'warn', title: 'Too dark: obstacle avoidance off', detail: 'Beni won’t brake for things in its way, so drive carefully. Light 6 lux; it needs 15: turn a light on.' });
+    if (watching) msgs.push({ tone: 'info', title: 'Watching #1 · camera stays on them', detail: 'You keep driving; Beni keeps its head on them. Tap their box again to stop.', actLabel: 'Stop', act: () => this.setState({ watching: false }) });
+    if (folded) msgs.push({ tone: 'dim', title: 'Folded · hold Stand up for 2 s to drive', detail: 'The sticks unlock once Beni is standing.' });
+    if (!msgs.length) msgs.push({ tone: 'ok', title: 'Driving · release the stick to stop', detail: gearName + ' gear.' });
+    const shaped = msgs.map((m) => ({
+      title: m.title,
+      detail: m.detail,
+      dot: dot(m.tone),
+      dotTop: dot(m.tone) + '; margin-top: 5px',
+      hasAction: !!m.act,
+      act: m.act || (() => {}),
+      actLabel: m.actLabel || '',
+      actStyle: 'flex: none; align-self: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; background: rgba(255,255,255,0.14); color: #f7f1e8'
+    }));
+    const top = shaped[0];
+    const more = shaped.length - 1;
+    let recLabel = 'STBY';
+    if (rec) {
+      const s = Math.max(0, Math.floor((Date.now() - (S.recStart || Date.now())) / 1000));
+      recLabel = 'REC ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    }
+    const pill = folded ? ['Folded', 'Not standing', IC.lock, 'rgba(255,255,255,0.08)', '#f7f1e8']
+      : estop ? ['E-STOP', 'Holding still', IC.octagon, '#ff6b7a', '#2a1206']
+      : ['Driving', gearName + ' gear', IC.unlock, 'rgba(34,184,165,0.24)', '#f7f1e8'];
+    const qBtn = (on) => 'flex: none; width: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; border-radius: 12px; border: 1px solid ' + (on ? 'rgba(255,122,69,0.7)' : 'transparent') + '; background: ' + (on ? 'rgba(255,122,69,0.22)' : (focus ? 'rgba(9,8,7,0.62)' : 'rgba(255,255,255,0.07)')) + '; color: #f7f1e8; font: inherit; cursor: pointer';
+    const gears = [['low', 'L', 'Low'], ['medium', 'M', 'Medium'], ['high', 'H', 'High']].map((g) => ({
+      label: g[1],
+      on: gear === g[0],
+      disabled: !driving,
+      aria: g[2] + ' gear',
+      pick: () => { this.setState({ gear: g[0] }); this.flash(g[2] + ' gear', '', 'info'); },
+      style: 'flex: none; width: 50px; padding: 0; border-radius: 10px; border: 1px solid ' + (gear === g[0] ? '#ff7a45' : 'rgba(255,244,230,0.16)') + '; background: ' + (gear === g[0] ? '#ff7a45' : (focus ? 'rgba(9,8,7,0.62)' : 'rgba(255,255,255,0.06)')) + '; color: ' + (gear === g[0] ? '#2a1206' : '#f7f1e8') + "; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 18px; cursor: pointer; opacity: " + (driving ? 1 : 0.45)
+    }));
+    const vw = focus ? 1180 : 790;
+    const vh = focus ? 760 : 444;
+    const sw = Math.max(vw, Math.round(vh * 16 / 9));
+    const sh = Math.round(sw * 9 / 16);
+    const stickTop = focus ? 572 : 596;
+    const stick = (left) => 'position: absolute; left: ' + left + 'px; top: ' + stickTop + 'px; width: 196px; height: 196px; z-index: 3; box-sizing: border-box; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.16), rgba(255,255,255,0.05) 70%); border: 1.5px solid rgba(255,255,255,0.30); box-shadow: 0 8px 24px rgba(0,0,0,0.3); opacity: ' + (driving ? 1 : 0.5);
+    const centre = focus ? 500 : 305;
+    const prim = folded
+      ? { label: 'Stand up', sub: 'hold 2 s · Enter', bg: '#ff7a45', act: () => { this.setState({ mode: 'driving' }); this.flash('Standing up', 'The sticks unlock when Beni is up.', 'info'); } }
+      : estop
+      ? { label: 'Resume', sub: 'drive again', bg: '#ff7a45', act: () => this.setState({ mode: 'driving' }) }
+      : { label: 'STOP', sub: 'brakes on · Space', bg: '#ff6b7a', act: () => this.setState({ mode: 'estop', tricksOpen: false }) };
+
+    return {
+      svg: svg,
+      ic: IC,
+      watching: watching,
+      grid: grid,
+      tab: tab,
+      seq: S.seq || 0,
+      focus: focus,
+      dockShown: !focus,
+      deckBgShown: !focus,
+      standing: !folded,
+      folded: folded,
+      notDriving: !driving,
+      locked: !driving,
+      tapPerson: () => this.setState({ watching: !S.watching }),
+      videoBox: 'position: absolute; left: 0; top: 60px; width: ' + vw + 'px; height: ' + vh + 'px; overflow: hidden; background: #000000; z-index: 0',
+      sceneBox: 'position: absolute; width: ' + sw + 'px; height: ' + sh + 'px; left: ' + Math.round((vw - sw) / 2) + 'px; top: ' + Math.round((vh - sh) / 2) + 'px',
+      toggleFocus: () => this.setState({ focus: !focus, tricksOpen: false }),
+      focusAria: focus ? 'Dock the tool panel again' : 'Focus: edge-to-edge video, controls float',
+      focusIcon: focus ? IC.dock : IC.expand,
+      focusBtn: 'flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 12px; border: 1px solid ' + (focus ? 'rgba(255,122,69,0.7)' : 'transparent') + '; background: ' + (focus ? 'rgba(255,122,69,0.22)' : 'rgba(255,255,255,0.08)') + '; color: #f7f1e8; cursor: pointer',
+      quickRow: 'position: absolute; left: 16px; top: ' + (focus ? 76 : 516) + 'px; height: 54px; z-index: 4; display: flex; align-items: stretch; gap: 8px',
+      pillStyle: 'flex: none; width: 170px; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 12px; border-radius: 12px; background: ' + pill[3] + '; color: ' + pill[4],
+      pillIcon: pill[2],
+      pillTitle: pill[0],
+      pillSub: pill[1],
+      msgTitle: top.title,
+      msgDot: top.dot,
+      hasMore: more > 0,
+      moreLabel: '+' + more,
+      msgAria: 'Beni says: ' + top.title + (more > 0 ? ', and ' + more + ' more. Tap for details.' : '. Tap for details.'),
+      msgsOpen: !!S.msgsOpen,
+      toggleMsgs: () => this.setState({ msgsOpen: !S.msgsOpen, tricksOpen: false }),
+      msgHasAction: top.hasAction,
+      msgAct: top.act,
+      msgActLabel: top.actLabel,
+      msgActStyle: 'flex: none; min-width: 70px; padding: 0 16px; border: 0; border-left: 1px solid rgba(255,244,230,0.14); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; background: rgba(255,255,255,0.10); color: #f7f1e8',
+      msgs: shaped,
+      rec: rec,
+      recLabel: recLabel,
+      recChipDot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (rec ? '#ff4d5e' : '#8f877e'),
+      recAria: rec ? 'Stop recording' : 'Start recording',
+      recWord: rec ? 'Stop' : 'Record',
+      recBtnDot: rec ? 'width: 16px; height: 16px; border-radius: 4px; background: #ff4d5e' : 'width: 20px; height: 20px; border-radius: 50%; background: #ff4d5e; box-shadow: 0 0 0 2px #0b0908, 0 0 0 3.5px #f7f1e8',
+      toggleRec: () => this.toggleRec(),
+      followOn: tab === 'follow' || watching,
+      qTricks: qBtn(!!S.tricksOpen),
+      qFollow: qBtn(tab === 'follow' || watching),
+      qRec: qBtn(rec),
+      qTalk: qBtn(talking),
+      qGrid: qBtn(grid),
+      qMute: qBtn(muted),
+      openFollow: () => this.setState({ tab: 'follow', seq: (S.seq || 0) + 1, focus: false, tricksOpen: false }),
+      tricksOpen: !!S.tricksOpen,
+      toggleTricks: () => this.setState({ tricksOpen: !S.tricksOpen, msgsOpen: false }),
+      tricksBox: 'position: absolute; left: 16px; top: ' + (focus ? 140 : 380) + 'px; width: 520px; z-index: 7; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; border-radius: 16px; background: #1b2030; border: 1px solid rgba(255,244,230,0.12); box-shadow: 0 18px 40px rgba(0,0,0,0.6)',
+      talking: talking,
+      toggleTalk: () => { const t = !S.talking; this.setState({ talking: t }); if (t) this.flash('Talking through Beni', 'Your voice plays from Beni’s speaker.', 'info'); },
+      toggleGrid: () => this.setState({ grid: !S.grid }),
+      muted: muted,
+      muteIcon: muted ? IC.mute : IC.speaker,
+      muteWord: muted ? 'Muted' : 'Sound',
+      toggleMute: () => { const m = !S.muted; this.setState({ muted: m }); this.flash(m ? 'Beni’s speaker is muted' : 'Beni’s speaker is on', '', 'info'); },
+      gears: gears,
+      tricks: ['Jump', 'Flip ↑', 'Flip ↓', 'Flip ←', 'Flip →'],
+      trickStyle: 'min-height: 48px; padding: 0 6px; border-radius: 12px; border: 1.5px dashed rgba(255,122,69,0.75); background: rgba(255,122,69,0.12); color: #f7f1e8; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; opacity: ' + (driving ? 1 : 0.45),
+      tricksNote: driving ? 'Hold a trick for 1 s to do it. Give Beni a little room.' : 'Stand Beni up to do tricks.',
+      driveStick: stick(focus ? 56 : 48),
+      camStick: stick(focus ? 928 : 546),
+      knob: 'position: absolute; left: 66px; top: 66px; width: 62px; height: 62px; border-radius: 50%; background: rgba(247,241,232,0.94); box-shadow: 0 4px 14px rgba(0,0,0,0.45); display: grid; place-items: center; color: #2c2118',
+      driveStickAria: driving ? 'Drive stick: forward, back and turn (or W A S D)' : 'Drive stick, locked until Beni stands',
+      camStickAria: driving ? 'Camera stick: pan and tilt Beni’s head (or arrow keys)' : 'Camera stick, locked until Beni stands',
+      primStyle: 'position: absolute; left: ' + centre + 'px; top: ' + (focus ? 600 : 608) + 'px; width: 180px; height: 76px; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 20px; background: ' + prim.bg + '; color: #2a1206; font: inherit; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.45)',
+      primLabel: prim.label,
+      primSub: prim.sub,
+      primAct: prim.act,
+      sit: () => this.setState({ mode: 'folded', tricksOpen: false }),
+      sitStyle: 'position: absolute; left: ' + centre + 'px; top: ' + (focus ? 688 : 696) + 'px; width: 180px; height: 52px; z-index: 5; padding: 0; border-radius: 16px; border: 1px solid rgba(255,244,230,0.2); background: ' + (focus ? 'rgba(9,8,7,0.7)' : 'rgba(255,255,255,0.07)') + '; color: #f7f1e8; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; opacity: ' + (folded ? 0.4 : 1)
+    };
+  }
+}
+</script>
+</body>
+</html>

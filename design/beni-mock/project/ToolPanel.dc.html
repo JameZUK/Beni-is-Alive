@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tool panel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;family=Nunito:wght@400..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="{{st.root}}">
+
+<div style="{{st.tabbar}}">
+<div role="tablist" aria-label="Tools" style="{{st.tabs}}">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="8">
+<button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{st.svg}}"><path d="{{t.icon}}"></path></svg>
+<span style="font-size: 11px; font-weight: 800; white-space: nowrap">{{t.label}}</span>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{showClose}}" hint-placeholder-val="{{ false }}">
+<button type="button" aria-label="Close tools" onClick="{{close}}" style="{{st.iconBtn}}">
+<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="{{st.svg}}"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</sc-if>
+</div>
+
+<div role="tabpanel" aria-label="{{tabName}}" style="{{st.body}}">
+<sc-for list="{{sections}}" as="sec" hint-placeholder-count="3">
+<section style="{{st.section}}">
+<sc-if value="{{sec.hasTitle}}" hint-placeholder-val="{{ true }}">
+<div style="{{st.head}}">
+<h3 style="{{st.h}}">{{sec.title}}</h3>
+<sc-if value="{{sec.hasAction}}" hint-placeholder-val="{{ false }}">
+<button type="button" style="{{st.link}}">{{sec.action}}</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-for list="{{sec.rows}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 7px">
+
+<sc-if value="{{r.hasLabel}}" hint-placeholder-val="{{ false }}">
+<span style="{{st.label}}">{{r.label}}</span>
+</sc-if>
+
+<sc-if value="{{r.isChips}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.row}}">
+<sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isTiles}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px">
+<sc-for list="{{r.items}}" as="ti" hint-placeholder-count="6">
+<button type="button" onClick="{{ti.pick}}" aria-pressed="{{ti.on}}" style="{{ti.style}}">{{ti.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isSlider}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px">
+<span style="{{st.label}}">{{r.sLabel}}</span>
+<span style="{{st.val}}">{{r.valueLabel}}</span>
+</span>
+<input type="range" min="{{r.min}}" max="{{r.max}}" step="{{r.step}}" value="{{r.value}}" disabled="{{r.disabled}}" onChange="{{r.change}}" style="{{r.rangeStyle}}">
+</label>
+</sc-if>
+
+<sc-if value="{{r.isToggles}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.row}}">
+<sc-for list="{{r.items}}" as="tg" hint-placeholder-count="2">
+<button type="button" onClick="{{tg.flip}}" aria-pressed="{{tg.on}}" style="{{tg.style}}">
+<span style="{{tg.track}}"><span style="{{tg.knob}}"></span></span>
+<span>{{tg.label}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isButtons}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.row}}">
+<sc-for list="{{r.items}}" as="b" hint-placeholder-count="2">
+<button type="button" disabled="{{b.disabled}}" style="{{b.style}}">{{b.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isText}}" hint-placeholder-val="{{ false }}">
+<p style="{{st.text}}">{{r.text}}</p>
+</sc-if>
+
+<sc-if value="{{r.isStatus}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.status}}">
+<span style="{{r.dot}}"></span>
+<span>{{r.text}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isList}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.list}}">
+<sc-for list="{{r.items}}" as="it" hint-placeholder-count="2">
+<div style="{{st.listRow}}">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 800; font-size: 14.5px">{{it.title}}</span>
+<span style="{{st.sub}}">{{it.sub}}</span>
+</div>
+<sc-for list="{{it.acts}}" as="a" hint-placeholder-count="2">
+<button type="button" aria-label="{{a.aria}}" style="{{a.style}}">{{a.label}}</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isMap}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 6px">
+<h3 style="{{st.hGrow}}">Where Beni is</h3>
+<sc-for list="{{r.dims}}" as="o" hint-placeholder-count="2">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+<button type="button" aria-label="Expand the map" style="{{st.iconBtn}}">
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="{{st.svg}}"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"></path></svg>
+</button>
+</div>
+<sc-if value="{{r.is2d}}" hint-placeholder-val="{{ true }}">
+<svg viewBox="0 0 340 200" role="img" aria-label="Map of the room: Beni, the walls, places and the route" style="{{st.mapSvg}}">
+<rect x="0" y="0" width="340" height="200" rx="14" style="{{m.bg}}"></rect>
+<path d="M60 10V190M100 10V190M140 10V190M180 10V190M220 10V190M260 10V190M300 10V190M10 50H330M10 90H330M10 130H330M10 170H330" style="{{m.grid}}"></path>
+<path d="M24 28H316V176H24ZM196 28V92M24 120H62" style="{{m.wall}}"></path>
+<rect x="44" y="132" width="64" height="26" rx="6" style="{{m.thing}}"></rect>
+<path d="M66 150C86 146 104 136 122 122S160 104 176 104 204 98 212 96" style="{{m.trail}}"></path>
+<path d="M212 96C236 90 258 76 282 62" style="{{m.route}}"></path>
+<circle cx="282" cy="62" r="7" style="{{m.goal}}"></circle>
+<rect x="146" y="66" width="7" height="7" rx="1.5" style="{{m.brake}}"></rect>
+<rect x="238" y="146" width="7" height="7" rx="1.5" style="{{m.bump}}"></rect>
+<circle cx="66" cy="150" r="5" style="{{m.place}}"></circle>
+<text x="74" y="164" style="{{m.text}}">start</text>
+<circle cx="76" cy="124" r="5" style="{{m.place}}"></circle>
+<text x="84" y="121" style="{{m.text}}">sofa</text>
+<circle cx="298" cy="128" r="5" style="{{m.seen}}"></circle>
+<text x="292" y="146" style="{{m.text}}">tv</text>
+<circle cx="250" cy="40" r="5" style="{{m.seen}}"></circle>
+<text x="258" y="44" style="{{m.text}}">door</text>
+<polygon points="212,84 221,104 212,99 203,104" style="{{m.beni}}"></polygon>
+<text x="330" y="192" style="{{m.textEnd}}">grid 0.5 m</text>
+</svg>
+</sc-if>
+<sc-if value="{{r.is3d}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.map3d}}">3D Beni in the room. Drag to orbit, pinch or scroll to zoom.</div>
+</sc-if>
+<div style="{{st.legend}}">
+<span style="{{st.legendItem}}"><span style="{{lg.wall}}"></span>walls &amp; things</span>
+<span style="{{st.legendItem}}"><span style="{{lg.brake}}"></span>braked</span>
+<span style="{{st.legendItem}}"><span style="{{lg.bump}}"></span>bumped</span>
+<span style="{{st.legendItem}}"><span style="{{lg.route}}"></span>route</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isGrid}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6">
+<div style="{{st.cell}}">
+<span style="{{st.cellK}}">{{c.k}}</span>
+<span style="{{st.cellV}}">{{c.v}}</span>
+<span style="{{st.cellT}}">{{c.t}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isInput}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; align-items: stretch">
+<label style="flex: 1 1 auto; min-width: 0; display: flex; position: relative">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{r.placeholder}}</span>
+<input type="text" placeholder="{{r.placeholder}}" style="{{st.input}}">
+</label>
+<sc-if value="{{r.hasSelect}}" hint-placeholder-val="{{ false }}">
+<select aria-label="Voice" style="{{st.select}}"><option>Beni’s voice</option></select>
+</sc-if>
+<button type="button" style="{{st.btnPrimary}}">{{r.button}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isPreview}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.preview}}">
+<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" style="{{st.svg}}"><path d="M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4M9 21l2-6-2-3 3-3 3 3 2 1M10 12l-3 1M13 15l2 6"></path></svg>
+<span style="font-size: 13px; font-weight: 700">{{r.text}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isMeters}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{r.items}}" as="mt" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="{{st.meterLabel}}">{{mt.label}}</span>
+<span style="{{st.meterTrack}}"><span style="{{mt.fill}}"></span></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{r.isCollapse}}" hint-placeholder-val="{{ false }}">
+<div style="{{st.collapse}}">
+<button type="button" onClick="{{r.toggle}}" aria-expanded="{{r.open}}" style="{{st.collapseBtn}}">
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 800; font-size: 14px">{{r.cLabel}}</span>
+<span style="{{st.sub}}">{{r.sub}}</span>
+</span>
+<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="{{r.chev}}"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}">
+<p style="{{st.collapseBody}}">{{r.body}}</p>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</sc-for>
+</section>
+</sc-for>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["drive","follow","map","camera","shots","sound","senses","body"],"default":"map"},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"variant":{"editor":"enum","options":["dock","drawer","band"],"default":"dock"},"standing":{"editor":"boolean","default":true},"seq":{"editor":null},"onClose":{"editor":null},"$preview":{"width":420,"height":720}}'>
+class Component extends DCLogic {
+  st() { return this.state || {}; }
+  componentDidUpdate(prev) {
+    if (prev.tab !== this.props.tab || prev.seq !== this.props.seq) this.setState({ tab: undefined });
+  }
+  pick(id, val) { const S = this.st(); const n = Object.assign({}, S.sel); n[id] = val; this.setState({ sel: n }); }
+  flip(id, cur) { const S = this.st(); const n = Object.assign({}, S.tog); n[id] = !cur; this.setState({ tog: n }); }
+  setVal(id, v) { const S = this.st(); const n = Object.assign({}, S.vals); n[id] = v; this.setState({ vals: n }); }
+  openClose(id, cur) { const S = this.st(); const n = Object.assign({}, S.open); n[id] = !cur; this.setState({ open: n }); }
+
+  content(tab, v, on, standing) {
+    if (tab === 'drive') {
+      const ctrl = v('ctrl', 'Sticks');
+      const head = v('head', 'Springs back');
+      const ctrlRows = ctrl === 'Tilt phone'
+        ? [{ t: 'buttons', items: [{ label: 'Start tilt', kind: 'primary' }, { label: 'Set level', kind: 'ghost' }] }, { t: 'text', text: 'Hold the phone how you like it, tap Set level, then tip it away to drive and sideways to turn. Level = stop.' }]
+        : ctrl === 'Gamepad'
+        ? [{ t: 'status', tone: 'dim', text: 'Connect a controller (Bluetooth or USB) and press any button.' }, { t: 'text', text: 'Left stick drives · right stick moves the head · B = STOP · LB/RB lean · D-pad up/down = height · hold A to jump, Y to flip forward, X to flip back · hold Start 2 s to stand up or sit.' }]
+        : [{ t: 'text', text: 'Left stick drives, right stick moves the head. The response curve lives in Settings › Drive feel.' }];
+      return [
+        { title: 'Control', rows: [{ t: 'chips', id: 'ctrl', opts: ['Sticks', 'Tilt phone', 'Gamepad'], def: 'Sticks' }].concat(ctrlRows) },
+        { title: 'Height', rows: [
+          { t: 'chips', id: 'hpreset', opts: ['Crouch', 'Normal', 'Tall'], def: 'Normal', disabled: !standing },
+          { t: 'slider', id: 'height', label: 'Height', min: 8, max: 15, step: 0.5, def: 11, unit: ' cm', disabled: !standing }
+        ].concat(standing ? [] : [{ t: 'text', text: 'Stand Beni up to change its height.' }]) },
+        { title: 'Top speed', rows: [
+          { t: 'chips', id: 'top', opts: ['Beni default', 'Gentle 0.5 m/s', 'Normal 1 m/s', 'Fast 1.5 m/s'], def: 'Beni default' },
+          { t: 'text', text: 'A speed limit stored on Beni itself.' }
+        ] },
+        { title: 'Head', rows: [{ t: 'chips', id: 'head', opts: ['Springs back', 'Stays put'], def: 'Springs back' }].concat(head === 'Stays put' ? [{ t: 'buttons', items: [{ label: 'Centre head', kind: 'ghost', disabled: !standing }] }] : []) },
+        { title: 'More', rows: [
+          { t: 'toggles', items: [{ id: 'omni', label: 'Omni', def: false }, { id: 'nudge', label: 'Nudge mode', def: false, warn: true }, { id: 'mute', label: 'Mute', def: false }] },
+          { t: 'text', text: 'Nudge mode turns obstacle avoidance off, so Beni will push through things.' },
+          { t: 'collapse', id: 'telemetry', label: 'Telemetry', sub: 'Stick axes, body, heading, raw heartbeat', body: 'fwd 0.00 · turn 0.00 · pan 0.00 · pitch 0.00 · body standing · heading 312° · last frame 41 ms ago.' }
+        ] }
+      ];
+    }
+    if (tab === 'follow') {
+      const mode = v('fmode', 'Off');
+      const desc = { Off: 'Tap someone on the video to watch them (2 in view).', Watch: 'Spotlight: Beni stays put and keeps the camera on them.', Follow: 'Tail: Beni drives after them.', Side: 'Alongside: Beni drives next to them.' }[mode];
+      const rows = [{ t: 'chips', id: 'fmode', opts: ['Off', 'Watch', 'Follow', 'Side'], def: 'Off' }, { t: 'text', text: desc }];
+      if ((mode === 'Follow' || mode === 'Side') && !standing) {
+        rows.push({ t: 'status', tone: 'warn', text: 'Beni must stand first' });
+        rows.push({ t: 'buttons', items: [{ label: 'Hold to stand', kind: 'hold' }, { label: 'Cancel', kind: 'ghost' }] });
+      } else if (mode !== 'Off') {
+        rows.push({ t: 'status', tone: 'info', text: (mode === 'Watch' ? 'Watching #1 · you keep driving' : (mode === 'Follow' ? 'Following' : 'Alongside') + ' #1 · move the drive stick to take over') });
+      }
+      const secs = [{ title: 'Follow me', rows: rows }];
+      if (mode !== 'Off') {
+        const opt = [];
+        if (mode !== 'Watch') opt.push({ t: 'chips', id: 'dist', label: 'Distance', opts: ['Auto', '1.5 m', '2.5 m', '4 m'], def: 'Auto' });
+        opt.push({ t: 'chips', id: 'circle', label: 'Circle', opts: ['No circling', '↻ Circle', '↺ Circle'], def: 'No circling' });
+        if (v('circle', 'No circling') !== 'No circling') opt.push({ t: 'chips', id: 'cspeed', label: 'Speed', opts: ['Normal', 'Slow', 'Fast'], def: 'Normal' });
+        secs.push({ title: 'Options', rows: opt });
+      }
+      return secs;
+    }
+    if (tab === 'map') {
+      return [
+        { title: '', rows: [{ t: 'map' }, { t: 'status', tone: 'dim', text: 'Tap a place or the floor to go there. Beni drives round what is on the map.' }] },
+        { title: 'Map tools', rows: [{ t: 'buttons', items: [{ label: 'Map the walls', kind: 'primary' }, { label: 'Explore & map', kind: 'ghost' }, { label: 'Scan for things', kind: 'ghost' }, { label: 'Clear obstacles', kind: 'quiet' }] }] },
+        { title: 'Places', rows: [
+          { t: 'list', items: [{ title: 'start', sub: '2.0 m · behind', acts: ['Go', 'I’m here'] }, { title: 'sofa', sub: '1.4 m · ahead-left', acts: ['Go', 'I’m here', '×'] }] },
+          { t: 'input', placeholder: 'Name this spot (e.g. sofa)', button: 'Remember' }
+        ] },
+        { title: 'Things Beni saw', rows: [
+          { t: 'list', items: [{ title: 'tv', sub: '3.1 m · right', acts: ['Go to it', '×'] }, { title: 'door', sub: '4.2 m · ahead', acts: ['Go to it', '×'] }] },
+          { t: 'buttons', items: [{ label: 'Clear seen things', kind: 'quiet' }] }
+        ] },
+        { title: '', rows: [{ t: 'text', text: 'Position from Beni’s own tracker · 12.4 m driven.' }, { t: 'buttons', items: [{ label: 'New map', kind: 'quiet' }] }] }
+      ];
+    }
+    if (tab === 'camera') {
+      const pre = on('pre', false);
+      return [
+        { title: 'Live view', rows: [
+          { t: 'chips', id: 'src', label: 'Picture', opts: ['Auto (WebRTC)', 'MJPEG'], def: 'Auto (WebRTC)' },
+          { t: 'status', tone: 'ok', text: 'LIVE · WebRTC · 3840×2160 · 60 fps · EIS on · 56 ms' },
+          { t: 'toggles', items: [{ id: 'grid', label: 'Rule-of-thirds grid', def: false }] }
+        ] },
+        { title: 'Video mode', rows: [
+          { t: 'chips', id: 'orient', label: 'Orientation', opts: ['Landscape', 'Vertical'], def: 'Landscape' },
+          { t: 'chips', id: 'res', label: 'Resolution', opts: ['4K', '2.7K', '1080p'], def: '4K' },
+          { t: 'chips', id: 'fps', label: 'Frame rate', opts: ['60 fps', '30 fps', '25 fps'], def: '60 fps' },
+          { t: 'buttons', items: [{ label: 'Apply mode', kind: 'primary' }] }
+        ] },
+        { title: 'Lens', rows: [
+          { t: 'slider', id: 'zoom', label: 'Zoom', min: 1, max: 2, step: 0.1, def: 1, unit: '×', fixed: 1 },
+          { t: 'chips', id: 'stab', label: 'Stabilisation', opts: ['Light', 'Normal', 'Strong'], def: 'Normal' },
+          { t: 'buttons', items: [{ label: 'Mark highlight', kind: 'ghost' }, { label: 'RAW frame', kind: 'ghost' }] }
+        ] },
+        { title: 'Pre-record', rows: [{ t: 'toggles', items: [{ id: 'pre', label: 'Pre-record', def: false }] }, { t: 'text', text: 'Keeps the seconds before you press Record.' }].concat(pre ? [{ t: 'chips', id: 'prelen', label: 'Length', opts: ['5 s', '10 s', '15 s', '30 s'], def: '10 s' }] : []) },
+        { title: 'Exposure', rows: [
+          { t: 'grid', cells: [['Shutter', '1/120', 'auto'], ['ISO', '400', 'auto'], ['White bal.', '4200 K', 'auto'], ['Exposure', '0.0 EV', 'auto'], ['Light', '6 lux', ''], ['Mode', 'Auto', '']] },
+          { t: 'collapse', id: 'adv', label: 'Unified camera command', sub: 'Advanced: every field, Send, Open in console', body: 'A form built from the command’s own fields, with Send and Open in console.' }
+        ] }
+      ];
+    }
+    if (tab === 'shots') {
+      return [
+        { title: 'One-tap shots', action: 'Refresh', rows: [
+          { t: 'status', tone: 'dim', text: '[N] shots on Beni' },
+          { t: 'tiles', id: 'shot', items: ['[Shot name]', '[Shot name] ', '[Shot name]  '], def: '' },
+          { t: 'text', text: 'Names come from Beni’s own shot catalogue. Tap one to play it.' }
+        ] },
+        { title: 'Custom moves', rows: [
+          { t: 'text', text: 'Experimental camera moves that Beni flies by itself.' },
+          { t: 'buttons', items: [{ label: '↺ Orbit left', kind: 'ghost' }, { label: '↻ Orbit right', kind: 'ghost' }, { label: 'Push in', kind: 'ghost' }, { label: 'Pull out', kind: 'ghost' }, { label: 'Reveal', kind: 'ghost' }] },
+          { t: 'slider', id: 'orbit', label: 'Orbit angle', min: 10, max: 90, step: 5, def: 30, unit: '°' },
+          { t: 'slider', id: 'dur', label: 'Duration', min: 3, max: 15, step: 1, def: 6, unit: ' s' }
+        ] }
+      ];
+    }
+    if (tab === 'sound') {
+      const listen = on('listen', false);
+      return [
+        { title: 'Eyes', rows: [
+          { t: 'tiles', id: 'eyes', items: ['Auto', 'Rainbow', 'Party', 'Scanner', 'Police', 'Computer', 'Breathe', 'Pirate', 'Beni’s own', 'Off'], def: 'Auto' },
+          { t: 'buttons', items: [{ label: 'Colour…', kind: 'ghost' }] }
+        ] },
+        { title: 'Soundboard', rows: [
+          { t: 'collapse', id: 'sb1', label: '[Sound group]', sub: 'Tap to open its sounds', body: '[Sound tiles in this group]' },
+          { t: 'collapse', id: 'sb2', label: '[Sound group]', sub: 'Tap to open its sounds', body: '[Sound tiles in this group]' },
+          { t: 'collapse', id: 'sb3', label: '[Sound group]', sub: 'Tap to open its sounds', body: '[Sound tiles in this group]' }
+        ] },
+        { title: 'Intercom', rows: [{ t: 'toggles', items: [{ id: 'listen', label: 'Listen to Beni', def: false }] }]
+          .concat(listen ? [{ t: 'meters', items: [['Beni', 46], ['You', 18]] }] : [])
+          .concat([{ t: 'buttons', items: [{ label: 'Hold to talk through Beni', kind: 'hold' }] }]) },
+        { title: 'Say something', rows: [
+          { t: 'input', placeholder: 'Make Beni say…', button: 'Say', select: true },
+          { t: 'buttons', items: [{ label: 'Horn', kind: 'ghost' }, { label: 'Effect 2', kind: 'ghost' }, { label: 'Upload sound…', kind: 'ghost' }] },
+          { t: 'collapse', id: 'fmt', label: 'Playback format check', sub: 'If sounds are silent', body: 'Test buttons A to I, one per audio format, to find the one Beni plays.' }
+        ] }
+      ];
+    }
+    if (tab === 'senses') {
+      return [
+        { title: 'Feels & sees', action: 'Set up', rows: (standing ? [] : [{ t: 'status', tone: 'warn', text: 'Beni only feels touches and sees gestures while it is standing.' }, { t: 'buttons', items: [{ label: 'Stand for 15 min', kind: 'primary' }] }]).concat([{ t: 'status', tone: 'dim', text: 'No hand in view right now.' }]) },
+        { title: 'Recent', rows: [{ t: 'text', text: 'Nothing yet. Stroke Beni’s head or show it a thumbs-up.' }] },
+        { title: '', rows: [{ t: 'collapse', id: 'pretend', label: 'Pretend', sub: 'Test Claude’s reactions', body: 'Five test chips: send a pretend touch or gesture and see how Beni reacts.' }] }
+      ];
+    }
+    return [
+      { title: 'Move with your body', rows: [
+        { t: 'preview', text: 'Selfie camera with your pose drawn on top' },
+        { t: 'text', text: 'Raise a hand to drive: up = forward, down = back…' },
+        { t: 'status', tone: 'dim', text: 'fwd 0.00 · turn 0.00 · stopped' },
+        { t: 'buttons', items: [standing ? { label: 'Drive Beni with my body', kind: 'primary' } : { label: 'Stand Beni up first', kind: 'ghost', disabled: true }] }
+      ] }
+    ];
+  }
+
+  prep(r, st) {
+    const S = this.st();
+    const sel = S.sel || {};
+    const tog = S.tog || {};
+    const vals = S.vals || {};
+    const open = S.open || {};
+    const o = { isChips: false, isSlider: false, isToggles: false, isButtons: false, isText: false, isStatus: false, isList: false, isMap: false, isGrid: false, isInput: false, isPreview: false, isMeters: false, isCollapse: false, isTiles: false, hasLabel: false, label: '' };
+    if (r.t === 'chips') {
+      const val = sel[r.id] !== undefined ? sel[r.id] : r.def;
+      o.isChips = true;
+      o.hasLabel = !!r.label;
+      o.label = r.label || '';
+      o.opts = r.opts.map((l) => ({ label: l, on: l === val, pick: r.disabled ? () => {} : () => this.pick(r.id, l), style: st.chip(l === val, r.disabled) }));
+    } else if (r.t === 'tiles') {
+      const val = sel[r.id] !== undefined ? sel[r.id] : r.def;
+      o.isTiles = true;
+      o.items = r.items.map((l) => ({ label: l.trim(), on: l === val, pick: () => this.pick(r.id, l), style: st.tile(l === val) }));
+    } else if (r.t === 'slider') {
+      const val = vals[r.id] !== undefined ? vals[r.id] : r.def;
+      o.isSlider = true;
+      o.sLabel = r.label;
+      o.min = r.min;
+      o.max = r.max;
+      o.step = r.step;
+      o.value = val;
+      o.valueLabel = (r.fixed ? Number(val).toFixed(r.fixed) : String(val)) + (r.unit || '');
+      o.change = (e) => this.setVal(r.id, Number(e.target.value));
+      o.disabled = !!r.disabled;
+      o.rangeStyle = st.range(r.disabled);
+    } else if (r.t === 'toggles') {
+      o.isToggles = true;
+      o.items = r.items.map((t) => {
+        const cur = tog[t.id] !== undefined ? tog[t.id] : t.def;
+        return { label: t.label, on: cur, flip: () => this.flip(t.id, cur), style: st.toggle(cur, t.warn), track: st.track(cur, t.warn), knob: st.knob(cur) };
+      });
+    } else if (r.t === 'buttons') {
+      o.isButtons = true;
+      o.items = r.items.map((b) => ({ label: b.label, disabled: !!b.disabled, style: st.btn(b.kind, b.disabled) }));
+    } else if (r.t === 'text') {
+      o.isText = true;
+      o.text = r.text;
+    } else if (r.t === 'status') {
+      o.isStatus = true;
+      o.text = r.text;
+      o.dot = st.dot(r.tone);
+    } else if (r.t === 'list') {
+      o.isList = true;
+      o.items = r.items.map((it) => ({ title: it.title, sub: it.sub, acts: it.acts.map((a, i) => ({ label: a, aria: a === '×' ? 'Forget ' + it.title : a + ': ' + it.title, style: st.btn(i === 0 ? 'primarySm' : 'ghostSm') })) }));
+    } else if (r.t === 'map') {
+      const val = sel.dim !== undefined ? sel.dim : '2D';
+      o.isMap = true;
+      o.dims = ['2D', '3D'].map((l) => ({ label: l, on: l === val, pick: () => this.pick('dim', l), style: st.chipSm(l === val) }));
+      o.is2d = val === '2D';
+      o.is3d = val === '3D';
+    } else if (r.t === 'grid') {
+      o.isGrid = true;
+      o.cells = r.cells.map((c) => ({ k: c[0], v: c[1], t: c[2] || ' ' }));
+    } else if (r.t === 'input') {
+      o.isInput = true;
+      o.placeholder = r.placeholder;
+      o.button = r.button;
+      o.hasSelect = !!r.select;
+    } else if (r.t === 'preview') {
+      o.isPreview = true;
+      o.text = r.text;
+    } else if (r.t === 'meters') {
+      o.isMeters = true;
+      o.items = r.items.map((m) => ({ label: m[0], fill: st.meterFill(m[1]) }));
+    } else if (r.t === 'collapse') {
+      const cur = !!open[r.id];
+      o.isCollapse = true;
+      o.cLabel = r.label;
+      o.sub = r.sub;
+      o.body = r.body;
+      o.open = cur;
+      o.toggle = () => this.openClose(r.id, cur);
+      o.chev = st.chev(cur);
+    }
+    return o;
+  }
+
+  renderVals() {
+    const P = this.props;
+    const S = this.st();
+    const dark = P.theme === 'dark';
+    const variant = P.variant || 'dock';
+    const standing = P.standing === undefined ? true : (P.standing === true || P.standing === 'true');
+    const T = dark
+      ? { bg: '#161a26', s1: '#1b2030', s2: '#232a3d', s3: '#2c3449', line: 'rgba(255,244,230,0.11)', text: '#f7f1e8', dim: '#bdb3a7', accent: '#ff7a45', soft: 'rgba(255,122,69,0.16)', ink: '#2a1206', accentText: '#ff9a6e', warn: '#ffbf4d', danger: '#ff6b7a', ok: '#44d39b', info: '#22b8a5', faint: '#8f877e', mapBg: '#202638', mapGrid: 'rgba(255,255,255,0.05)', wall: '#d6cfc2' }
+      : { bg: '#fffdf9', s1: '#ffffff', s2: '#f6eee3', s3: '#eee3d3', line: 'rgba(70,45,20,0.13)', text: '#2c2118', dim: '#6c5e51', accent: '#ff7a45', soft: 'rgba(255,122,69,0.14)', ink: '#2a1206', accentText: '#a84a1c', warn: '#e09a00', danger: '#d23b4f', ok: '#1f9461', info: '#1a8f80', faint: '#978878', mapBg: '#f6eee3', mapGrid: 'rgba(70,45,20,0.07)', wall: '#3f4552' };
+    const svg = 'fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round';
+    const tone = { warn: T.warn, danger: T.danger, ok: T.ok, info: T.info, dim: T.faint };
+    const st = {
+      svg: svg,
+      root: 'position: absolute; inset: 0; display: flex; flex-direction: column; background: ' + T.bg + '; color: ' + T.text + "; font-family: 'Nunito', system-ui, sans-serif",
+      tabbar: 'flex: none; display: flex; align-items: center; gap: 4px; padding: 6px; border-bottom: 1px solid ' + T.line + '; background: ' + T.s1,
+      tabs: 'flex: 1 1 auto; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none',
+      body: 'flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 14px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px',
+      section: 'display: flex; flex-direction: column; gap: 10px',
+      head: 'display: flex; align-items: center; justify-content: space-between; gap: 8px',
+      h: "margin: 0; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16.5px; color: " + T.text,
+      hGrow: "margin: 0; flex: 1 1 auto; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16.5px; color: " + T.text,
+      label: 'font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: ' + T.dim,
+      val: 'font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: ' + T.text,
+      text: 'margin: 0; font-size: 13px; line-height: 1.45; color: ' + T.dim,
+      row: 'display: flex; flex-wrap: wrap; gap: 6px',
+      status: 'display: flex; align-items: center; gap: 9px; min-height: 24px; font-size: 13.5px; font-weight: 700; color: ' + T.text,
+      sub: 'font-size: 12.5px; color: ' + T.dim,
+      link: 'min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: ' + T.accentText + '; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer',
+      list: 'display: flex; flex-direction: column; border: 1px solid ' + T.line + '; border-radius: 14px; overflow: hidden; background: ' + T.s1,
+      listRow: 'display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 12px; border-bottom: 1px solid ' + T.line,
+      cell: 'display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: ' + T.s2,
+      cellK: 'font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: ' + T.dim,
+      cellV: 'font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: ' + T.text,
+      cellT: 'font-size: 11px; font-weight: 700; color: ' + T.dim,
+      input: 'flex: 1 1 auto; width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; border: 1px solid ' + T.line + '; background: ' + T.s1 + '; color: ' + T.text + '; font: inherit; font-size: 14px',
+      select: 'flex: none; min-height: 44px; padding: 0 8px; border-radius: 12px; border: 1px solid ' + T.line + '; background: ' + T.s2 + '; color: ' + T.text + '; font: inherit; font-size: 13px; font-weight: 700',
+      btnPrimary: 'flex: none; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid ' + T.accent + '; background: ' + T.accent + '; color: ' + T.ink + '; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer',
+      preview: 'height: 168px; box-sizing: border-box; border-radius: 14px; background: #0e0b09; border: 1.5px dashed ' + T.line + '; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #bdb3a7',
+      meterLabel: 'flex: none; width: 44px; font-size: 12.5px; font-weight: 800; color: ' + T.dim,
+      meterTrack: 'flex: 1 1 auto; height: 8px; border-radius: 999px; overflow: hidden; display: block; background: ' + T.s3,
+      collapse: 'display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: ' + T.s2,
+      collapseBtn: 'display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 12px; border: 0; background: transparent; color: ' + T.text + '; font: inherit; text-align: left; cursor: pointer',
+      collapseBody: 'margin: 0; padding: 0 12px 12px; font-size: 13px; line-height: 1.45; color: ' + T.dim,
+      mapSvg: 'display: block; width: 100%; height: auto; border-radius: 14px',
+      map3d: 'height: 200px; box-sizing: border-box; border-radius: 14px; display: flex; align-items: center; justify-content: center; padding: 0 24px; text-align: center; font-size: 13px; font-weight: 700; background: ' + T.mapBg + '; color: ' + T.dim,
+      legend: 'display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; font-weight: 700; color: ' + T.dim,
+      legendItem: 'display: inline-flex; align-items: center; gap: 6px',
+      iconBtn: 'flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 12px; border: 1px solid ' + T.line + '; background: ' + T.s2 + '; color: ' + T.text + '; cursor: pointer',
+      chip: (on, dis) => 'min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid ' + (on ? T.accent : T.line) + '; background: ' + (on ? T.accent : T.s2) + '; color: ' + (on ? T.ink : T.text) + '; font: inherit; font-size: 14px; font-weight: 800; cursor: ' + (dis ? 'not-allowed' : 'pointer') + '; opacity: ' + (dis ? 0.45 : 1),
+      chipSm: (on) => 'flex: none; min-height: 40px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid ' + (on ? T.accent : T.line) + '; background: ' + (on ? T.accent : T.s2) + '; color: ' + (on ? T.ink : T.text) + '; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer',
+      tile: (on) => 'min-height: 44px; padding: 6px 8px; border-radius: 12px; border: 1px solid ' + (on ? T.accent : T.line) + '; background: ' + (on ? T.soft : T.s2) + '; color: ' + T.text + '; font: inherit; font-size: 13px; font-weight: 800; text-align: center; cursor: pointer',
+      toggle: (on, warn) => 'display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid ' + (on ? (warn ? T.warn : T.accent) : T.line) + '; background: ' + T.s2 + '; color: ' + T.text + '; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer',
+      track: (on, warn) => 'position: relative; flex: none; display: block; width: 34px; height: 20px; border-radius: 999px; background: ' + (on ? (warn ? T.warn : T.accent) : T.s3),
+      knob: (on) => 'position: absolute; top: 3px; left: ' + (on ? '17px' : '3px') + '; display: block; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.3)',
+      btn: (kind, dis) => {
+        const k = ({ primary: [T.accent, T.ink, T.accent], ghost: [T.s2, T.text, T.line], quiet: ['transparent', T.dim, T.line], hold: [T.soft, T.text, T.accent], primarySm: [T.accent, T.ink, T.accent], ghostSm: [T.s2, T.text, T.line] })[kind] || [T.s2, T.text, T.line];
+        const sm = kind === 'primarySm' || kind === 'ghostSm';
+        return 'flex: none; min-height: 44px; ' + (sm ? 'min-width: 44px; padding: 0 12px; border-radius: 10px; font-size: 13px; ' : 'padding: 0 16px; border-radius: 12px; font-size: 14px; ') + 'border: ' + (kind === 'hold' ? '1.5px dashed ' : '1px solid ') + k[2] + '; background: ' + k[0] + '; color: ' + k[1] + '; font-family: inherit; font-weight: 800; cursor: ' + (dis ? 'not-allowed' : 'pointer') + '; opacity: ' + (dis ? 0.45 : 1);
+      },
+      dot: (t) => 'flex: none; width: 9px; height: 9px; border-radius: 50%; background: ' + tone[t] + '; box-shadow: 0 0 0 3px ' + tone[t] + '33',
+      range: (dis) => 'width: 100%; height: 28px; margin: 0; accent-color: ' + T.accent + '; opacity: ' + (dis ? 0.45 : 1),
+      meterFill: (p) => 'display: block; height: 100%; width: ' + p + '%; border-radius: 999px; background: ' + T.info,
+      chev: (open) => svg + '; flex: none; transform: rotate(' + (open ? 180 : 0) + 'deg)'
+    };
+    const m = {
+      bg: 'fill: ' + T.mapBg,
+      grid: 'fill: none; stroke: ' + T.mapGrid + '; stroke-width: 1',
+      wall: 'fill: none; stroke: ' + T.wall + '; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round',
+      thing: 'fill: ' + T.wall + '; opacity: 0.35',
+      trail: 'fill: none; stroke: ' + T.accent + '; stroke-width: 2.5; stroke-dasharray: 1 5; stroke-linecap: round',
+      route: 'fill: none; stroke: #4aa3ff; stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round',
+      goal: 'fill: none; stroke: #4aa3ff; stroke-width: 2.5',
+      place: 'fill: ' + T.info,
+      seen: 'fill: none; stroke: ' + T.info + '; stroke-width: 2',
+      brake: 'fill: ' + T.warn,
+      bump: 'fill: ' + T.danger,
+      beni: 'fill: ' + T.accent + '; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: round',
+      text: 'font: 700 10px Nunito, sans-serif; fill: ' + T.dim,
+      textEnd: 'font: 700 10px Nunito, sans-serif; text-anchor: end; fill: ' + T.dim
+    };
+    const lg = {
+      wall: 'display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: ' + T.wall,
+      brake: 'display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: ' + T.warn,
+      bump: 'display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: ' + T.danger,
+      route: 'display: inline-block; width: 14px; height: 0; border-top: 2.5px dashed #4aa3ff'
+    };
+    const TABS = [
+      ['drive', 'Drive', 'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4'],
+      ['follow', 'Follow', 'M12 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6M6 20a6 6 0 0 1 12 0'],
+      ['map', 'Map', 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'],
+      ['camera', 'Camera', 'M4 8h3l2-3h6l2 3h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7'],
+      ['shots', 'Shots', 'M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z'],
+      ['sound', 'Sound', 'M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12'],
+      ['senses', 'Senses', 'M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7a7 7 0 0 1-7 7h-.5a6 6 0 0 1-5-2.7L3 14.5a1.5 1.5 0 0 1 2.4-1.8L8 15'],
+      ['body', 'Body', 'M12 3a2 2 0 1 0 0 4a2 2 0 1 0 0-4M9 21l2-6-2-3 3-3 3 3 2 1M10 12l-3 1M13 15l2 6']
+    ];
+    const ids = TABS.map((t) => t[0]);
+    let cur = S.tab !== undefined ? S.tab : (P.tab || 'map');
+    if (ids.indexOf(cur) < 0) cur = 'map';
+    const tabW = variant === 'band' ? 62 : 46;
+    const tabs = TABS.map((t) => ({
+      label: t[1],
+      icon: t[2],
+      on: t[0] === cur,
+      pick: () => this.setState({ tab: t[0] }),
+      style: 'flex: none; min-width: ' + tabW + 'px; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0 4px; border: 0; border-radius: 12px; font: inherit; cursor: pointer; background: ' + (t[0] === cur ? T.s2 : 'transparent') + '; color: ' + (t[0] === cur ? T.accentText : T.dim) + '; box-shadow: ' + (t[0] === cur ? 'inset 0 -3px 0 ' + T.accent : 'none')
+    }));
+    const sel = S.sel || {};
+    const tog = S.tog || {};
+    const v = (id, d) => (sel[id] !== undefined ? sel[id] : d);
+    const on = (id, d) => (tog[id] !== undefined ? tog[id] : d);
+    const sections = this.content(cur, v, on, standing).map((s) => ({
+      title: s.title,
+      hasTitle: !!s.title,
+      action: s.action || '',
+      hasAction: !!s.action,
+      rows: s.rows.map((r) => this.prep(r, st))
+    }));
+    const hosted = typeof P.onClose === 'function';
+    return {
+      st: st,
+      m: m,
+      lg: lg,
+      tabs: tabs,
+      tabName: TABS[ids.indexOf(cur)][1],
+      sections: sections,
+      showClose: hosted && variant === 'drawer',
+      close: hosted ? P.onClose : () => {}
+    };
+  }
+}
+</script>
+</body>
+</html>

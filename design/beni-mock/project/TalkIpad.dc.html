@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Talk · iPad</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&amp;family=Nunito:wght@400..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#a84a1c}a:hover{color:#7a3210}
+.ti-svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ti-face{flex:none;display:grid;place-items:center;border-radius:30%;background:#2a2320;box-shadow:inset 0 0 0 3px #fffdf9,0 0 0 1px rgba(70,45,20,0.14)}
+.ti-eye{display:inline-block;width:22%;height:36%;margin:0 6%;border-radius:999px;background:#ff7a45;box-shadow:0 0 7px rgba(255,122,69,0.85)}
+.ti-rail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:76px;min-height:62px;border-radius:16px;color:#6c5e51;text-decoration:none;font-size:11.5px;font-weight:800}
+.ti-rail[aria-current="page"]{background:#ff7a45;color:#2a1206}
+.ti-ib{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(70,45,20,0.12);background:#ffffff;color:#2c2118;cursor:pointer}
+.ti-me{align-self:flex-end;max-width:70%;padding:11px 16px;border-radius:20px 20px 6px 20px;background:#ff7a45;color:#2a1206;font-weight:700;font-size:15.5px;line-height:1.35}
+.ti-beni{align-self:flex-start;max-width:72%;padding:12px 16px;border-radius:20px 20px 20px 6px;background:#ffffff;border:1px solid rgba(70,45,20,0.10);color:#2c2118;font-size:15.5px;line-height:1.42;box-shadow:0 1px 2px rgba(90,55,20,0.08)}
+.ti-chip{flex:none;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid rgba(70,45,20,0.13);background:#ffffff;color:#2c2118;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.ti-card{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:#ffffff;border:1px solid rgba(70,45,20,0.10)}
+.ti-h{margin:0;display:flex;align-items:center;gap:8px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px}
+.ti-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(70,45,20,0.14);background:#f6eee3;color:#2c2118;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 1180px; height: 820px; overflow: hidden; background: #fbf5ec; font-family: 'Nunito', system-ui, sans-serif; color: #2c2118">
+
+<nav aria-label="Main" style="position: absolute; left: 0; top: 0; bottom: 0; width: 96px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; box-sizing: border-box; background: #fffdf9; border-right: 1px solid rgba(70,45,20,0.08)">
+<span class="ti-face" style="width: 54px; height: 54px; margin-bottom: 10px" aria-hidden="true"><span style="display: flex; width: 100%; height: 100%; align-items: center; justify-content: center"><span class="ti-eye"></span><span class="ti-eye"></span></span></span>
+<a class="ti-rail" href="HomeIpad.dc.html"><svg class="ti-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"></path></svg>Home</a>
+<a class="ti-rail" href="TalkIpad.dc.html" aria-current="page"><svg class="ti-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Talk</a>
+<a class="ti-rail" href="DriveIpadLandscape.dc.html"><svg class="ti-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M3.5 10.5l5.6 1M14.9 11.5l5.6-1M12 15v6"></path></svg>Drive</a>
+<a class="ti-rail" href="#"><svg class="ti-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 8a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3"></path></svg>Gallery</a>
+<span style="flex: 1 1 auto"></span>
+<a class="ti-rail" href="#"><svg class="ti-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Settings</a>
+</nav>
+
+<header style="position: absolute; left: 96px; top: 0; right: 0; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 22px; box-sizing: border-box; border-bottom: 1px solid rgba(70,45,20,0.08)">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.15">
+<span style="font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 21px">Talk · Cheeky Beni</span>
+<span style="font-size: 12.5px; font-weight: 800; color: #136b60">Listening for “Beni Beni”</span>
+</div>
+<button type="button" aria-label="Status: Too dark, and 1 more" style="flex: none; height: 38px; padding: 0 12px; display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; border: 1px solid rgba(224,154,0,0.55); background: rgba(255,191,77,0.22); color: #2c2118; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer">
+<svg class="ti-svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"></path></svg>Too dark: obstacle avoidance off<span style="padding: 1px 7px; border-radius: 999px; background: rgba(70,45,20,0.10); font-size: 11.5px">+1</span>
+</button>
+<button type="button" class="ti-ib" aria-pressed="true" aria-label="Listen for Beni Beni" style="background: rgba(34,184,165,0.16); border-color: rgba(26,143,128,0.5); color: #136b60">
+<svg class="ti-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0M10 9a2 2 0 0 1 4 0"></path></svg>
+</button>
+<button type="button" class="ti-ib" aria-label="Personality and voice">
+<svg class="ti-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M16 4v4M10 10v4M18 16v4"></path></svg>
+</button>
+<button type="button" class="ti-ib" aria-label="New conversation">
+<svg class="ti-svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"></path></svg>
+</button>
+</header>
+
+<section aria-label="Conversation" style="position: absolute; left: 96px; top: 64px; width: 680px; height: 618px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 16px 28px; box-sizing: border-box">
+<div style="align-self: center; padding: 3px 12px; border-radius: 999px; background: #f6eee3; font-size: 12px; font-weight: 800; color: #6c5e51">Today 19:51</div>
+<div class="ti-me">Beni, what can you see?</div>
+<div class="ti-beni">I can see the fireplace with the shiny brass coal bucket, and someone relaxing on the sofa.
+<div style="display: flex; gap: 6px; margin-top: 8px"><span style="padding: 3px 9px; border-radius: 999px; background: #f6eee3; font-size: 12px; font-weight: 800; color: #6c5e51">Looked</span></div>
+</div>
+<div style="align-self: center; font-size: 13px; font-weight: 700; color: #6c5e51">Beni saw a thumbs-up · did a happy beep</div>
+<div class="ti-me">Follow me to the kitchen</div>
+<span style="align-self: flex-end; font-size: 12.5px; font-weight: 700; color: #6c5e51">Misheard? <a href="#" style="font-weight: 800">Edit and resend</a></span>
+<div class="ti-beni">On my way! Following you now. Wave if I fall behind.
+<div style="display: flex; gap: 6px; margin-top: 8px"><span style="padding: 3px 9px; border-radius: 999px; background: #f6eee3; font-size: 12px; font-weight: 800; color: #6c5e51">Follow me</span></div>
+</div>
+</section>
+
+<div style="position: absolute; left: 96px; top: 682px; width: 680px; height: 138px; display: flex; flex-direction: column; gap: 8px; padding: 4px 28px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<button type="button" class="ti-chip">Back to start</button>
+<button type="button" class="ti-chip">Go to sofa</button>
+<button type="button" class="ti-chip">Look around</button>
+<button type="button" class="ti-chip">Map the room</button>
+<button type="button" class="ti-chip">Come here</button>
+<button type="button" class="ti-chip">Where are you?</button>
+<button type="button" class="ti-chip">Dance!</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<label style="flex: 1 1 auto; display: flex">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Message Beni</span>
+<input type="text" placeholder="Message Beni…" style="width: 100%; min-height: 52px; box-sizing: border-box; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(70,45,20,0.14); background: #ffffff; color: #2c2118; font: inherit; font-size: 15.5px">
+</label>
+<button type="button" aria-label="Hold to talk" style="flex: none; width: 54px; height: 54px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 0; background: #ff7a45; color: #2a1206; cursor: pointer; box-shadow: 0 8px 18px rgba(255,122,69,0.35)">
+<svg class="ti-svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+</button>
+</div>
+<span style="font-size: 12px; font-weight: 700; color: #6c5e51">Hold the mic or Space to talk · Enter to send</span>
+</div>
+
+<aside aria-label="Beni right now" style="position: absolute; left: 776px; top: 64px; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px 4px; box-sizing: border-box; overflow-y: auto">
+<div class="ti-card" style="padding: 0; overflow: hidden; gap: 0">
+<div style="position: relative; height: 216px; background: #000000">
+<dc-import name="Scene" hint-size="382px,216px"></dc-import>
+<a href="DriveIpadLandscape.dc.html" style="position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; background: rgba(9,8,7,0.7); color: #f7f1e8; text-decoration: none; font-size: 12.5px; font-weight: 800">Drive ›</a>
+<span style="position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(9,8,7,0.65); color: #f7f1e8; font-size: 11.5px; font-weight: 800"><span style="width: 7px; height: 7px; border-radius: 50%; background: #44d39b"></span>What Beni sees</span>
+</div>
+</div>
+<div class="ti-card">
+<h3 class="ti-h">Feels &amp; sees <a href="#" style="margin-left: auto; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 800">Set up</a></h3>
+<div style="display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700"><span style="width: 9px; height: 9px; border-radius: 50%; background: #978878"></span>No hand in view right now.</div>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+<div style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: #f6eee3"><span style="font-weight: 800">Saw a thumbs-up</span><span style="color: #6c5e51">2 min ago</span></div>
+<div style="display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: #f6eee3"><span style="font-weight: 800">Felt a head stroke</span><span style="color: #6c5e51">6 min ago</span></div>
+</div>
+</div>
+<div class="ti-card">
+<h3 class="ti-h">Where Beni is</h3>
+<svg viewBox="0 0 340 150" role="img" aria-label="Map: Beni between the sofa and the door" style="display: block; width: 100%; height: auto; border-radius: 14px">
+<rect x="0" y="0" width="340" height="150" rx="14" style="fill: #f6eee3"></rect>
+<path d="M20 20H320V130H20ZM196 20V70M20 92H58" style="fill: none; stroke: #3f4552; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round"></path>
+<rect x="40" y="100" width="62" height="22" rx="6" style="fill: #3f4552; opacity: 0.3"></rect>
+<path d="M62 116C90 108 120 92 150 86S196 76 212 72" style="fill: none; stroke: #ff7a45; stroke-width: 2.5; stroke-dasharray: 1 5; stroke-linecap: round"></path>
+<circle cx="62" cy="116" r="5" style="fill: #1a8f80"></circle>
+<text x="70" y="128" style="font: 700 10px Nunito, sans-serif; fill: #6c5e51">start</text>
+<circle cx="74" cy="94" r="5" style="fill: #1a8f80"></circle>
+<text x="82" y="91" style="font: 700 10px Nunito, sans-serif; fill: #6c5e51">sofa</text>
+<polygon points="212,62 221,82 212,77 203,82" style="fill: #ff7a45; stroke: #ffffff; stroke-width: 1.5; stroke-linejoin: round"></polygon>
+</svg>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<button type="button" class="ti-btn" style="background: #ff7a45; border-color: #ff7a45; color: #2a1206">Go to sofa</button>
+<button type="button" class="ti-btn">Back to start</button>
+<a href="DriveIpadLandscape.dc.html" class="ti-btn" style="display: inline-flex; align-items: center; text-decoration: none; color: #2c2118">Open map ›</a>
+</div>
+</div>
+</aside>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

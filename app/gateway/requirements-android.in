@@ -1,0 +1,15 @@
+# The gateway's packages when it runs inside the Android app (Chaquopy, Python 3.13): everything must be
+# pure Python, except numpy, cryptography and cffi, which come prebuilt from Chaquopy's repository (their native
+# runtime libraries are pinned in requirements-android-native.txt).
+# pydantic-core and jiter (Rust) have no Android builds, so: FastAPI 0.125 is the last to accept
+# pydantic 1.10 (pure), and jiter is replaced by android/app/src/main/python/jiter.py (the brain never streams).
+# Compile: uv pip compile requirements-android.in --python-version 3.13 --no-emit-package jiter -o requirements-android.txt
+fastapi==0.125.0
+pydantic==1.10.27
+uvicorn==0.54.0
+websockets==17.4
+httpx==0.28.1
+anthropic==1.17.0
+numpy==1.26.2
+cryptography==42.0.8
+cffi==1.17.1
