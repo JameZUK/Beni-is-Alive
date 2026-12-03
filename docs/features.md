@@ -1,7 +1,8 @@
 # Features
 
 Everything Beni is Alive can do, by area. Where a feature lives in the app is shown like **Drive → Follow**.
-Anything marked *experimental* works but hasn't been fully confirmed on a real Beni.
+Anything marked *experimental* works but hasn't been fully confirmed on a real Beni. Pictures of every screen:
+[Screenshots](screenshots.md).
 
 **On this page:** [Setup and connection](#setup-and-connection) · [Driving](#driving) ·
 [Camera and live video](#camera-and-live-video) · [Follow](#follow) · [Gallery](#gallery) ·
@@ -27,6 +28,8 @@ Anything marked *experimental* works but hasn't been fully confirmed on a real B
   active faults and greets you with a chime when it connects.
 
 ## Driving
+
+<p align="center"><img src="assets/screenshots/web/drive.webp" width="200" alt="Drive with Beni standing"> <img src="assets/screenshots/web/drive-tricks.webp" width="200" alt="Tricks"> <img src="assets/screenshots/web/drive-follow.webp" width="200" alt="Follow me"></p>
 
 **Drive** tab. Hold **Stand up** for 2 seconds; the big button then becomes **STOP**, then **Resume**.
 
@@ -100,6 +103,8 @@ stick ends Follow.
 
 *Experimental.* **Settings → Senses & gestures** and **Drive → Senses.**
 
+<p align="center"><img src="assets/screenshots/web/settings-senses.webp" width="200" alt="Senses and gestures settings"></p>
+
 - Touch (stroked, turned, pressed, picked up) and hand gestures, read from Beni's own sensing.
 - Bind each one to an action: ask the brain, play a sound, flash the eyes, stop, follow or dance.
 - A **gesture lab** to name your own gestures, and test buttons to try bindings.
@@ -107,6 +112,8 @@ stick ends Follow.
 ## Maps and navigation
 
 **Drive → Map** (2D or 3D).
+
+<p align="center"><img src="assets/screenshots/web/drive-map.webp" width="200" alt="The 2D map in Drive"></p>
 
 - **Map the walls**, **Explore & map** (Beni explores the room on its own) and **Scan for things** (Claude
   names what it sees and puts it on the map; needs a Claude key).
@@ -124,6 +131,8 @@ battle and Hold your ground, with pause/resume and a **Play with this phone** ti
 
 ## Firmware updates
 
+<p align="center"><img src="assets/screenshots/web/settings-firmware.webp" width="200" alt="Firmware settings"></p>
+
 **Settings → Firmware.** No cloud: upload a firmware package to the gateway, **Send to Beni**, then type the
 version to **Install**. The gateway checks first that Beni is sitting, connected and above 25 % battery, and
 resumes an unfinished job after a restart.
@@ -140,6 +149,8 @@ resumes an unfinished job after a restart.
 ## Diagnostics and developer tools
 
 **Settings → Developer** (the Lab):
+
+<p align="center"><img src="assets/screenshots/web/lab-console.webp" width="200" alt="The command console"> <img src="assets/screenshots/web/settings-diagnostics.webp" width="200" alt="Diagnostics"> <img src="assets/screenshots/web/lab-link.webp" width="200" alt="Link health"></p>
 
 - **Link** health and counters, a **Messages** inspector, a **Command console** that builds a form from Beni's
   schema for any of its commands, **Streams** with live sparklines, **Dossier**, **Events**, tracker internals

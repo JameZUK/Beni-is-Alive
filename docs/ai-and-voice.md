@@ -65,6 +65,8 @@ Ten, each with its own voice and sound: **cheeky** (the default), **tyrant**, **
 Personality & voice**, where you can also preview voices, turn mood eyes and the hello-when-connected chime on
 or off, and let Beni's own built-in personality take over for a while (**Let Beni be itself**).
 
+<p align="center"><img src="assets/screenshots/web/talk.webp" width="200" alt="A conversation in Talk"> <img src="assets/screenshots/web/talk-personality.webp" width="200" alt="Personality and voice"></p>
+
 ### What is sent to Anthropic
 
 Your messages, transcripts of what you said, photos Beni takes when Claude asks it to look, and the robot
@@ -117,6 +119,8 @@ Pick the engine in **Settings → Listening & driving**, where you can also set 
 | **Vosk** | Included in the gateway image. Works out of the box. |
 | **Beni's model** | Beni's own wake-word models, which are part of its firmware and **not included here**. Copy the `.onnx` files into `app/deploy/data/models/kws/` (or `BENI_OWW_MODELS`). Without them the gateway falls back to Vosk. |
 | **Both** | Either one can wake Beni. |
+
+<p align="center"><img src="assets/screenshots/web/settings-listening.webp" width="200" alt="Settings, Listening and driving: wake word engine, sensitivity, test and chimes"></p>
 
 ## Away from home (Android)
 

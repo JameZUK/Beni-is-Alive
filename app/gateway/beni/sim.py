@@ -238,7 +238,7 @@ class SimLink:
             _, plain, _ = await self.request(p, b"")
             raw[p] = codec.decode_reply(p, plain)
         self.device = dev.build(raw, self.target, self.sn)
-        self.device["name"] = "BeniJameZ (simulated)"
+        self.device["name"] = "Beni (simulated)"
         self.publish("device", self.device)
 
     # status ------------------------------------------------------------------

@@ -2,6 +2,7 @@
 
 The app you use every day. It runs in any modern browser on a phone, tablet or computer, and installs like a
 native app. The Android app shows the same screens inside its own window. It talks only to your gateway.
+More pictures: [Screenshots](screenshots.md).
 
 **On this page:** [Install it](#install-it) · [Layout](#layout) · [Home](#home) · [Talk](#talk) ·
 [Drive](#drive) · [Gallery](#gallery) · [Games](#games) · [Settings](#settings) ·
@@ -20,6 +21,8 @@ Long-press the installed icon for shortcuts straight to **Drive** and **Talk**.
 
 ## Layout
 
+<p align="center"><img src="assets/screenshots/web/tablet-drive.webp" width="820" alt="Drive on a tablet: the tabs are a rail on the left, with the map beside the live view"></p>
+
 Five tabs: **Home**, **Talk**, **Drive**, **Gallery** and **Settings**. On a phone they sit along the
 bottom; on a tablet, a computer or a phone turned sideways they become a rail on the left.
 
@@ -33,6 +36,8 @@ Theme follows your device by default. Pick **Dark**, **Light** or **System** and
 
 ## Home
 
+<p align="center"><img src="assets/screenshots/web/home.webp" width="200" alt="Home in the dark theme"> <img src="assets/screenshots/web/light-home.webp" width="200" alt="Home in the light theme"></p>
+
 - **Status:** Beni's face and mood, battery, recording, following and listening, with **Talk to Beni** and
   **Drive** buttons.
 - **Camera peek:** a fresh picture every few seconds; tap it for Drive.
@@ -41,6 +46,8 @@ Theme follows your device by default. Pick **Dark**, **Light** or **System** and
   recent events.
 
 ## Talk
+
+<p align="center"><img src="assets/screenshots/web/talk.webp" width="200" alt="A conversation in Talk, with a photo Beni took and a sound it played"> <img src="assets/screenshots/web/talk-personality.webp" width="200" alt="Personality and voice, from Talk's More menu"></p>
 
 Chat with Beni's Claude brain ([set up a key](ai-and-voice.md)).
 
@@ -56,6 +63,8 @@ Chat with Beni's Claude brain ([set up a key](ai-and-voice.md)).
 Replies are spoken on Beni's speaker, not your phone's.
 
 ## Drive
+
+<p align="center"><img src="assets/screenshots/web/drive.webp" width="200" alt="Drive with Beni standing: live view, tiles, STOP and the two sticks"> <img src="assets/screenshots/web/drive-tricks.webp" width="200" alt="The Tricks menu"> <img src="assets/screenshots/web/drive-map.webp" width="200" alt="The Map tool"></p>
 
 Four layouts (phone or tablet, upright or sideways), all with the controls in the same places.
 
@@ -83,17 +92,23 @@ one chip in the top bar.
 
 ## Gallery
 
+<p align="center"><img src="assets/screenshots/web/gallery.webp" width="200" alt="The gallery, grouped by day"> <img src="assets/screenshots/web/gallery-clip.webp" width="200" alt="A recording opened, with download and delete"></p>
+
 Your recordings, newest first and grouped by day (**All / Today / Week**). Open one to play it with sound,
 swipe between them, **Download** the original or the preview, or **Delete** it. **Storage** shows the SD card
 and storage tools.
 
 ## Games
 
+<p align="center"><img src="assets/screenshots/web/games.webp" width="200" alt="The games list"></p>
+
 From **Home → Games**: Treasure hunt, Motion sense, Tug of war, AR racing, Camera battle and Hold ground.
 **Hold to stand & play**, then pause, resume or exit from the **Now playing** bar. Motion sense and Hold ground
 can use your phone's tilt (**Play with this phone**).
 
 ## Settings
+
+<p align="center"><img src="assets/screenshots/web/settings.webp" width="200" alt="The settings list"> <img src="assets/screenshots/web/settings-firmware.webp" width="200" alt="Firmware: versions and local update packages"> <img src="assets/screenshots/web/settings-diagnostics.webp" width="200" alt="Diagnostics: link, safety, position and Beni's faults"></p>
 
 On a tablet or computer, the list and the page sit side by side.
 

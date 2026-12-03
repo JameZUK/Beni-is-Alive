@@ -8,7 +8,10 @@ The Android app is the web app plus three things a browser can't do:
 3. **Away mode:** take Beni anywhere. The phone runs the whole gateway itself over Beni's hotspot, brain
    included.
 
-It needs Android 8 or newer, and Android 10+ for onboarding and away mode.
+It needs Android 8 or newer, and Android 10+ for onboarding and away mode. More pictures:
+[Screenshots](screenshots.md#android-app).
+
+<p align="center"><img src="assets/screenshots/android/cant-reach-gateway.webp" width="200" alt="Can't reach Beni's gateway, with away mode and the demo"> <img src="assets/screenshots/android/set-up-wifi.webp" width="200" alt="Set up Beni's Wi-Fi"> <img src="assets/screenshots/android/demo-drive.webp" width="200" alt="Drive in demo mode"></p>
 
 **On this page:** [Get the app](#get-the-app) · [First run](#first-run) · [Set up Beni](#set-up-beni-on-your-wi-fi) ·
 [Reconnect](#reconnect-after-beni-restarts) · [Away mode](#away-mode) · [Demo mode](#demo-mode) ·
@@ -40,6 +43,8 @@ ones).
 Long-press the app icon for shortcuts: **Away mode**, **App settings** and **Set up Beni**.
 
 ## Set up Beni on your Wi-Fi
+
+<p align="center"><img src="assets/screenshots/android/app-settings.webp" width="200" alt="App settings: gateway, home Wi-Fi and Beni's hotspot"> <img src="assets/screenshots/android/set-up-wifi.webp" width="200" alt="Set up Beni's Wi-Fi: put Beni next to your phone and tap Start"></p>
 
 1. In the app's **Settings**, under **Home Wi-Fi (for onboarding Beni)**, enter your **Network name (SSID)** and
    **Password**. Tap **Set up Beni on this Wi-Fi**.
@@ -89,9 +94,15 @@ Claude. A notification shows away mode is running; **Stop** ends it.
 
 **Try the demo (no Beni needed)** runs the phone's gateway with a simulated Beni: a safe way to look around.
 
+<p align="center"><img src="assets/screenshots/android/demo-home.webp" width="200" alt="Home in demo mode"> <img src="assets/screenshots/android/demo-drive.webp" width="200" alt="Drive in demo mode"> <img src="assets/screenshots/android/demo-settings.webp" width="200" alt="Settings in demo mode"></p>
+
+<p align="center"><img src="assets/screenshots/android/demo-notification.webp" width="400" alt="The demo mode notification, with Stop"></p>
+
 ## Settings
 
 The app's own settings (separate from the web app's):
+
+<p align="center"><img src="assets/screenshots/android/app-settings.webp" width="200" alt="App settings, top"> <img src="assets/screenshots/android/app-settings-away.webp" width="200" alt="App settings: away from home"></p>
 
 - **Gateway:** Gateway URL.
 - **Home Wi-Fi (for onboarding Beni):** network name, password, **Set up Beni on this Wi-Fi**.

@@ -20,7 +20,7 @@ export default function SettingsIndex() {
         <BeniFace mood={mood.mood} size={64} recording={mood.recording} />
         <div className="grow">
           <h2>{device?.name ?? 'Beni'}</h2>
-          <p className="small dim mono break">{device ? `SN ${device.sn} · FW ${device.firmware ?? '—'}` : 'Not connected'}</p>
+          <p className="small dim mono break">{device ? `SN ${device.sn ?? '—'} · FW ${device.firmware ?? '—'}` : 'Not connected'}</p>
           {health && <p className="xs faint">Gateway v{health.version} · {health.mode}</p>}
         </div>
         {canInstall && (

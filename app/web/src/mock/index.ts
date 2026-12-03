@@ -6,6 +6,7 @@
 //   .leftStanding()      Beni up with no drive session standing it (what an AI turn or a reconnect can leave)
 import { setTransport, type SocketLike } from '../api/transport';
 import type { Channel, ClientFrame, ServerFrame } from '../api/types';
+import testCard from './data/testcard.jpg';
 import { MockBeni, type MockClient } from './server';
 
 const CONNECTING = 0;
@@ -82,6 +83,11 @@ export function installMock(): MockBeni {
       if (!url.pathname.startsWith('/api')) return realFetch(input, init);
       await new Promise((r) => setTimeout(r, 15 + Math.random() * 45));
       if (beni.gatewayDown) throw new TypeError('Failed to fetch (mock gateway down)');
+      if (url.pathname === '/api/snapshot.jpg') {
+        // What the gateway simulator serves (beni/snapshot.py test_pattern: ffmpeg's testsrc2): no camera here.
+        const card = await realFetch(testCard);
+        return new Response(await card.blob(), { status: 200, headers: { 'content-type': 'image/jpeg', 'x-beni-mode': 'sim', 'x-beni-age-ms': '0' } });
+      }
       let body: unknown;
       if (typeof init?.body === 'string' && init.body) {
         try {

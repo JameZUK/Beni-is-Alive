@@ -39,6 +39,7 @@ REST endpoint and the WS feed with changing data:
 - the link state machine and its counters;
 - a draining battery, ticking streams and moving tracking targets at 10 Hz;
 - recording, tracking, games, mic scan, parameter store, Wi-Fi scan and the destructive-confirm rule;
+- the gateway simulator's test card in place of Beni's camera (`/api/snapshot.jpg`, `src/mock/data/testcard.jpg`);
 - wire messages carrying real protobuf `raw_hex`, and a real `.zip` debug bundle.
 
 Its command catalogue and schema are a snapshot of the gateway's `GET /api/commands` and

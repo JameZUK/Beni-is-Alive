@@ -24,6 +24,7 @@
   <a href="docs/web-app.md">Web app</a> ·
   <a href="docs/android-app.md">Android app</a> ·
   <a href="docs/ai-and-voice.md">Claude &amp; voice</a> ·
+  <a href="docs/screenshots.md">Screenshots</a> ·
   <a href="docs/README.md">All docs</a>
 </p>
 
@@ -41,6 +42,14 @@ Beni is a small two-wheeled camera robot by Mondo Robotics. Beni is Alive lets y
 - an **app** for phones, tablets and computers (install it from the browser), and an **Android app** that can
   also set Beni up and take it out with you;
 - **Claude** as Beni's brain (optional): talk to it, and it looks, moves, films and explores in character.
+
+<p align="center">
+  <img src="docs/assets/screenshots/web/home.webp" width="200" alt="Home: Beni's status, a camera peek and things to do">
+  <img src="docs/assets/screenshots/web/talk.webp" width="200" alt="Talk: chatting with Beni's Claude brain">
+  <img src="docs/assets/screenshots/web/drive.webp" width="200" alt="Drive: live view, tiles, the STOP button and two sticks">
+  <img src="docs/assets/screenshots/web/drive-map.webp" width="200" alt="Drive with the map open">
+</p>
+<p align="center"><sub>Home · Talk · Drive · Map, from the app's demo mode. <a href="docs/screenshots.md"><b>More screenshots</b></a>, including tablets and the Android app.</sub></p>
 
 ## Highlights
 
@@ -114,6 +123,13 @@ keyboard control. → [Guide](docs/web-app.md)
 - **away mode**: the gateway runs on the phone over Beni's hotspot, with live video, the brain (your Claude
   key, stored encrypted), and the phone's own voices and speech recognition;
 - a **demo mode** that needs no Beni.
+
+<p align="center">
+  <img src="docs/assets/screenshots/android/set-up-wifi.webp" width="180" alt="Android: set up Beni's Wi-Fi">
+  <img src="docs/assets/screenshots/android/app-settings.webp" width="180" alt="Android: app settings with home Wi-Fi and Beni's hotspot">
+  <img src="docs/assets/screenshots/android/app-settings-away.webp" width="180" alt="Android: away mode, Claude key and the demo">
+  <img src="docs/assets/screenshots/android/demo-drive.webp" width="180" alt="Android: Drive in demo mode">
+</p>
 
 **[Download the APK](https://github.com/JameZUK/Beni-is-Alive/releases/latest)** from Releases (or [build it](android/README.md#build)). → [Guide](docs/android-app.md)
 

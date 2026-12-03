@@ -134,7 +134,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await gatewayFetch(`${apiBase()}${path}`, { cache: 'no-store', ...init });
   const j = (await r.json().catch(() => ({}))) as T & { detail?: string };
   if (!r.ok) {
-    const msg = r.status === 502 || r.status === 503 || r.status === 504 ? 'Beni’s gateway is restarting' : (j.detail ?? `HTTP ${r.status}`);
+    // The gateway's own reason first (e.g. no brain in simulator mode); a bare 502/503/504 is the proxy while it restarts.
+    const msg = j.detail ?? (r.status === 502 || r.status === 503 || r.status === 504 ? 'Beni’s gateway is restarting' : `HTTP ${r.status}`);
     throw new Error(msg);
   }
   return j;

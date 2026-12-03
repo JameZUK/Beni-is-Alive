@@ -13,6 +13,7 @@
 |---|---|
 | [Features](features.md) | Everything it can do, by area |
 | [The web app](web-app.md) | Every screen, tab by tab |
+| [Screenshots](screenshots.md) | The web app on phone, tablet and computer, and the Android app |
 | [The Android app](android-app.md) | Onboarding, one-tap reconnect, away mode |
 | [Claude and voice](ai-and-voice.md) | Add a Claude key, a TTS/STT server and the wake word |
 
