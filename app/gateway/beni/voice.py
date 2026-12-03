@@ -124,7 +124,7 @@ async def stt(data: bytes, already_wav16k: bool = False, detail: bool = False):
     if r.status_code != 200:
         raise VoiceError("speech-to-text failed: HTTP %d %s%s" % (
             r.status_code, r.text[:200],
-            " (the speech server on the speech server is likely out of GPU memory)" if r.status_code >= 500 else ""))
+            " (the speech server is likely out of GPU memory)" if r.status_code >= 500 else ""))
     j = r.json()
     text = (j.get("text") or "").strip()
     if not detail:
