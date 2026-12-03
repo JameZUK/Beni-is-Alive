@@ -193,6 +193,9 @@ This repository holds the application and interoperability code only. Deliberate
 - **Mondo's proprietary software:** the decompiled app, native libraries, firmware images, and keys or
   certificates extracted from them. The one exception is Beni's public local-TLS intermediate CA certificate
   (`app/gateway/beni/certs/`, no private key), which the gateway pins to talk to Beni's own HTTPS service.
+  Beni's 3D model is also included: Mondo publishes it as open source in
+  [Open-Beni](https://github.com/Mondo-Robotics/Open-Beni) under the MIT License, whose notice ships with it
+  ([`app/web/public/beni/`](app/web/public/beni/README.md)).
 - **The reverse-engineering workspace and research tooling.** Some docs and comments still mention research
   scripts and notes that aren't in this repository.
 - **Security research on the device:** anti-tamper analysis, root access, firmware modification and traffic

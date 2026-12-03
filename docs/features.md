@@ -113,7 +113,7 @@ stick ends Follow.
 
 **Drive → Map** (2D or 3D).
 
-<p align="center"><img src="assets/screenshots/web/drive-map.webp" width="200" alt="The 2D map in Drive"></p>
+<p align="center"><img src="assets/screenshots/web/drive-map.webp" width="200" alt="The 2D map in Drive"> <img src="assets/screenshots/web/drive-map-3d.webp" width="200" alt="The 3D map in Drive, with Beni's model"></p>
 
 - **Map the walls**, **Explore & map** (Beni explores the room on its own) and **Scan for things** (Claude
   names what it sees and puts it on the map; needs a Claude key).
@@ -121,8 +121,8 @@ stick ends Follow.
 - Route planning around obstacles from Beni's depth sensing, and position from Beni's own pose plus wheel
   odometry.
 - **Go charge:** Beni drives back to its dock by itself.
-- The 3D view uses the open [Open-Beni](https://github.com/Mondo-Robotics/Open-Beni) model, which you add as
-  described in [app/web/public/beni/README.md](../app/web/public/beni/README.md).
+- The 3D view uses Beni's official [Open-Beni](https://github.com/Mondo-Robotics/Open-Beni) model (MIT), which
+  ships with the app ([details](../app/web/public/beni/README.md)).
 
 ## Games
 

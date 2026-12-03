@@ -129,7 +129,7 @@ colours live at the top of `scripts/gen-icons.mjs`; run `npm run icons` after ch
 
 ## Known limitations
 
-- **3D view:** the Open-Beni model files aren't committed; generate them as described in
-  [`public/beni/README.md`](public/beni/README.md). Without them the Map's 3D view says it's unavailable.
+- **3D view:** Beni's model comes from Open-Beni (MIT); where it comes from and how to rebuild it:
+  [`public/beni/README.md`](public/beni/README.md).
 - **Body control** downloads MediaPipe from public CDNs, and is experimental.
 - **Games** haven't been tried on a real Beni yet; **Custom moves** in Shots are experimental.

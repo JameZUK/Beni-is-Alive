@@ -10,6 +10,7 @@ app. They are optional: the Android app (`android/`) does the same from a phone.
 | `beni_ap_session.py` | Talks to Beni over its hotspot (UCP + zenoh + the secure session) and provisions your Wi-Fi network. Run it with no arguments for an offline self-test. |
 | `beni_keeper.sh` + `systemd/` | Optional timer that puts Beni back on your Wi-Fi when it boots into its hotspot. |
 | `genvectors.py`, `genvectors_ap.py` | Regenerate the byte-exact test vectors the Android port is checked against. |
+| `obj2json.py` | Rebuilds the 3D view's model file from an [Open-Beni](https://github.com/Mondo-Robotics/Open-Beni) checkout ([details](../../app/web/public/beni/README.md)). |
 
 All state lives in `$BENI_DIR` (default `~/beni`), and the secrets in it are written 0600. Never commit them.
 The scripts use the gateway's secure-session module (`app/gateway/beni/secure_session.py`), so run them

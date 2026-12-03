@@ -39,7 +39,8 @@ live picture in the corner.
   </tr>
   <tr>
     <td align="center"><img src="assets/screenshots/web/drive-eyes.webp" width="200" alt="Sound and eyes: eye light patterns"><br><sub>Sound &amp; eyes</sub></td>
-    <td></td><td></td><td></td>
+    <td align="center"><img src="assets/screenshots/web/drive-map-3d.webp" width="200" alt="Map in 3D: Beni's Open-Beni model on the floor grid with the obstacles it found"><br><sub>Map in 3D</sub></td>
+    <td></td><td></td>
   </tr>
 </table>
 
@@ -83,6 +84,9 @@ width: Talk gains a side panel, Drive puts its tools beside the video, and Setti
   <tr>
     <td align="center" width="50%"><img src="assets/screenshots/web/tablet-home.webp" width="400" alt="Home on a tablet"><br><sub>Home</sub></td>
     <td align="center" width="50%"><img src="assets/screenshots/web/tablet-talk.webp" width="400" alt="Talk on a tablet, with what Beni sees and senses beside the chat"><br><sub>Talk, with Beni's senses and map beside the chat</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="assets/screenshots/web/tablet-drive-3d.webp" width="820" alt="Drive on a tablet with the 3D map: Beni's model, the obstacles it found and its clearance ring"><br><sub>Drive on a tablet with the 3D map</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="assets/screenshots/web/tablet-gallery.webp" width="400" alt="Gallery on a tablet"><br><sub>Gallery</sub></td>
