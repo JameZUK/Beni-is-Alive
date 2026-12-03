@@ -23,8 +23,8 @@ android {
         applicationId = "uk.co.jmuk.beni"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
 
         // The gateway PWA the shell loads. Override per build with -PbeniUrl=... or edit here.
         val beniUrl = (project.findProperty("beniUrl") as String?) ?: "https://beni-local.home.arpa:3001"
